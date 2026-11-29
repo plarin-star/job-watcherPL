@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-11-28T22:05:45Z",
+  "run_time": "2026-11-29T17:42:16Z",
   "first_run_date": "2026-11-10",
-  "days_with_success": 19,
-  "open": 13016,
-  "new_today": 6,
-  "removed_today": 237,
+  "days_with_success": 20,
+  "open": 12922,
+  "new_today": 1,
+  "removed_today": 96,
   "sources": [
     {
       "name": "goldmansachs",
@@ -19,7 +19,7 @@
     {
       "name": "morganstanley",
       "ok": true,
-      "count": 1096
+      "count": 1093
     },
     {
       "name": "bankofamerica",
@@ -29,17 +29,17 @@
     {
       "name": "wellsfargo",
       "ok": true,
-      "count": 1304
+      "count": 1257
     },
     {
       "name": "barclays",
       "ok": true,
-      "count": 635
+      "count": 628
     },
     {
       "name": "deutschebank",
       "ok": true,
-      "count": 1150
+      "count": 1149
     },
     {
       "name": "deloitte",
@@ -74,17 +74,17 @@
     {
       "name": "rbc",
       "ok": true,
-      "count": 795
+      "count": 780
     },
     {
       "name": "bmo",
       "ok": true,
-      "count": 997
+      "count": 991
     },
     {
       "name": "blackrock",
       "ok": true,
-      "count": 279
+      "count": 267
     },
     {
       "name": "blackstone",
@@ -124,12 +124,12 @@
     {
       "name": "invesco",
       "ok": true,
-      "count": 208
+      "count": 207
     },
     {
       "name": "vanguard",
       "ok": true,
-      "count": 327
+      "count": 325
     }
   ]
 }
