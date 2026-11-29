@@ -1,41 +1,41 @@
 {
-  "run_time": "2026-11-29T17:42:16Z",
+  "run_time": "2026-11-29T22:06:20Z",
   "date": "2026-11-29",
   "sources": [
     {
       "name": "goldmansachs",
       "ok": true,
-      "count": 781,
+      "count": 778,
       "error": null
     },
     {
       "name": "jpmorgan",
       "ok": true,
-      "count": 953,
+      "count": 943,
       "error": null
     },
     {
       "name": "morganstanley",
       "ok": true,
-      "count": 1093,
+      "count": 1092,
       "error": null
     },
     {
       "name": "bankofamerica",
       "ok": true,
-      "count": 1974,
+      "count": 1973,
       "error": null
     },
     {
       "name": "wellsfargo",
       "ok": true,
-      "count": 1257,
+      "count": 1240,
       "error": null
     },
     {
       "name": "barclays",
       "ok": true,
-      "count": 628,
+      "count": 597,
       "error": null
     },
     {
@@ -47,7 +47,7 @@
     {
       "name": "deloitte",
       "ok": true,
-      "count": 277,
+      "count": 275,
       "error": null
     },
     {
@@ -95,19 +95,19 @@
     {
       "name": "blackrock",
       "ok": true,
-      "count": 267,
+      "count": 259,
       "error": null
     },
     {
       "name": "blackstone",
       "ok": true,
-      "count": 136,
+      "count": 135,
       "error": null
     },
     {
       "name": "fidelity",
       "ok": true,
-      "count": 848,
+      "count": 846,
       "error": null
     },
     {
@@ -143,13 +143,13 @@
     {
       "name": "invesco",
       "ok": true,
-      "count": 207,
+      "count": 191,
       "error": null
     },
     {
       "name": "vanguard",
       "ok": true,
-      "count": 325,
+      "count": 317,
       "error": null
     }
   ]
