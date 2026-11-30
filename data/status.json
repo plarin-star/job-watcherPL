@@ -1,60 +1,60 @@
 {
-  "run_time": "2026-11-29T22:06:20Z",
+  "run_time": "2026-11-30T22:23:29Z",
   "first_run_date": "2026-11-10",
-  "days_with_success": 20,
-  "open": 12822,
-  "new_today": 4,
-  "removed_today": 203,
+  "days_with_success": 21,
+  "open": 12426,
+  "new_today": 432,
+  "removed_today": 999,
   "sources": [
     {
       "name": "goldmansachs",
       "ok": true,
-      "count": 778
+      "count": 768
     },
     {
       "name": "jpmorgan",
       "ok": true,
-      "count": 943
+      "count": 915
     },
     {
       "name": "morganstanley",
       "ok": true,
-      "count": 1092
+      "count": 1086
     },
     {
       "name": "bankofamerica",
       "ok": true,
-      "count": 1973
+      "count": 1980
     },
     {
       "name": "wellsfargo",
       "ok": true,
-      "count": 1240
+      "count": 1128
     },
     {
       "name": "barclays",
       "ok": true,
-      "count": 597
+      "count": 555
     },
     {
       "name": "deutschebank",
       "ok": true,
-      "count": 1149
+      "count": 1143
     },
     {
       "name": "deloitte",
       "ok": true,
-      "count": 275
+      "count": 272
     },
     {
       "name": "raymondjames",
       "ok": true,
-      "count": 305
+      "count": 302
     },
     {
       "name": "houlihanlokey",
       "ok": true,
-      "count": 46
+      "count": 44
     },
     {
       "name": "pjtpartners",
@@ -64,7 +64,7 @@
     {
       "name": "williamblair",
       "ok": true,
-      "count": 48
+      "count": 57
     },
     {
       "name": "lincolninternational",
@@ -74,62 +74,62 @@
     {
       "name": "rbc",
       "ok": true,
-      "count": 780
+      "count": 743
     },
     {
       "name": "bmo",
       "ok": true,
-      "count": 991
+      "count": 868
     },
     {
       "name": "blackrock",
       "ok": true,
-      "count": 259
+      "count": 230
     },
     {
       "name": "blackstone",
       "ok": true,
-      "count": 135
+      "count": 137
     },
     {
       "name": "fidelity",
       "ok": true,
-      "count": 846
+      "count": 844
     },
     {
       "name": "troweprice",
       "ok": true,
-      "count": 142
+      "count": 139
     },
     {
       "name": "pimco",
       "ok": true,
-      "count": 145
+      "count": 144
     },
     {
       "name": "carlyle",
       "ok": true,
-      "count": 60
+      "count": 59
     },
     {
       "name": "point72",
       "ok": true,
-      "count": 200
+      "count": 202
     },
     {
       "name": "ares",
       "ok": true,
-      "count": 225
+      "count": 220
     },
     {
       "name": "invesco",
       "ok": true,
-      "count": 191
+      "count": 193
     },
     {
       "name": "vanguard",
       "ok": true,
-      "count": 317
+      "count": 312
     }
   ]
 }
