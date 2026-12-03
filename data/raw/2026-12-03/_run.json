@@ -1,0 +1,156 @@
+{
+  "run_time": "2026-12-03T11:21:36Z",
+  "date": "2026-12-03",
+  "sources": [
+    {
+      "name": "goldmansachs",
+      "ok": true,
+      "count": 770,
+      "error": null
+    },
+    {
+      "name": "jpmorgan",
+      "ok": true,
+      "count": 927,
+      "error": null
+    },
+    {
+      "name": "morganstanley",
+      "ok": false,
+      "count": 0,
+      "error": "<HTTPError 429: 'Too Many Requests'>"
+    },
+    {
+      "name": "bankofamerica",
+      "ok": false,
+      "count": 0,
+      "error": "<HTTPError 429: 'Too Many Requests'>"
+    },
+    {
+      "name": "wellsfargo",
+      "ok": false,
+      "count": 0,
+      "error": "<HTTPError 429: 'Too Many Requests'>"
+    },
+    {
+      "name": "barclays",
+      "ok": false,
+      "count": 0,
+      "error": "<HTTPError 429: 'Too Many Requests'>"
+    },
+    {
+      "name": "deutschebank",
+      "ok": false,
+      "count": 0,
+      "error": "<HTTPError 429: 'Too Many Requests'>"
+    },
+    {
+      "name": "deloitte",
+      "ok": true,
+      "count": 279,
+      "error": null
+    },
+    {
+      "name": "raymondjames",
+      "ok": false,
+      "count": 0,
+      "error": "<HTTPError 429: 'Too Many Requests'>"
+    },
+    {
+      "name": "houlihanlokey",
+      "ok": false,
+      "count": 0,
+      "error": "<HTTPError 429: 'Too Many Requests'>"
+    },
+    {
+      "name": "pjtpartners",
+      "ok": true,
+      "count": 42,
+      "error": null
+    },
+    {
+      "name": "williamblair",
+      "ok": true,
+      "count": 55,
+      "error": null
+    },
+    {
+      "name": "lincolninternational",
+      "ok": true,
+      "count": 41,
+      "error": null
+    },
+    {
+      "name": "rbc",
+      "ok": false,
+      "count": 0,
+      "error": "<HTTPError 429: 'Too Many Requests'>"
+    },
+    {
+      "name": "bmo",
+      "ok": false,
+      "count": 0,
+      "error": "<HTTPError 429: 'Too Many Requests'>"
+    },
+    {
+      "name": "blackrock",
+      "ok": false,
+      "count": 0,
+      "error": "<HTTPError 429: 'Too Many Requests'>"
+    },
+    {
+      "name": "blackstone",
+      "ok": false,
+      "count": 0,
+      "error": "<HTTPError 429: 'Too Many Requests'>"
+    },
+    {
+      "name": "fidelity",
+      "ok": false,
+      "count": 0,
+      "error": "<HTTPError 429: 'Too Many Requests'>"
+    },
+    {
+      "name": "troweprice",
+      "ok": false,
+      "count": 0,
+      "error": "<HTTPError 429: 'Too Many Requests'>"
+    },
+    {
+      "name": "pimco",
+      "ok": false,
+      "count": 0,
+      "error": "<HTTPError 429: 'Too Many Requests'>"
+    },
+    {
+      "name": "carlyle",
+      "ok": false,
+      "count": 0,
+      "error": "<HTTPError 429: 'Too Many Requests'>"
+    },
+    {
+      "name": "point72",
+      "ok": true,
+      "count": 203,
+      "error": null
+    },
+    {
+      "name": "ares",
+      "ok": false,
+      "count": 0,
+      "error": "<HTTPError 429: 'Too Many Requests'>"
+    },
+    {
+      "name": "invesco",
+      "ok": false,
+      "count": 0,
+      "error": "<HTTPError 429: 'Too Many Requests'>"
+    },
+    {
+      "name": "vanguard",
+      "ok": false,
+      "count": 0,
+      "error": "<HTTPError 429: 'Too Many Requests'>"
+    }
+  ]
+}
