@@ -1,20 +1,20 @@
 {
-  "run_time": "2026-12-03T11:21:36Z",
+  "run_time": "2026-12-03T17:08:54Z",
   "first_run_date": "2026-11-10",
   "days_with_success": 24,
-  "open": 12387,
-  "new_today": 46,
-  "removed_today": 56,
+  "open": 12390,
+  "new_today": 59,
+  "removed_today": 67,
   "sources": [
     {
       "name": "goldmansachs",
       "ok": true,
-      "count": 770
+      "count": 777
     },
     {
       "name": "jpmorgan",
       "ok": true,
-      "count": 927
+      "count": 921
     },
     {
       "name": "morganstanley",
@@ -58,8 +58,8 @@
     },
     {
       "name": "pjtpartners",
-      "ok": true,
-      "count": 42
+      "ok": false,
+      "count": 0
     },
     {
       "name": "williamblair",
@@ -114,7 +114,7 @@
     {
       "name": "point72",
       "ok": true,
-      "count": 203
+      "count": 204
     },
     {
       "name": "ares",
