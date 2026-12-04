@@ -1,17 +1,17 @@
 {
-  "run_time": "2026-12-04T17:53:09Z",
+  "run_time": "2026-12-04T22:25:49Z",
   "date": "2026-12-04",
   "sources": [
     {
       "name": "goldmansachs",
       "ok": true,
-      "count": 784,
+      "count": 780,
       "error": null
     },
     {
       "name": "jpmorgan",
       "ok": true,
-      "count": 919,
+      "count": 920,
       "error": null
     },
     {
@@ -58,9 +58,9 @@
     },
     {
       "name": "houlihanlokey",
-      "ok": false,
-      "count": 0,
-      "error": "<HTTPError 429: 'Too Many Requests'>"
+      "ok": true,
+      "count": 47,
+      "error": null
     },
     {
       "name": "pjtpartners",
@@ -131,7 +131,7 @@
     {
       "name": "point72",
       "ok": true,
-      "count": 205,
+      "count": 206,
       "error": null
     },
     {
