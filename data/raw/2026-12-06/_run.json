@@ -1,17 +1,17 @@
 {
-  "run_time": "2026-12-06T17:48:23Z",
+  "run_time": "2026-12-06T22:19:48Z",
   "date": "2026-12-06",
   "sources": [
     {
       "name": "goldmansachs",
       "ok": true,
-      "count": 780,
+      "count": 779,
       "error": null
     },
     {
       "name": "jpmorgan",
       "ok": true,
-      "count": 914,
+      "count": 908,
       "error": null
     },
     {
