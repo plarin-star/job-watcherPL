@@ -1,17 +1,17 @@
 {
-  "run_time": "2026-12-09T01:15:11Z",
+  "run_time": "2026-12-09T23:59:41Z",
   "date": "2026-12-09",
   "sources": [
     {
       "name": "goldmansachs",
       "ok": true,
-      "count": 762,
+      "count": 765,
       "error": null
     },
     {
       "name": "jpmorgan",
       "ok": true,
-      "count": 913,
+      "count": 897,
       "error": null
     },
     {
@@ -47,7 +47,7 @@
     {
       "name": "deloitte",
       "ok": true,
-      "count": 181,
+      "count": 179,
       "error": null
     },
     {
@@ -77,7 +77,7 @@
     {
       "name": "lincolninternational",
       "ok": true,
-      "count": 40,
+      "count": 41,
       "error": null
     },
     {

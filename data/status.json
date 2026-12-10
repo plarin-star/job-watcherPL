@@ -1,20 +1,20 @@
 {
-  "run_time": "2026-12-09T01:15:11Z",
+  "run_time": "2026-12-09T23:59:41Z",
   "first_run_date": "2026-11-10",
   "days_with_success": 30,
-  "open": 12264,
-  "new_today": 1,
-  "removed_today": 8,
+  "open": 12250,
+  "new_today": 36,
+  "removed_today": 66,
   "sources": [
     {
       "name": "goldmansachs",
       "ok": true,
-      "count": 762
+      "count": 765
     },
     {
       "name": "jpmorgan",
       "ok": true,
-      "count": 913
+      "count": 897
     },
     {
       "name": "morganstanley",
@@ -44,7 +44,7 @@
     {
       "name": "deloitte",
       "ok": true,
-      "count": 181
+      "count": 179
     },
     {
       "name": "raymondjames",
@@ -69,7 +69,7 @@
     {
       "name": "lincolninternational",
       "ok": true,
-      "count": 40
+      "count": 41
     },
     {
       "name": "rbc",
