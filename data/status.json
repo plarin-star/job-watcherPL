@@ -1,20 +1,20 @@
 {
-  "run_time": "2026-12-14T00:45:52Z",
+  "run_time": "2026-12-14T05:32:30Z",
   "first_run_date": "2026-11-10",
   "days_with_success": 35,
-  "open": 12200,
-  "new_today": 0,
-  "removed_today": 0,
+  "open": 12191,
+  "new_today": 2,
+  "removed_today": 11,
   "sources": [
     {
       "name": "goldmansachs",
       "ok": true,
-      "count": 733
+      "count": 732
     },
     {
       "name": "jpmorgan",
       "ok": true,
-      "count": 874
+      "count": 867
     },
     {
       "name": "morganstanley",
@@ -114,7 +114,7 @@
     {
       "name": "point72",
       "ok": true,
-      "count": 199
+      "count": 198
     },
     {
       "name": "ares",
