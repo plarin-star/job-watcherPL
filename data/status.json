@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-13T05:53:56Z",
+  "run_time": "2026-12-14T00:45:52Z",
   "first_run_date": "2026-11-10",
-  "days_with_success": 34,
-  "open": 12199,
+  "days_with_success": 35,
+  "open": 12200,
   "new_today": 0,
-  "removed_today": 13,
+  "removed_today": 0,
   "sources": [
     {
       "name": "goldmansachs",
@@ -14,7 +14,7 @@
     {
       "name": "jpmorgan",
       "ok": true,
-      "count": 873
+      "count": 874
     },
     {
       "name": "morganstanley",
