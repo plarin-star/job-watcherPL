@@ -8,7 +8,7 @@ from watcher.title_rule import fields, in_role
     ("2027 Investment Banking Analyst - Chicago", ["banking"]),
     ("Analyst, Mergers & Acquisitions", ["banking"]),
     ("Restructuring Consultant", ["restructuring"]),
-    ("Analyst, Capital Advisory (Restructuring)", ["restructuring"]),
+    ("Analyst, Capital Advisory (Restructuring)", ["restructuring", "banking"]),
     ("Turnaround and Restructuring Associate", ["restructuring"]),
     ("Valuation Advisory Services Analyst", ["valuation"]),
     ("2027 Financial Analyst, Portfolio Valuation and Fund Advisory Services", ["valuation"]),
@@ -17,9 +17,14 @@ from watcher.title_rule import fields, in_role
     ("Investment Associate", ["private_equity"]),
     ("Commercial Banking Credit Analyst", ["credit"]),
     ("Credit Analyst I/II - Corporate Banking", ["credit"]),
+    ("Business Banking Underwriter II", ["credit"]),
     ("Leveraged Finance Analyst", ["credit"]),
     ("Associate, Private Credit", ["credit"]),
     ("Investment Banking Associate (Leveraged Finance)", ["banking", "credit"]),
+    ("2027 Graduate Financial Analyst - Corporate Finance (Consumer Group)", ["banking"]),
+    ("Investment Banking Analyst - Technology", ["banking"]),
+    ("Associate, Capital Advisory", ["banking"]),
+    ("Experienced Analyst, Transaction Opinions & Board Advisory", ["valuation"]),
 ])
 def test_titles_in_search(title, expected):
     assert fields(title) == expected
@@ -37,6 +42,11 @@ def test_titles_in_search(title, expected):
     "Investment Banking Intern",                            # internship
     "Mortgage Underwriter",                                 # excluded
     "Loan Operations Analyst",                              # excluded
+    "Consumer Lending Underwriter",                         # excluded
+    "Retail Lending Credit Analyst",                        # excluded
+    "Underwriter IV - Community Development Banking",       # level IV is senior
+    "Credit Analyst 5",                                     # level 5 is senior
+    "Experienced Associate, Healthcare M&A",                # post-analyst level
     "Credit Card Fraud Analyst",                            # excluded
     "Private Equity Investor Relations Associate",          # excluded
     "Valuation Control Analyst",                            # excluded

@@ -102,20 +102,22 @@ A posting is in my search when its title, matched on whole words and ignoring ca
    - **restructuring**: restructuring, turnaround, distressed, bankruptcy, special situations,
      liability management, interim management
    - **banking**: investment banking, M&A, mergers, capital markets, ECM, DCM, corporate finance,
-     financial sponsors, corporate development
+     financial sponsors, corporate development, capital advisory, debt advisory, capital solutions
    - **valuation**: valuation(s), financial advisory, transaction advisory, transaction services,
-     due diligence, fairness opinion, purchase price allocation
+     due diligence, fairness opinion, purchase price allocation, transaction opinions, board advisory
    - **private equity**: private equity, buyout, growth equity, investment(s) analyst/associate
    - **credit**: credit, underwriting, underwriter, lending, loan(s), commercial banking,
-     corporate banking, leveraged finance, private credit, direct lending, ABL; **and**
+     corporate banking, leveraged finance, private credit, direct lending, ABL, asset-backed finance; **and**
 3. has no seniority word: `senior`, `sr`, `principal`, `lead`, `manager`, `director`,
    `vice president`, `vp`, `avp`, `head`, `chief`, `managing`, `partner`, `executive`; **and**
-4. is not an internship: `intern`, `internship`, `summer`, `co-op`; **and**
+4. is not an internship (`intern`, `internship`, `summer`, `co-op`) and not a numbered senior level
+   (the role word followed by III, IV, V, VI or 3 to 9; levels I and II count as entry); **and**
 5. has no excluded word: `advisor`, `adviser`, `sales`, `insurance`, `compliance`, `fraud`,
-   `crime(s)`, `sanctions`, `aml`, `kyc`, `mortgage`, `consumer`, `card`, `collections`,
-   `servicing`, `operations`, `processor`, `software`, `engineer`, `developer`, `technology`, `it`,
-   `investor relations`, `wealth`, `personal`, `controller(s)`, `control`, `trader`, `trading`,
-   `data`, `reporting`, `product`, `experienced`, `audit`.
+   `crime(s)`, `sanctions`, `aml`, `kyc`, `mortgage`, `consumer lending`, `consumer banking`,
+   `consumer credit`, `card`, `collections`, `servicing`, `operations`, `processor`, `software`,
+   `engineer`, `developer`, `it`, `investor relations`, `wealth`, `personal`, `controller(s)`,
+   `control`, `trader`, `trading`, `data`, `reporting`, `product`, `experienced associate`, `audit`,
+   `retail`.
 
 The rule lives in `watcher/title_rule.py`. It sets two columns: `in_role` (true or false) and
 `fields` (the matching fields, separated by `;`). Every posting a board returns is kept in the
