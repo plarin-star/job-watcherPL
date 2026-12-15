@@ -136,13 +136,33 @@ def workday_id(external_path: str) -> str:
     return last.rsplit("_", 1)[-1] if "_" in last else last
 
 
+def workday_location(job, details):
+    """Workday's list shows "2 Locations" for a posting in several places.
+
+    Use the full list read from the posting's page when the raw file has it; otherwise
+    take the primary location from the posting's address (/job/Chicago-IL/...) and note
+    how many more there are.
+    """
+    text = _clean(job.get("locationsText"))
+    m = re.fullmatch(r"(\d+) Locations", text, re.I)
+    if not m:
+        return text
+    path = job.get("externalPath") or ""
+    if details.get(path):
+        return "; ".join(_clean(l) for l in details[path])
+    parts = path.strip("/").split("/")
+    primary = parts[1].replace("-", " ") if len(parts) >= 3 and parts[0] == "job" else ""
+    return f"{primary} (+{int(m.group(1)) - 1} more)" if primary else text
+
+
 def from_workday(raw, source, snapshot_date):
     rows = []
     base = f"https://{source['host']}/en-US/{source['site']}"
+    details = raw.get("locations") or {}
     for job in raw.get("jobPostings", []):
         path = job.get("externalPath") or ""
         rows.append(_row(
-            source, workday_id(path), job.get("title"), job.get("locationsText"), "",
+            source, workday_id(path), job.get("title"), workday_location(job, details), "",
             workday_posted_date(job.get("postedOn"), snapshot_date), base + path,
         ))
     return rows
@@ -178,9 +198,10 @@ def from_goldman(raw, source, snapshot_date):
         location = ""
         if locs:
             first = next((l for l in locs if l.get("primary")), locs[0])
-            location = ", ".join(p for p in [first.get("city"), first.get("state"), first.get("country")] if p)
-            if len(locs) > 1:
-                location += f" (+{len(locs) - 1} more)"
+            ordered = [first] + [l for l in locs if l is not first]
+            location = "; ".join(
+                ", ".join(p for p in [l.get("city"), l.get("state"), l.get("country")] if p) for l in ordered
+            )
         source_id = (job.get("externalSource") or {}).get("sourceId") or job.get("roleId")
         rows.append(_row(
             source, job.get("roleId"), title, location, job.get("division"), "",

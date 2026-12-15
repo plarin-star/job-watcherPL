@@ -98,13 +98,23 @@ def test_workday():
     rows = convert(raw, source, DAY)
     check_columns(rows)
     assert rows[0]["posting_id"] == "acme:R-123"
-    assert rows[0]["location"] == "2 Locations"
+    assert rows[0]["location"] == "Charlotte (+1 more)"  # primary city from the address
     assert rows[0]["department"] == ""  # Workday's list does not provide it
     assert rows[0]["posted_date"] == "2026-11-07"
     assert rows[0]["url"] == (
         "https://acme.wd1.myworkdayjobs.com/en-US/Careers/job/Charlotte/Investment-Banking-Analyst_R-123"
     )
     assert rows[1]["posted_date"] == ""  # "30+ days ago" has no exact date
+
+
+def test_workday_uses_full_location_list_when_saved():
+    raw = {"total": 1, "jobPostings": [
+        {"title": "Restructuring Analyst", "locationsText": "3 Locations",
+         "externalPath": "/job/New-York-NY/Restructuring-Analyst_R-7", "postedOn": "Posted Today"},
+    ], "locations": {"/job/New-York-NY/Restructuring-Analyst_R-7": ["New York, NY", "Chicago, IL", "Charlotte, NC"]}}
+    source = src("workday", host="acme.wd1.myworkdayjobs.com", tenant="acme", site="Careers")
+    rows = convert(raw, source, DAY)
+    assert rows[0]["location"] == "New York, NY; Chicago, IL; Charlotte, NC"
 
 
 def test_oracle():
@@ -138,7 +148,7 @@ def test_goldman_adds_level_to_title():
     check_columns(rows)
     assert rows[0]["posting_id"] == "acme:188640_GS_EARLY_CAREER"
     assert rows[0]["title"] == "Global Banking & Markets, Investment Banking - Analyst"
-    assert rows[0]["location"] == "Dallas, TX, United States (+1 more)"
+    assert rows[0]["location"] == "Dallas, TX, United States; New York, NY, United States"
     assert rows[0]["department"] == "Global Banking & Markets"
     assert rows[0]["posted_date"] == ""  # not provided
     assert rows[0]["url"] == "https://higher.gs.com/roles/188640"

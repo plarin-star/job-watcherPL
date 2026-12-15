@@ -14,7 +14,8 @@ import json
 
 from .normalize import convert
 from .sources import SOURCES_BY_NAME
-from .title_rule import in_role
+from .cities import city_matches
+from .title_rule import fields
 
 RAW_DIR = Path("data/raw")
 HISTORY_PATH = Path("data/history.csv")
@@ -22,7 +23,7 @@ STATUS_PATH = Path("data/status.json")
 
 COLUMNS = [
     "posting_id", "source", "source_id", "employer", "title", "location", "department",
-    "posted_date", "url", "in_role", "first_run", "first_seen", "last_seen", "status",
+    "posted_date", "url", "in_role", "fields", "city", "first_run", "first_seen", "last_seen", "status",
     "removed_date",
 ]
 
@@ -80,7 +81,10 @@ def build_history(raw_dir=RAW_DIR, sources_by_name=SOURCES_BY_NAME):
     rows = []
     for pid in sorted(history):
         row = dict(history[pid])
-        row["in_role"] = "true" if in_role(row["title"]) else "false"
+        found = fields(row["title"])
+        row["in_role"] = "true" if found else "false"
+        row["fields"] = ";".join(found)
+        row["city"] = ";".join(city_matches(row["location"]))
         row["first_run"] = "true" if row["first_run"] else "false"
         rows.append(row)
     return rows

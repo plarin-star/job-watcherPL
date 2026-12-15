@@ -15,34 +15,58 @@ import gzip
 import json
 import shutil
 import time
+import re
+import urllib.error
 import urllib.parse
 import urllib.request
 
 from .normalize import convert
 from .sources import SOURCES
+from .title_rule import in_role
 
 RAW_DIR = Path("data/raw")
-HEADERS = {"User-Agent": "job-watcher-student-project/1.0", "Accept": "application/json"}
+HEADERS = {"User-Agent": "job-watcher-personal/2.0 (github.com/plarin-star/job-watcherPL)", "Accept": "application/json"}
 MAX_POSTINGS = 5000
 
 
-def get_json(url, body=None, attempts=3):
-    """GET (or POST when body is given) and parse JSON, retrying a few times."""
+class RateLimited(Exception):
+    """HTTP 429 that did not clear after waiting."""
+
+
+def get_json(url, body=None, attempts=3, rate_waits=(20, 60, 120)):
+    """GET (or POST when body is given) and parse JSON.
+
+    Other errors are retried a few times. HTTP 429 (too many requests) waits longer each
+    time, honouring the server's Retry-After header when it sends one.
+    """
     headers = dict(HEADERS)
     data = None
     if body is not None:
         data = json.dumps(body).encode()
         headers["Content-Type"] = "application/json"
-    last_error = None
-    for attempt in range(attempts):
+    last_error, tries, waits = None, 0, list(rate_waits)
+    while True:
         try:
             req = urllib.request.Request(url, data=data, headers=headers)
             with urllib.request.urlopen(req, timeout=45) as resp:
                 return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            last_error = exc
+            if exc.code == 429:
+                if not waits:
+                    raise RateLimited(f"HTTP 429 after {len(rate_waits)} waits: {url}") from None
+                retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                wait = waits.pop(0)
+                if retry_after and retry_after.isdigit():
+                    wait = max(wait, min(int(retry_after), 300))
+                time.sleep(wait)
+                continue
         except Exception as exc:
             last_error = exc
-            time.sleep(2 * (attempt + 1))
-    raise last_error
+        tries += 1
+        if tries >= attempts:
+            raise last_error
+        time.sleep(2 * tries)
 
 
 def fetch_greenhouse(source):
@@ -74,12 +98,24 @@ def fetch_smartrecruiters(source):
     return {"totalFound": total, "content": content}
 
 
+WORKDAY_PAUSE = 1.0        # seconds between Workday requests
+WORKDAY_DETAIL_LIMIT = 60  # most detail lookups per source per run
+MULTI_LOCATION = re.compile(r"^\d+ locations$", re.I)
+
+
 def fetch_workday(source):
-    """Paginated POST: 20 postings per request. Pages are merged into one payload."""
-    url = f"https://{source['host']}/wday/cxs/{source['tenant']}/{source['site']}/jobs"
+    """Paginated POST: 20 postings per request, one request at a time, merged into one payload.
+
+    A board with a search term is requested with it. For postings in my search that Workday
+    lists as "N Locations", the posting's own page is read to get every location; those go in
+    the payload's "locations" map (externalPath -> list of locations), so the build can match
+    them to my cities from the raw file alone.
+    """
+    base = f"https://{source['host']}/wday/cxs/{source['tenant']}/{source['site']}"
+    term = source.get("search_term", "")
     postings, offset, total = [], 0, None
     while True:
-        page = get_json(url, {"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": ""})
+        page = get_json(base + "/jobs", {"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": term})
         if total is None:  # Workday only reports the total on the first page
             total = page.get("total", 0)
         items = page.get("jobPostings", [])
@@ -87,8 +123,20 @@ def fetch_workday(source):
         offset += len(items)
         if not items or offset >= total or offset >= MAX_POSTINGS:
             break
-        time.sleep(0.1)
-    return {"total": total, "jobPostings": postings}
+        time.sleep(WORKDAY_PAUSE)
+
+    locations = {}
+    wanted = [p for p in postings
+              if MULTI_LOCATION.match(p.get("locationsText") or "") and in_role(p.get("title"))]
+    for p in wanted[:WORKDAY_DETAIL_LIMIT]:
+        time.sleep(WORKDAY_PAUSE)
+        try:
+            info = get_json(base + p["externalPath"], rate_waits=(20,)).get("jobPostingInfo", {})
+        except Exception:
+            continue  # the posting is still saved; it just keeps "N Locations"
+        locs = [info.get("location")] + list(info.get("additionalLocations") or [])
+        locations[p["externalPath"]] = [l for l in locs if l]
+    return {"total": total, "search_term": term, "jobPostings": postings, "locations": locations}
 
 
 def fetch_oracle(source):
@@ -188,8 +236,15 @@ def run(sources=SOURCES, raw_dir=RAW_DIR, now=None):
         shutil.rmtree(day_dir)
     day_dir.mkdir(parents=True)
 
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        results = list(pool.map(lambda s: fetch_one(s, day_dir, day), sources))
+    # Workday rate-limits callers that send many requests at once, so every Workday board is
+    # read one after another on a single worker, while the other systems run side by side.
+    workday = [s for s in sources if s["ats"] == "workday"]
+    others = [s for s in sources if s["ats"] != "workday"]
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        wd_future = pool.submit(lambda: [fetch_one(s, day_dir, day) for s in workday])
+        other_results = list(pool.map(lambda s: fetch_one(s, day_dir, day), others))
+        by_name = {r["name"]: r for r in other_results + wd_future.result()}
+    results = [by_name[s["name"]] for s in sources]
 
     run_info = {"run_time": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "date": day, "sources": results}
     (day_dir / "_run.json").write_text(json.dumps(run_info, indent=2) + "\n")
