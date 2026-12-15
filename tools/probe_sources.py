@@ -16,7 +16,6 @@ import urllib.error
 import urllib.request
 
 HEADERS = {"User-Agent": "job-watcher-personal/2.0", "Accept": "application/json"}
-WORKDAY_PAUSE = 1.5
 GENERIC = ["External", "Careers", "External_Careers", "External_Career_Site", "Search", "jobs"]
 
 
@@ -46,78 +45,51 @@ def small(*slugs):
     return gh(*slugs) + lever(*slugs) + ashby(*slugs)
 
 
-# Known-good Workday boards from the class version, tried one request each, to tell an
-# IP block (every one fails with 429) from a speed limit (single requests succeed).
+WORKDAY_PAUSE = 4.0
+
+
+def wds(tenant, nums, sites):
+    """Workday guesses on its second address, wdN.myworkdaysite.com, then the usual one."""
+    out = []
+    for n in nums:
+        for site in sites:
+            out.append(("workday", f"wd{n}.myworkdaysite.com|{tenant}|{site}"))
+            out.append(("workday", f"{tenant}.wd{n}.myworkdayjobs.com|{tenant}|{site}"))
+    return out
+
+
+# Round 2: the first round got HTTP 429 from most Workday boards even one request at a time,
+# while Wells Fargo answered on Workday's second address (myworkdaysite.com). This round tries
+# every board on that address, with a longer pause.
 CONTROLS = {
-    "control_baird": [("workday", "baird.wd1.myworkdayjobs.com|baird|Careers")],
-    "control_houlihanlokey": [("workday", "hl.wd1.myworkdayjobs.com|hl|Campus")],
-    "control_pnc": [("workday", "pnc.wd5.myworkdayjobs.com|pnc|External")],
-    "control_usbank": [("workday", "usbank.wd1.myworkdayjobs.com|usbank|US_Bank_Careers")],
-    "control_wellsfargo": [("workday", "wd1.myworkdaysite.com|wf|WellsFargoJobs")],
-    "control_truist": [("workday", "truist.wd1.myworkdayjobs.com|truist|Careers")],
-    "control_raymondjames": [("workday", "raymondjames.wd1.myworkdayjobs.com|raymondjames|RaymondJamesCareers")],
-    "control_northerntrust": [("workday", "ntrs.wd1.myworkdayjobs.com|ntrs|northerntrust")],
-    "control_bmo": [("workday", "bmo.wd3.myworkdayjobs.com|bmo|External")],
-    "control_bankofamerica": [("workday", "ghr.wd1.myworkdayjobs.com|ghr|Lateral-US")],
-    "control_keybank": [("workday", "keybank.wd5.myworkdayjobs.com|keybank|External_Career_Site")],
+    "baird": wds("baird", [1], ["Careers"]),
+    "houlihanlokey": wds("hl", [1], ["Campus", "Experienced"]),
+    "usbank": wds("usbank", [1], ["US_Bank_Careers"]),
+    "truist": wds("truist", [1], ["Careers"]),
+    "raymondjames": wds("raymondjames", [1], ["RaymondJamesCareers"]),
+    "northerntrust": wds("ntrs", [1], ["northerntrust"]),
+    "bmo": wds("bmo", [3], ["External"]),
+    "bankofamerica": wds("ghr", [1], ["Lateral-US", "campus"]),
+    "keybank": wds("keybank", [5], ["External_Career_Site"]),
+    "citi": wds("citi", [5], ["2"]),
+    "williamblair_wd": [],
 }
 
 CANDIDATES = {
-    # Restructuring and valuation advisory
-    "alixpartners": wd("alixpartners", (1, 5, 3), ["AlixPartners", "AlixPartners_Careers", "alixpartnerscareers"])
-    + small("alixpartners") + sr("AlixPartners", "AlixPartnersLLP"),
-    "fti": wd("fticonsulting", (1, 5, 3), ["FTI_Careers", "FTI", "FTIConsulting", "FTI_Consulting_Careers"])
-    + small("fticonsulting") + sr("FTIConsulting"),
-    "huron": wd("huron", (1, 5), ["Huron", "huroncareers", "Huron_Careers"])
-    + wd("huronconsultinggroup", (1, 5), ["Huron"]) + small("huronconsultinggroup", "huron") + sr("HuronConsultingGroup"),
-    "ssg": small("ssgca", "ssgcapitaladvisors", "ssg"),
-    "kroll": wd("kroll", (1, 5, 3), ["Kroll", "kroll_careers", "Kroll_Careers"]) + small("kroll") + sr("Kroll"),
-    "stout": wd("stout", (1, 5), ["Stout", "Stout_Careers"]) + small("stout", "stoutadvisory") + sr("Stout"),
-    "houlihanlokey_exp": wd("hl", (1,), ["Experienced", "HL_Experienced", "Lateral"]),
-    # Middle-market and boutique investment banks
-    "pipersandler": wd("pipersandler", (1, 5, 12), ["PiperSandler", "Piper_Sandler", "PiperSandlerCareers", "PSC"])
-    + wd("psc", (1, 5), ["PiperSandler"]) + small("pipersandler") + sr("PiperSandler"),
-    "mesirow": wd("mesirow", (1, 5), ["Mesirow", "MesirowCareers"]) + small("mesirow", "mesirowfinancial") + sr("Mesirow"),
-    "bakertilly": wd("bakertilly", (1, 5), ["BakerTilly", "BakerTillyCareers", "Baker_Tilly"]) + small("bakertilly") + sr("BakerTilly"),
-    "cibc": wd("cibc", (3, 1), ["search", "CIBC", "campus"]),
-    "fennebresque": small("fennebresque"),
-    "blackarch": small("blackarch", "blackarchpartners"),
-    "craighallum": small("craighallum", "craig-hallum"),
-    "northland": small("northlandsecurities", "northland"),
-    "cascadia": small("cascadiacapital", "cascadia"),
-    "stifel": wd("stifel", (1, 5), ["StifelCareers", "Stifel_Careers", "stifelcareers"]) + small("stifel"),
-    "kpmg": wd("kpmg", (1, 5), ["KPMG_Careers", "kpmgus", "US_Careers", "KPMGUS"]) + sr("KPMG", "KPMGUS"),
-    "ey": wd("eyglobal", (3, 1), ["EY_Careers", "ey"]) + sr("EY"),
-    "grantthornton": wd("grantthornton", (1, 5), ["GT_Careers", "GrantThornton"]) + small("grantthornton") + sr("GrantThornton"),
-    "bdo": wd("bdo", (1, 5), ["BDO", "BDOCareers"]) + small("bdo", "bdousa") + sr("BDOUSA"),
-    "rsm": wd("rsm", (1, 5), ["RSMCareers", "RSM", "RSMUSCareers"]) + sr("RSMUSLLP", "RSM"),
-    # Private equity and private credit
-    "gtcr": small("gtcr"),
-    "madisondearborn": small("madisondearborn", "mdcp"),
-    "windpoint": small("windpointpartners", "windpoint"),
-    "ridgemont": small("ridgemontequity", "ridgemont"),
-    "llr": small("llrpartners", "llr"),
-    "incline": small("inclineequity", "incline"),
-    "barings": wd("barings", (1, 5), ["Barings", "BaringsCareers", "Barings_Careers"])
-    + wd("massmutual", (1, 5), ["MassMutual", "Barings"]) + small("barings"),
-    "golub": small("golubcapital", "golub") + wd("golubcapital", (1, 5), ["Golub"]),
-    "monroe": small("monroecapital", "monroe"),
-    "twinbrook": small("twinbrook", "twinbrookcapital"),
-    "audax": small("audax", "audaxgroup"),
-    "hps": small("hpspartners", "hps") + wd("hps", (1, 5), ["HPS"]),
-    "blueowl": small("blueowl", "blueowlcapital") + wd("blueowl", (1, 5), ["BlueOwl"]),
-    # Credit and commercial banking
-    "huntington": wd("huntington", (1, 5, 12), ["HNBcareers", "Huntington", "HuntingtonCareers"]),
-    "fifththird": wd("fifththird", (1, 5), ["53", "FifthThird", "FifthThirdCareers", "Fifth_Third"]),
-    "citizens": wd("citizens", (1, 5), ["citizensbank", "Citizens", "CitizensCareers"]),
-    "firstcitizens": wd("firstcitizens", (1, 5, 12), ["FirstCitizens", "FCB", "First_Citizens"]),
-    "associated": wd("associatedbank", (1, 5), ["AssociatedBank"]),
-    "wintrust": wd("wintrust", (1, 5), ["Wintrust", "WintrustCareers"]),
-    "oldnational": wd("oldnational", (1, 5), ["OldNational", "ONB"]),
-    "regions": wd("regions", (1, 5), ["Regions_Careers", "Regions"]),
-    "comerica": wd("comerica", (1, 5), ["Comerica", "ComericaCareers"]),
-    "keybank": [("workday", "keybank.wd5.myworkdayjobs.com|keybank|External_Career_Site")],
-    "citi": [("workday", "citi.wd5.myworkdayjobs.com|citi|2")],
+    "fti": wds("fticonsulting", [5, 1], ["FTI_Careers", "External", "FTI"]),
+    "huron": wds("huron", [1, 5], ["Huron", "External"]),
+    "kroll": wds("kroll", [1, 5], ["Kroll", "External"]),
+    "pipersandler": wds("pipersandler", [1, 5], ["PiperSandler", "External"]),
+    "fifththird": wds("fifththird", [5, 1], ["53", "FifthThirdCareers"]),
+    "citizens": wds("citizens", [5, 1], ["citizensbank", "External"]),
+    "barings": wds("barings", [1, 5], ["Barings", "External"]),
+    "stifel": wds("stifel", [1, 5], ["StifelCareers", "External"]),
+    "mesirow": wds("mesirow", [1, 5], ["Mesirow", "External"]),
+    "wintrust": wds("wintrust", [1, 5], ["Wintrust", "External"]),
+    "grantthornton": wds("grantthornton", [1, 5], ["GT_Careers", "External"]),
+    "rsm": wds("rsm", [1, 5], ["RSMCareers", "External"]),
+    "pnc": [("workday", "pnc.wd5.myworkdayjobs.com|pnc|External")],
+    "huntington": [("workday", "huntington.wd12.myworkdayjobs.com|huntington|HNBcareers")],
 }
 
 
