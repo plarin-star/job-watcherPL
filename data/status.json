@@ -1,65 +1,30 @@
 {
-  "run_time": "2026-12-15T06:30:35Z",
+  "run_time": "2026-12-15T11:13:50Z",
   "first_run_date": "2026-11-10",
   "days_with_success": 36,
-  "open": 5438,
-  "new_today": 28,
-  "removed_today": 29,
+  "open": 11701,
+  "new_today": 1590,
+  "removed_today": 1594,
   "sources": [
     {
-      "name": "goldmansachs",
+      "name": "alixpartners",
       "ok": true,
-      "count": 750
+      "count": 150
     },
     {
-      "name": "jpmorgan",
+      "name": "houlihanlokey",
       "ok": true,
-      "count": 879
+      "count": 53
     },
     {
-      "name": "morganstanley",
-      "ok": false,
-      "count": 0
-    },
-    {
-      "name": "bankofamerica",
-      "ok": false,
-      "count": 0
-    },
-    {
-      "name": "wellsfargo",
-      "ok": false,
-      "count": 0
-    },
-    {
-      "name": "barclays",
-      "ok": false,
-      "count": 0
-    },
-    {
-      "name": "deutschebank",
-      "ok": false,
-      "count": 0
+      "name": "rsm",
+      "ok": true,
+      "count": 600
     },
     {
       "name": "deloitte",
       "ok": true,
       "count": 185
-    },
-    {
-      "name": "raymondjames",
-      "ok": false,
-      "count": 0
-    },
-    {
-      "name": "houlihanlokey",
-      "ok": false,
-      "count": 0
-    },
-    {
-      "name": "pjtpartners",
-      "ok": false,
-      "count": 0
     },
     {
       "name": "williamblair",
@@ -72,64 +37,64 @@
       "count": 38
     },
     {
-      "name": "rbc",
-      "ok": false,
-      "count": 0
+      "name": "baird",
+      "ok": true,
+      "count": 126
+    },
+    {
+      "name": "raymondjames",
+      "ok": true,
+      "count": 306
+    },
+    {
+      "name": "barings",
+      "ok": true,
+      "count": 50
+    },
+    {
+      "name": "audax",
+      "ok": true,
+      "count": 3
     },
     {
       "name": "bmo",
-      "ok": false,
-      "count": 0
-    },
-    {
-      "name": "blackrock",
-      "ok": false,
-      "count": 0
-    },
-    {
-      "name": "blackstone",
-      "ok": false,
-      "count": 0
-    },
-    {
-      "name": "fidelity",
-      "ok": false,
-      "count": 0
-    },
-    {
-      "name": "troweprice",
-      "ok": false,
-      "count": 0
-    },
-    {
-      "name": "pimco",
-      "ok": false,
-      "count": 0
-    },
-    {
-      "name": "carlyle",
-      "ok": false,
-      "count": 0
-    },
-    {
-      "name": "point72",
       "ok": true,
-      "count": 197
+      "count": 931
     },
     {
-      "name": "ares",
-      "ok": false,
-      "count": 0
+      "name": "huntington",
+      "ok": true,
+      "count": 735
     },
     {
-      "name": "invesco",
-      "ok": false,
-      "count": 0
+      "name": "pnc",
+      "ok": true,
+      "count": 2000
     },
     {
-      "name": "vanguard",
-      "ok": false,
-      "count": 0
+      "name": "usbank",
+      "ok": true,
+      "count": 1179
+    },
+    {
+      "name": "truist",
+      "ok": true,
+      "count": 1149
+    },
+    {
+      "name": "wellsfargo",
+      "ok": true,
+      "count": 1327
+    },
+    {
+      "name": "bankofamerica",
+      "ok": true,
+      "count": 1925
+    },
+    {
+      "name": "jpmorgan",
+      "ok": true,
+      "count": 888
     }
   ]
 }

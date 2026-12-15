@@ -1,72 +1,30 @@
 {
-  "run_time": "2026-12-15T06:30:35Z",
+  "run_time": "2026-12-15T11:13:50Z",
   "date": "2026-12-15",
   "sources": [
     {
-      "name": "goldmansachs",
+      "name": "alixpartners",
       "ok": true,
-      "count": 750,
+      "count": 150,
       "error": null
     },
     {
-      "name": "jpmorgan",
+      "name": "houlihanlokey",
       "ok": true,
-      "count": 879,
+      "count": 53,
       "error": null
     },
     {
-      "name": "morganstanley",
-      "ok": false,
-      "count": 0,
-      "error": "<HTTPError 429: 'Too Many Requests'>"
-    },
-    {
-      "name": "bankofamerica",
-      "ok": false,
-      "count": 0,
-      "error": "<HTTPError 429: 'Too Many Requests'>"
-    },
-    {
-      "name": "wellsfargo",
-      "ok": false,
-      "count": 0,
-      "error": "<HTTPError 429: 'Too Many Requests'>"
-    },
-    {
-      "name": "barclays",
-      "ok": false,
-      "count": 0,
-      "error": "<HTTPError 429: 'Too Many Requests'>"
-    },
-    {
-      "name": "deutschebank",
-      "ok": false,
-      "count": 0,
-      "error": "<HTTPError 429: 'Too Many Requests'>"
+      "name": "rsm",
+      "ok": true,
+      "count": 600,
+      "error": null
     },
     {
       "name": "deloitte",
       "ok": true,
       "count": 185,
       "error": null
-    },
-    {
-      "name": "raymondjames",
-      "ok": false,
-      "count": 0,
-      "error": "<HTTPError 429: 'Too Many Requests'>"
-    },
-    {
-      "name": "houlihanlokey",
-      "ok": false,
-      "count": 0,
-      "error": "<HTTPError 429: 'Too Many Requests'>"
-    },
-    {
-      "name": "pjtpartners",
-      "ok": false,
-      "count": 0,
-      "error": "<HTTPError 429: 'Too Many Requests'>"
     },
     {
       "name": "williamblair",
@@ -81,76 +39,76 @@
       "error": null
     },
     {
-      "name": "rbc",
-      "ok": false,
-      "count": 0,
-      "error": "<HTTPError 429: 'Too Many Requests'>"
-    },
-    {
-      "name": "bmo",
-      "ok": false,
-      "count": 0,
-      "error": "<HTTPError 429: 'Too Many Requests'>"
-    },
-    {
-      "name": "blackrock",
-      "ok": false,
-      "count": 0,
-      "error": "<HTTPError 429: 'Too Many Requests'>"
-    },
-    {
-      "name": "blackstone",
-      "ok": false,
-      "count": 0,
-      "error": "<HTTPError 429: 'Too Many Requests'>"
-    },
-    {
-      "name": "fidelity",
-      "ok": false,
-      "count": 0,
-      "error": "<HTTPError 429: 'Too Many Requests'>"
-    },
-    {
-      "name": "troweprice",
-      "ok": false,
-      "count": 0,
-      "error": "<HTTPError 429: 'Too Many Requests'>"
-    },
-    {
-      "name": "pimco",
-      "ok": false,
-      "count": 0,
-      "error": "<HTTPError 429: 'Too Many Requests'>"
-    },
-    {
-      "name": "carlyle",
-      "ok": false,
-      "count": 0,
-      "error": "<HTTPError 429: 'Too Many Requests'>"
-    },
-    {
-      "name": "point72",
+      "name": "baird",
       "ok": true,
-      "count": 197,
+      "count": 126,
       "error": null
     },
     {
-      "name": "ares",
-      "ok": false,
-      "count": 0,
-      "error": "<HTTPError 429: 'Too Many Requests'>"
+      "name": "raymondjames",
+      "ok": true,
+      "count": 306,
+      "error": null
     },
     {
-      "name": "invesco",
-      "ok": false,
-      "count": 0,
-      "error": "<HTTPError 429: 'Too Many Requests'>"
+      "name": "barings",
+      "ok": true,
+      "count": 50,
+      "error": null
     },
     {
-      "name": "vanguard",
-      "ok": false,
-      "count": 0,
-      "error": "<HTTPError 429: 'Too Many Requests'>"
+      "name": "audax",
+      "ok": true,
+      "count": 3,
+      "error": null
+    },
+    {
+      "name": "bmo",
+      "ok": true,
+      "count": 931,
+      "error": null
+    },
+    {
+      "name": "huntington",
+      "ok": true,
+      "count": 735,
+      "error": null
+    },
+    {
+      "name": "pnc",
+      "ok": true,
+      "count": 2000,
+      "error": null
+    },
+    {
+      "name": "usbank",
+      "ok": true,
+      "count": 1179,
+      "error": null
+    },
+    {
+      "name": "truist",
+      "ok": true,
+      "count": 1149,
+      "error": null
+    },
+    {
+      "name": "wellsfargo",
+      "ok": true,
+      "count": 1327,
+      "error": null
+    },
+    {
+      "name": "bankofamerica",
+      "ok": true,
+      "count": 1925,
+      "error": null
+    },
+    {
+      "name": "jpmorgan",
+      "ok": true,
+      "count": 888,
+      "error": null
     }
   ]
 }
