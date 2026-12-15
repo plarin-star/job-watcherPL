@@ -1,251 +1,231 @@
 [
   {
-    "name": "goldmansachs",
-    "ok": true,
-    "ats": "goldman",
-    "target": "",
-    "count": 731,
-    "sample": "{\"roleId\": \"188640_GS_EARLY_CAREER\", \"corporateTitle\": \"Associate\", \"jobTitle\": \"The Core Engineering, Software Engineering, Legal Engineering Associate\", \"jobFunction\": \"Software Engineering\", \"locations\": [{\"primary\": true, \"state\": \"TX\", \"country\": \"United States\", \"city\": \"Dallas\"}], \"division\": \"The Core Engineering\", \"externalSource\": {\"sourceId\": \"188640\"}}"
-  },
-  {
-    "name": "jpmorgan",
-    "ok": true,
-    "ats": "oracle",
-    "target": "jpmc.fa.oraclecloud.com|CX_1001",
-    "count": 7029,
-    "sample": "{\"Id\": \"210587260\", \"Title\": \"Lead Software Engineer - Backend Engineering - Java\", \"PostedDate\": \"2026-11-07\", \"PostingEndDate\": null, \"Language\": \"US\", \"PrimaryLocationCountry\": \"GB\", \"GeographyId\": 300000057007721, \"HotJobFlag\": false, \"WorkplaceTypeCode\": null, \"JobFamily\": \"Software Engineering\", \"JobFunction\": \"Technology\", \"WorkerType\": null, \"ContractType\": null, \"ManagerLevel\": null, \"Job"
-  },
-  {
-    "name": "morganstanley",
-    "ok": true,
-    "ats": "workday",
-    "target": "ms.wd5.myworkdayjobs.com|ms|External",
-    "count": 1209,
-    "sample": "Client Service Associate"
-  },
-  {
-    "name": "citi",
-    "ok": true,
-    "ats": "workday",
-    "target": "citi.wd5.myworkdayjobs.com|citi|2",
-    "count": 2000,
-    "sample": "Global Head of Sales, Commercial Cards"
-  },
-  {
-    "name": "wellsfargo",
-    "ok": true,
-    "ats": "workday",
-    "target": "wd1.myworkdaysite.com|wf|WellsFargoJobs",
-    "count": 1555,
-    "sample": "GPL Change Implementation Consultant - Payables"
-  },
-  {
-    "name": "deloitte",
-    "ok": true,
-    "ats": "smartrecruiters",
-    "target": "Deloitte6",
-    "count": 277,
-    "sample": "Audit Senior Manager - Investments and Funds"
-  },
-  {
-    "name": "pwc",
-    "ok": true,
-    "ats": "workday",
-    "target": "pwc.wd3.myworkdayjobs.com|pwc|Global_Experienced_Careers",
-    "count": 3773,
-    "sample": "Internal Audit, Governance Risk & Compliance Senior Associate - Milano [OTS]"
-  },
-  {
-    "name": "kpmg",
+    "name": "control_baird",
     "ok": false,
     "ats": null,
     "target": null,
     "count": 0,
     "errors": [
-      "workday:kpmg.wd1.myworkdayjobs.com|kpmg|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"4625E3MWB1UW1P\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:kpmg.wd1.myworkdayjobs.com|kpmg|KPMG_Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"C531B0MWB1UW6M\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:kpmg.wd5.myworkdayjobs.com|kpmg|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"98AD25MWB1UWB5\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:kpmg.wd5.myworkdayjobs.com|kpmg|KPMG_Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"7D5656MWB1UWFV\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "smartrecruiters:KPMG -> empty"
+      "workday:baird.wd1.myworkdayjobs.com|baird|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
     ]
   },
   {
-    "name": "ubs",
+    "name": "control_houlihanlokey",
     "ok": false,
     "ats": null,
     "target": null,
     "count": 0,
     "errors": [
-      "workday:ubs.wd3.myworkdayjobs.com|ubs|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"BAFB02MWB1UW94\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:ubs.wd3.myworkdayjobs.com|ubs|Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"53FFE1MWB1UWO9\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:ubs.wd3.myworkdayjobs.com|ubs|External_Career_Site -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"5A98BDMWB1UX1U\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:ubs.wd3.myworkdayjobs.com|ubs|Experienced -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"126311MWB1UXHL\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:ubs.wd3.myworkdayjobs.com|ubs|Search -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"C0DAE8MWB1UXTO\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'"
+      "workday:hl.wd1.myworkdayjobs.com|hl|Campus -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
     ]
   },
   {
-    "name": "barclays",
-    "ok": true,
-    "ats": "workday",
-    "target": "barclays.wd3.myworkdayjobs.com|barclays|External_Career_Site_Barclays",
-    "count": 622,
-    "sample": "Insights and Automation - Fraud"
-  },
-  {
-    "name": "deutschebank",
-    "ok": true,
-    "ats": "workday",
-    "target": "db.wd3.myworkdayjobs.com|db|DBWebsite",
-    "count": 1141,
-    "sample": "Vice President, US Equity Research"
-  },
-  {
-    "name": "rbc",
-    "ok": true,
-    "ats": "workday",
-    "target": "rbc.wd3.myworkdayjobs.com|rbc|RBCGLOBAL1",
-    "count": 808,
-    "sample": "Financial Planner, Investment Retirement Planning"
-  },
-  {
-    "name": "bmo",
-    "ok": true,
-    "ats": "workday",
-    "target": "bmo.wd3.myworkdayjobs.com|bmo|External",
-    "count": 1051,
-    "sample": "Wealth Planning Advisor, Private Wealth"
-  },
-  {
-    "name": "td",
-    "ok": true,
-    "ats": "workday",
-    "target": "td.wd3.myworkdayjobs.com|td|TD_Bank_Careers",
-    "count": 1772,
-    "sample": "Manager, Customer Experience Trainee - Montreal Ouest"
-  },
-  {
-    "name": "bny",
-    "ok": true,
-    "ats": "oracle",
-    "target": "eofe.fa.us2.oraclecloud.com|CX_1001",
-    "count": 1259,
-    "sample": "{\"Id\": \"75869\", \"Title\": \"Specialist, Anti Money Laundering- Sanctions and SAR Control\", \"PostedDate\": \"2026-11-10\", \"PostingEndDate\": null, \"Language\": \"US\", \"PrimaryLocationCountry\": \"SG\", \"GeographyId\": 300000066229072, \"HotJobFlag\": false, \"WorkplaceTypeCode\": null, \"JobFamily\": null, \"JobFunction\": null, \"WorkerType\": null, \"ContractType\": null, \"ManagerLevel\": null, \"JobSchedule\": null, \"Job"
-  },
-  {
-    "name": "usbank",
-    "ok": true,
-    "ats": "workday",
-    "target": "usbank.wd1.myworkdayjobs.com|usbank|US_Bank_Careers",
-    "count": 1229,
-    "sample": "Client Relationship Consultant 2 (Banker) - 95th St, Prairie Village, KS"
-  },
-  {
-    "name": "pnc",
+    "name": "control_pnc",
     "ok": true,
     "ats": "workday",
     "target": "pnc.wd5.myworkdayjobs.com|pnc|External",
     "count": 2000,
-    "sample": "Construction Project Lead"
+    "sample": "Quantitative Analytics & Model Lead Senior - Capital Markets Models"
   },
   {
-    "name": "truist",
-    "ok": true,
-    "ats": "workday",
-    "target": "truist.wd1.myworkdayjobs.com|truist|Careers",
-    "count": 1393,
-    "sample": "Commercial Client Specialist I"
-  },
-  {
-    "name": "keybank",
-    "ok": true,
-    "ats": "workday",
-    "target": "keybank.wd5.myworkdayjobs.com|keybank|External_Career_Site",
-    "count": 570,
-    "sample": "Financial Wellness Associate"
-  },
-  {
-    "name": "schwab",
+    "name": "control_usbank",
     "ok": false,
     "ats": null,
     "target": null,
     "count": 0,
     "errors": [
-      "workday:schwab.wd1.myworkdayjobs.com|schwab|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"4D4C7CMWB1UWYH\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:schwab.wd1.myworkdayjobs.com|schwab|Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"AAD508MWB1UX38\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:schwab.wd1.myworkdayjobs.com|schwab|External_Career_Site -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"5DDDDCMWB1UX8A\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:schwab.wd1.myworkdayjobs.com|schwab|Experienced -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"C3E1ECMWB1UXDK\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:schwab.wd1.myworkdayjobs.com|schwab|Search -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"C86026MWB1UXH8\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:schwab.wd5.myworkdayjobs.com|schwab|External -> HTTP 401: b'{\"errorCode\":\"HTTP_401\",\"errorCaseId\":\"DA2929MWB1UXQX\",\"httpStatus\":401,\"message\":\"Unable to verify credenti"
+      "workday:usbank.wd1.myworkdayjobs.com|usbank|US_Bank_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
     ]
   },
   {
-    "name": "nomura",
-    "ok": false,
-    "ats": null,
-    "target": null,
-    "count": 0,
-    "errors": [
-      "workday:nomura.wd1.myworkdayjobs.com|nomura|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"E9A801MWB1UX3C\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:nomura.wd1.myworkdayjobs.com|nomura|Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"CE8248MWB1UX85\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:nomura.wd1.myworkdayjobs.com|nomura|External_Career_Site -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"5FD6E7MWB1UXCH\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:nomura.wd1.myworkdayjobs.com|nomura|Experienced -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"4032E1MWB1UXLO\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:nomura.wd1.myworkdayjobs.com|nomura|Search -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"E87847MWB1UXQT\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:nomura.wd1.myworkdayjobs.com|nomura|Nomura -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"4CD517MWB1UXUH\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'"
-    ]
-  },
-  {
-    "name": "jefferies",
-    "ok": false,
-    "ats": null,
-    "target": null,
-    "count": 0,
-    "errors": [
-      "workday:jefferies.wd1.myworkdayjobs.com|jefferies|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"CA931CMWB1UX67\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:jefferies.wd1.myworkdayjobs.com|jefferies|Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"673D1BMWB1UX9H\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:jefferies.wd1.myworkdayjobs.com|jefferies|External_Career_Site -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"E9A801MWB1UXD5\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:jefferies.wd1.myworkdayjobs.com|jefferies|Experienced -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"48DD99MWB1UXFQ\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:jefferies.wd1.myworkdayjobs.com|jefferies|Search -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"AAD508MWB1UXIV\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:jefferies.wd1.myworkdayjobs.com|jefferies|Jefferies -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"67422CMWB1UXNA\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'"
-    ]
-  },
-  {
-    "name": "raymondjames",
+    "name": "control_wellsfargo",
     "ok": true,
     "ats": "workday",
-    "target": "raymondjames.wd1.myworkdayjobs.com|raymondjames|RaymondJamesCareers",
-    "count": 293,
-    "sample": "Associate Director, Software Engineering | Trading Technology"
+    "target": "wd1.myworkdaysite.com|wf|WellsFargoJobs",
+    "count": 1326,
+    "sample": "Lead Quantitative Analytics Specialist"
   },
   {
-    "name": "stifel",
+    "name": "control_truist",
     "ok": false,
     "ats": null,
     "target": null,
     "count": 0,
     "errors": [
-      "workday:stifel.wd1.myworkdayjobs.com|stifel|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"F38187MWB1UX9R\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:stifel.wd1.myworkdayjobs.com|stifel|Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"CD293BMWB1UXGE\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:stifel.wd1.myworkdayjobs.com|stifel|External_Career_Site -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"C0E929MWB1UXQC\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:stifel.wd1.myworkdayjobs.com|stifel|Experienced -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"3618C7MWB1UXUB\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:stifel.wd1.myworkdayjobs.com|stifel|Search -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"07869FMWB1UXYM\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:stifel.wd1.myworkdayjobs.com|stifel|Stifel -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"1FA29AMWB1UY34\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'"
+      "workday:truist.wd1.myworkdayjobs.com|truist|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
     ]
   },
   {
-    "name": "baird",
-    "ok": true,
-    "ats": "workday",
-    "target": "baird.wd1.myworkdayjobs.com|baird|Careers",
-    "count": 137,
-    "sample": "Institutional Equities Sales & Trading Shadow Week (August 2027) - Milwaukee"
+    "name": "control_raymondjames",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "workday:raymondjames.wd1.myworkdayjobs.com|raymondjames|RaymondJamesCareers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
+    ]
   },
   {
-    "name": "williamblair",
+    "name": "control_northerntrust",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "workday:ntrs.wd1.myworkdayjobs.com|ntrs|northerntrust -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
+    ]
+  },
+  {
+    "name": "control_bmo",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "workday:bmo.wd3.myworkdayjobs.com|bmo|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
+    ]
+  },
+  {
+    "name": "control_bankofamerica",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "workday:ghr.wd1.myworkdayjobs.com|ghr|Lateral-US -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
+    ]
+  },
+  {
+    "name": "control_keybank",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "workday:keybank.wd5.myworkdayjobs.com|keybank|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
+    ]
+  },
+  {
+    "name": "alixpartners",
     "ok": true,
     "ats": "greenhouse",
-    "target": "williamblair",
-    "count": 49,
-    "sample": "2027 Investment Banking Full-Time MBA Associate"
+    "target": "alixpartners",
+    "count": 150,
+    "sample": "Administrative Professional"
+  },
+  {
+    "name": "fti",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "workday:fticonsulting.wd1.myworkdayjobs.com|fticonsulting|FTI_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:fticonsulting.wd1.myworkdayjobs.com|fticonsulting|FTI -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:fticonsulting.wd1.myworkdayjobs.com|fticonsulting|FTIConsulting -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"385DF6MXOKWP19\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:fticonsulting.wd1.myworkdayjobs.com|fticonsulting|FTI_Consulting_Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"99D467MXOKWQ9C\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:fticonsulting.wd1.myworkdayjobs.com|fticonsulting|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"88E9AEMXOKWRHC\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:fticonsulting.wd1.myworkdayjobs.com|fticonsulting|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:fticonsulting.wd1.myworkdayjobs.com|fticonsulting|External_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:fticonsulting.wd1.myworkdayjobs.com|fticonsulting|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "greenhouse:fticonsulting -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "lever:fticonsulting -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "ashby:fticonsulting -> HTTP 404: b'Not Found'",
+      "smartrecruiters:FTIConsulting -> empty"
+    ]
+  },
+  {
+    "name": "huron",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "workday:huron.wd1.myworkdayjobs.com|huron|Huron -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:huron.wd1.myworkdayjobs.com|huron|huroncareers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:huron.wd1.myworkdayjobs.com|huron|Huron_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:huron.wd1.myworkdayjobs.com|huron|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:huron.wd1.myworkdayjobs.com|huron|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:huron.wd1.myworkdayjobs.com|huron|External_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:huron.wd1.myworkdayjobs.com|huron|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:huron.wd1.myworkdayjobs.com|huron|Search -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "greenhouse:huronconsultinggroup -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "greenhouse:huron -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "lever:huronconsultinggroup -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "lever:huron -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'"
+    ]
+  },
+  {
+    "name": "ssg",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "greenhouse:ssgca -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "greenhouse:ssgcapitaladvisors -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "greenhouse:ssg -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "lever:ssgca -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'"
+    ]
+  },
+  {
+    "name": "kroll",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "workday:kroll.wd1.myworkdayjobs.com|kroll|Kroll -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:kroll.wd1.myworkdayjobs.com|kroll|kroll_careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:kroll.wd1.myworkdayjobs.com|kroll|Kroll_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:kroll.wd1.myworkdayjobs.com|kroll|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"0D4A51MXOKYU37\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:kroll.wd1.myworkdayjobs.com|kroll|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:kroll.wd1.myworkdayjobs.com|kroll|External_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:kroll.wd1.myworkdayjobs.com|kroll|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:kroll.wd1.myworkdayjobs.com|kroll|Search -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "greenhouse:kroll -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "lever:kroll -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "ashby:kroll -> HTTP 404: b'Not Found'",
+      "smartrecruiters:Kroll -> empty"
+    ]
+  },
+  {
+    "name": "stout",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "workday:stout.wd1.myworkdayjobs.com|stout|Stout -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:stout.wd1.myworkdayjobs.com|stout|Stout_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:stout.wd1.myworkdayjobs.com|stout|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:stout.wd1.myworkdayjobs.com|stout|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:stout.wd1.myworkdayjobs.com|stout|External_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:stout.wd1.myworkdayjobs.com|stout|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:stout.wd1.myworkdayjobs.com|stout|Search -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:stout.wd1.myworkdayjobs.com|stout|jobs -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "greenhouse:stout -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "greenhouse:stoutadvisory -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "lever:stout -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "lever:stoutadvisory -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'"
+    ]
+  },
+  {
+    "name": "houlihanlokey_exp",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "workday:hl.wd1.myworkdayjobs.com|hl|Experienced -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:hl.wd1.myworkdayjobs.com|hl|HL_Experienced -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:hl.wd1.myworkdayjobs.com|hl|Lateral -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:hl.wd1.myworkdayjobs.com|hl|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:hl.wd1.myworkdayjobs.com|hl|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:hl.wd1.myworkdayjobs.com|hl|External_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:hl.wd1.myworkdayjobs.com|hl|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:hl.wd1.myworkdayjobs.com|hl|Search -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
+    ]
   },
   {
     "name": "pipersandler",
@@ -254,392 +234,617 @@
     "target": null,
     "count": 0,
     "errors": [
-      "workday:pipersandler.wd1.myworkdayjobs.com|pipersandler|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"12B725MWB1UXSJ\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:pipersandler.wd1.myworkdayjobs.com|pipersandler|Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"07869FMWB1UXWZ\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:pipersandler.wd1.myworkdayjobs.com|pipersandler|External_Career_Site -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"D44191MWB1UY05\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:pipersandler.wd1.myworkdayjobs.com|pipersandler|Experienced -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"C7A3CBMWB1UY46\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:pipersandler.wd1.myworkdayjobs.com|pipersandler|Search -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"AE926DMWB1UY8G\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:pipersandler.wd1.myworkdayjobs.com|pipersandler|PiperSandler -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"81A3F7MWB1UYBF\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'"
+      "workday:pipersandler.wd1.myworkdayjobs.com|pipersandler|PiperSandler -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:pipersandler.wd1.myworkdayjobs.com|pipersandler|Piper_Sandler -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:pipersandler.wd1.myworkdayjobs.com|pipersandler|PiperSandlerCareers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:pipersandler.wd1.myworkdayjobs.com|pipersandler|PSC -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:pipersandler.wd1.myworkdayjobs.com|pipersandler|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:pipersandler.wd1.myworkdayjobs.com|pipersandler|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:pipersandler.wd1.myworkdayjobs.com|pipersandler|External_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:pipersandler.wd1.myworkdayjobs.com|pipersandler|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "greenhouse:pipersandler -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "lever:pipersandler -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "ashby:pipersandler -> HTTP 404: b'Not Found'",
+      "smartrecruiters:PiperSandler -> empty"
     ]
   },
   {
-    "name": "houlihanlokey",
-    "ok": true,
-    "ats": "workday",
-    "target": "hl.wd1.myworkdayjobs.com|hl|Campus",
-    "count": 50,
-    "sample": "2028 Summer Financial Analyst (Class of 2029) - Equity Private Placements - New York"
-  },
-  {
-    "name": "stephens",
+    "name": "mesirow",
     "ok": false,
     "ats": null,
     "target": null,
     "count": 0,
     "errors": [
-      "workday:stephens.wd1.myworkdayjobs.com|stephens|External -> HTTP 401: b'{\"errorCode\":\"HTTP_401\",\"errorCaseId\":\"A35EE8MWB1UXXN\",\"httpStatus\":401,\"message\":\"Unable to verify credenti",
-      "workday:stephens.wd1.myworkdayjobs.com|stephens|Careers -> HTTP 401: b'{\"errorCode\":\"HTTP_401\",\"errorCaseId\":\"490CD4MWB1UY6T\",\"httpStatus\":401,\"message\":\"Unable to verify credenti",
-      "workday:stephens.wd1.myworkdayjobs.com|stephens|External_Career_Site -> HTTP 401: b'{\"errorCode\":\"HTTP_401\",\"errorCaseId\":\"8E1238MWB1UYG3\",\"httpStatus\":401,\"message\":\"Unable to verify credenti",
-      "workday:stephens.wd1.myworkdayjobs.com|stephens|Experienced -> HTTP 401: b'{\"errorCode\":\"HTTP_401\",\"errorCaseId\":\"5DDDDCMWB1UYUS\",\"httpStatus\":401,\"message\":\"Unable to verify credenti",
-      "workday:stephens.wd1.myworkdayjobs.com|stephens|Search -> HTTP 401: b'{\"errorCode\":\"HTTP_401\",\"errorCaseId\":\"07869FMWB1UYZN\",\"httpStatus\":401,\"message\":\"Unable to verify credenti",
-      "workday:stephens.wd1.myworkdayjobs.com|stephens|Stephens -> HTTP 401: b'{\"errorCode\":\"HTTP_401\",\"errorCaseId\":\"5DDDDCMWB1UZ8L\",\"httpStatus\":401,\"message\":\"Unable to verify credenti"
+      "workday:mesirow.wd1.myworkdayjobs.com|mesirow|Mesirow -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:mesirow.wd1.myworkdayjobs.com|mesirow|MesirowCareers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:mesirow.wd1.myworkdayjobs.com|mesirow|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:mesirow.wd1.myworkdayjobs.com|mesirow|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:mesirow.wd1.myworkdayjobs.com|mesirow|External_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:mesirow.wd1.myworkdayjobs.com|mesirow|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:mesirow.wd1.myworkdayjobs.com|mesirow|Search -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:mesirow.wd1.myworkdayjobs.com|mesirow|jobs -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"9B0D52MXOL28Z0\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "greenhouse:mesirow -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "greenhouse:mesirowfinancial -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "lever:mesirow -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "lever:mesirowfinancial -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'"
     ]
   },
   {
-    "name": "moelis",
+    "name": "bakertilly",
     "ok": false,
     "ats": null,
     "target": null,
     "count": 0,
     "errors": [
-      "workday:moelis.wd1.myworkdayjobs.com|moelis|External -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"5FD6E7MWB1UY0A\",\"httpStatus\":404,\"message\":\"not found: Job_Posting_Site_ID",
-      "workday:moelis.wd1.myworkdayjobs.com|moelis|Careers -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"4625E3MWB1UY4J\",\"httpStatus\":404,\"message\":\"not found: Job_Posting_Site_ID",
-      "workday:moelis.wd1.myworkdayjobs.com|moelis|External_Career_Site -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"80FDB0MWB1UY9M\",\"httpStatus\":404,\"message\":\"not found: Job_Posting_Site_ID",
-      "workday:moelis.wd1.myworkdayjobs.com|moelis|Experienced -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"DDD3ECMWB1UYE5\",\"httpStatus\":404,\"message\":\"not found: Job_Posting_Site_ID",
-      "workday:moelis.wd1.myworkdayjobs.com|moelis|Search -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"CC9298MWB1UYIR\",\"httpStatus\":404,\"message\":\"not found: Job_Posting_Site_ID",
-      "workday:moelis.wd1.myworkdayjobs.com|moelis|Moelis -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"06D54CMWB1UYNL\",\"httpStatus\":404,\"message\":\"not found: Job_Posting_Site_ID"
+      "workday:bakertilly.wd1.myworkdayjobs.com|bakertilly|BakerTilly -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:bakertilly.wd1.myworkdayjobs.com|bakertilly|BakerTillyCareers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:bakertilly.wd1.myworkdayjobs.com|bakertilly|Baker_Tilly -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:bakertilly.wd1.myworkdayjobs.com|bakertilly|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:bakertilly.wd1.myworkdayjobs.com|bakertilly|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:bakertilly.wd1.myworkdayjobs.com|bakertilly|External_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:bakertilly.wd1.myworkdayjobs.com|bakertilly|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:bakertilly.wd1.myworkdayjobs.com|bakertilly|Search -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "greenhouse:bakertilly -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "lever:bakertilly -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "ashby:bakertilly -> HTTP 404: b'Not Found'",
+      "smartrecruiters:BakerTilly -> empty"
     ]
   },
   {
-    "name": "evercore",
+    "name": "cibc",
     "ok": false,
     "ats": null,
     "target": null,
     "count": 0,
     "errors": [
-      "workday:evercore.wd1.myworkdayjobs.com|evercore|External -> HTTP 401: b'{\"errorCode\":\"HTTP_401\",\"errorCaseId\":\"1FA29AMWB1UY4H\",\"httpStatus\":401,\"message\":\"Unable to verify credenti",
-      "workday:evercore.wd1.myworkdayjobs.com|evercore|Careers -> HTTP 401: b'{\"errorCode\":\"HTTP_401\",\"errorCaseId\":\"3618C7MWB1UYE3\",\"httpStatus\":401,\"message\":\"Unable to verify credenti",
-      "workday:evercore.wd1.myworkdayjobs.com|evercore|External_Career_Site -> HTTP 401: b'{\"errorCode\":\"HTTP_401\",\"errorCaseId\":\"D82C4EMWB1UYLP\",\"httpStatus\":401,\"message\":\"Unable to verify credenti",
-      "workday:evercore.wd1.myworkdayjobs.com|evercore|Experienced -> HTTP 401: b'{\"errorCode\":\"HTTP_401\",\"errorCaseId\":\"565A2DMWB1UYRX\",\"httpStatus\":401,\"message\":\"Unable to verify credenti",
-      "workday:evercore.wd1.myworkdayjobs.com|evercore|Search -> HTTP 401: b'{\"errorCode\":\"HTTP_401\",\"errorCaseId\":\"DDD3ECMWB1UYW5\",\"httpStatus\":401,\"message\":\"Unable to verify credenti",
-      "workday:evercore.wd5.myworkdayjobs.com|evercore|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"B593F9MWB1UZ3X\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'"
+      "workday:cibc.wd3.myworkdayjobs.com|cibc|search -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:cibc.wd3.myworkdayjobs.com|cibc|CIBC -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:cibc.wd3.myworkdayjobs.com|cibc|campus -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:cibc.wd3.myworkdayjobs.com|cibc|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:cibc.wd3.myworkdayjobs.com|cibc|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:cibc.wd3.myworkdayjobs.com|cibc|External_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:cibc.wd3.myworkdayjobs.com|cibc|External_Career_Site -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"194113MXOL3E6B\",\"httpStatus\":404,\"message\":\"not found: Job_Posti",
+      "workday:cibc.wd3.myworkdayjobs.com|cibc|Search -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
     ]
   },
   {
-    "name": "lazard",
+    "name": "fennebresque",
     "ok": false,
     "ats": null,
     "target": null,
     "count": 0,
     "errors": [
-      "workday:lazard.wd1.myworkdayjobs.com|lazard|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"C86026MWB1UY3E\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:lazard.wd1.myworkdayjobs.com|lazard|Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"CD293BMWB1UY77\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:lazard.wd1.myworkdayjobs.com|lazard|External_Career_Site -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"C3E1ECMWB1UYBD\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:lazard.wd1.myworkdayjobs.com|lazard|Experienced -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"AE926DMWB1UYF1\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:lazard.wd1.myworkdayjobs.com|lazard|Search -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"48DD99MWB1UYPU\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:lazard.wd5.myworkdayjobs.com|lazard|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"32701CMWB1UZ17\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'"
+      "greenhouse:fennebresque -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "lever:fennebresque -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "ashby:fennebresque -> HTTP 404: b'Not Found'"
     ]
   },
   {
-    "name": "guggenheim",
+    "name": "blackarch",
     "ok": false,
     "ats": null,
     "target": null,
     "count": 0,
     "errors": [
-      "workday:guggenheimpartners.wd1.myworkdayjobs.com|guggenheimpartners|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"BF46E0MWB1UYEP\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:guggenheimpartners.wd1.myworkdayjobs.com|guggenheimpartners|Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"C7A3CBMWB1UYIX\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:guggenheimpartners.wd1.myworkdayjobs.com|guggenheimpartners|External_Career_Site -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"A35EE8MWB1UYMX\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:guggenheimpartners.wd1.myworkdayjobs.com|guggenheimpartners|Experienced -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"58AE31MWB1UYRA\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:guggenheimpartners.wd1.myworkdayjobs.com|guggenheimpartners|Search -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"4CD517MWB1UZ4Y\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:guggenheimpartners.wd1.myworkdayjobs.com|guggenheimpartners|GP -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"8A1EC8MWB1UZ97\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'"
+      "greenhouse:blackarch -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "greenhouse:blackarchpartners -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "lever:blackarch -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "lever:blackarchpartners -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'"
     ]
   },
   {
-    "name": "pjt",
-    "ok": true,
-    "ats": "workday",
-    "target": "pjtpartners.wd1.myworkdayjobs.com|pjtpartners|Careers",
-    "count": 55,
-    "sample": "Associate - Strategic Advisory (India Coverage)"
-  },
-  {
-    "name": "perellaweinberg",
+    "name": "craighallum",
     "ok": false,
     "ats": null,
     "target": null,
     "count": 0,
     "errors": [
-      "greenhouse:pwp -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
-      "greenhouse:perellaweinberg -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
-      "greenhouse:pwpartners -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'"
+      "greenhouse:craighallum -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "greenhouse:craig-hallum -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "lever:craighallum -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "lever:craig-hallum -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'"
     ]
   },
   {
-    "name": "centerview",
+    "name": "northland",
     "ok": false,
     "ats": null,
     "target": null,
     "count": 0,
     "errors": [
-      "greenhouse:centerview -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
-      "greenhouse:centerviewpartners -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'"
+      "greenhouse:northlandsecurities -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "greenhouse:northland -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "lever:northlandsecurities -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "lever:northland -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'"
     ]
   },
   {
-    "name": "lincolninternational",
+    "name": "cascadia",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "greenhouse:cascadiacapital -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "greenhouse:cascadia -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "lever:cascadiacapital -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "lever:cascadia -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'"
+    ]
+  },
+  {
+    "name": "stifel",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "workday:stifel.wd1.myworkdayjobs.com|stifel|StifelCareers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:stifel.wd1.myworkdayjobs.com|stifel|Stifel_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:stifel.wd1.myworkdayjobs.com|stifel|stifelcareers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:stifel.wd1.myworkdayjobs.com|stifel|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:stifel.wd1.myworkdayjobs.com|stifel|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:stifel.wd1.myworkdayjobs.com|stifel|External_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:stifel.wd1.myworkdayjobs.com|stifel|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:stifel.wd1.myworkdayjobs.com|stifel|Search -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "greenhouse:stifel -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "lever:stifel -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "ashby:stifel -> HTTP 404: b'Not Found'"
+    ]
+  },
+  {
+    "name": "kpmg",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "workday:kpmg.wd1.myworkdayjobs.com|kpmg|KPMG_Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"5A082DMXOL4EE0\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:kpmg.wd1.myworkdayjobs.com|kpmg|kpmgus -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:kpmg.wd1.myworkdayjobs.com|kpmg|US_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:kpmg.wd1.myworkdayjobs.com|kpmg|KPMGUS -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:kpmg.wd1.myworkdayjobs.com|kpmg|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:kpmg.wd1.myworkdayjobs.com|kpmg|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:kpmg.wd1.myworkdayjobs.com|kpmg|External_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:kpmg.wd1.myworkdayjobs.com|kpmg|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "smartrecruiters:KPMG -> empty",
+      "smartrecruiters:KPMGUS -> empty"
+    ]
+  },
+  {
+    "name": "ey",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "workday:eyglobal.wd3.myworkdayjobs.com|eyglobal|EY_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:eyglobal.wd3.myworkdayjobs.com|eyglobal|ey -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:eyglobal.wd3.myworkdayjobs.com|eyglobal|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:eyglobal.wd3.myworkdayjobs.com|eyglobal|Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"65AA89MXOL56U1\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:eyglobal.wd3.myworkdayjobs.com|eyglobal|External_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:eyglobal.wd3.myworkdayjobs.com|eyglobal|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:eyglobal.wd3.myworkdayjobs.com|eyglobal|Search -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:eyglobal.wd3.myworkdayjobs.com|eyglobal|jobs -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "smartrecruiters:EY -> empty"
+    ]
+  },
+  {
+    "name": "grantthornton",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "workday:grantthornton.wd1.myworkdayjobs.com|grantthornton|GT_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:grantthornton.wd1.myworkdayjobs.com|grantthornton|GrantThornton -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:grantthornton.wd1.myworkdayjobs.com|grantthornton|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:grantthornton.wd1.myworkdayjobs.com|grantthornton|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:grantthornton.wd1.myworkdayjobs.com|grantthornton|External_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:grantthornton.wd1.myworkdayjobs.com|grantthornton|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:grantthornton.wd1.myworkdayjobs.com|grantthornton|Search -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:grantthornton.wd1.myworkdayjobs.com|grantthornton|jobs -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "greenhouse:grantthornton -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "lever:grantthornton -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "ashby:grantthornton -> HTTP 404: b'Not Found'",
+      "smartrecruiters:GrantThornton -> empty"
+    ]
+  },
+  {
+    "name": "bdo",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "workday:bdo.wd1.myworkdayjobs.com|bdo|BDO -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:bdo.wd1.myworkdayjobs.com|bdo|BDOCareers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:bdo.wd1.myworkdayjobs.com|bdo|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:bdo.wd1.myworkdayjobs.com|bdo|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:bdo.wd1.myworkdayjobs.com|bdo|External_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:bdo.wd1.myworkdayjobs.com|bdo|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:bdo.wd1.myworkdayjobs.com|bdo|Search -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:bdo.wd1.myworkdayjobs.com|bdo|jobs -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "greenhouse:bdo -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "greenhouse:bdousa -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "lever:bdo -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "lever:bdousa -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'"
+    ]
+  },
+  {
+    "name": "rsm",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "workday:rsm.wd1.myworkdayjobs.com|rsm|RSMCareers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:rsm.wd1.myworkdayjobs.com|rsm|RSM -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:rsm.wd1.myworkdayjobs.com|rsm|RSMUSCareers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:rsm.wd1.myworkdayjobs.com|rsm|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:rsm.wd1.myworkdayjobs.com|rsm|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:rsm.wd1.myworkdayjobs.com|rsm|External_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:rsm.wd1.myworkdayjobs.com|rsm|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:rsm.wd1.myworkdayjobs.com|rsm|Search -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "smartrecruiters:RSMUSLLP -> empty",
+      "smartrecruiters:RSM -> empty"
+    ]
+  },
+  {
+    "name": "gtcr",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "greenhouse:gtcr -> empty",
+      "lever:gtcr -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "ashby:gtcr -> HTTP 404: b'Not Found'"
+    ]
+  },
+  {
+    "name": "madisondearborn",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "greenhouse:madisondearborn -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "greenhouse:mdcp -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "lever:madisondearborn -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "lever:mdcp -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'"
+    ]
+  },
+  {
+    "name": "windpoint",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "greenhouse:windpointpartners -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "greenhouse:windpoint -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "lever:windpointpartners -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "lever:windpoint -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'"
+    ]
+  },
+  {
+    "name": "ridgemont",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "greenhouse:ridgemontequity -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "greenhouse:ridgemont -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "lever:ridgemontequity -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "lever:ridgemont -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'"
+    ]
+  },
+  {
+    "name": "llr",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "greenhouse:llrpartners -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "greenhouse:llr -> empty",
+      "lever:llrpartners -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "lever:llr -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'"
+    ]
+  },
+  {
+    "name": "incline",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "greenhouse:inclineequity -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "greenhouse:incline -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "lever:inclineequity -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "lever:incline -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'"
+    ]
+  },
+  {
+    "name": "barings",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "workday:barings.wd1.myworkdayjobs.com|barings|Barings -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:barings.wd1.myworkdayjobs.com|barings|BaringsCareers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:barings.wd1.myworkdayjobs.com|barings|Barings_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:barings.wd1.myworkdayjobs.com|barings|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:barings.wd1.myworkdayjobs.com|barings|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:barings.wd1.myworkdayjobs.com|barings|External_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:barings.wd1.myworkdayjobs.com|barings|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:barings.wd1.myworkdayjobs.com|barings|Search -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "greenhouse:barings -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "lever:barings -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "ashby:barings -> HTTP 404: b'Not Found'"
+    ]
+  },
+  {
+    "name": "golub",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "workday:golubcapital.wd1.myworkdayjobs.com|golubcapital|Golub -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:golubcapital.wd1.myworkdayjobs.com|golubcapital|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:golubcapital.wd1.myworkdayjobs.com|golubcapital|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:golubcapital.wd1.myworkdayjobs.com|golubcapital|External_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:golubcapital.wd1.myworkdayjobs.com|golubcapital|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:golubcapital.wd1.myworkdayjobs.com|golubcapital|Search -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:golubcapital.wd1.myworkdayjobs.com|golubcapital|jobs -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:golubcapital.wd5.myworkdayjobs.com|golubcapital|Golub -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "greenhouse:golubcapital -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "greenhouse:golub -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "lever:golubcapital -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "lever:golub -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'"
+    ]
+  },
+  {
+    "name": "monroe",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "greenhouse:monroecapital -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "greenhouse:monroe -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "lever:monroecapital -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "lever:monroe -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'"
+    ]
+  },
+  {
+    "name": "twinbrook",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "greenhouse:twinbrook -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "greenhouse:twinbrookcapital -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "lever:twinbrook -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "lever:twinbrookcapital -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'"
+    ]
+  },
+  {
+    "name": "audax",
     "ok": true,
     "ats": "greenhouse",
-    "target": "lincolninternational",
-    "count": 37,
-    "sample": "2027 Full-Time Analyst, Valuations & Opinions Group "
+    "target": "audaxgroup",
+    "count": 3,
+    "sample": "Associate, Private Debt"
   },
   {
-    "name": "harriswilliams",
+    "name": "hps",
     "ok": false,
     "ats": null,
     "target": null,
     "count": 0,
     "errors": [
-      "greenhouse:harriswilliams -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
-      "workday:harriswilliams.wd1.myworkdayjobs.com|harriswilliams|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"AAD508MWB1UZ66\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:harriswilliams.wd1.myworkdayjobs.com|harriswilliams|Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"C86026MWB1UZAJ\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:harriswilliams.wd1.myworkdayjobs.com|harriswilliams|External_Career_Site -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"5FD6E7MWB1UZF2\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:harriswilliams.wd1.myworkdayjobs.com|harriswilliams|Experienced -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"624A66MWB1UZIV\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:harriswilliams.wd1.myworkdayjobs.com|harriswilliams|Search -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"E17060MWB1UZO6\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'"
+      "workday:hps.wd1.myworkdayjobs.com|hps|HPS -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:hps.wd1.myworkdayjobs.com|hps|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:hps.wd1.myworkdayjobs.com|hps|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:hps.wd1.myworkdayjobs.com|hps|External_Careers -> HTTP 401: b'{\"errorCode\":\"HTTP_401\",\"errorCaseId\":\"83B076MXOL916X\",\"httpStatus\":401,\"message\":\"Unable to verif",
+      "workday:hps.wd1.myworkdayjobs.com|hps|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:hps.wd1.myworkdayjobs.com|hps|Search -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:hps.wd1.myworkdayjobs.com|hps|jobs -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:hps.wd5.myworkdayjobs.com|hps|HPS -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "greenhouse:hpspartners -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "greenhouse:hps -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "lever:hpspartners -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "lever:hps -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'"
     ]
   },
   {
-    "name": "cantor",
+    "name": "blueowl",
     "ok": false,
     "ats": null,
     "target": null,
     "count": 0,
     "errors": [
-      "workday:cantor.wd1.myworkdayjobs.com|cantor|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"4032E1MWB1UZE1\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:cantor.wd1.myworkdayjobs.com|cantor|Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"4032E1MWB1UZHL\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:cantor.wd1.myworkdayjobs.com|cantor|External_Career_Site -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"E1BAEDMWB1UZKU\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:cantor.wd1.myworkdayjobs.com|cantor|Experienced -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"07869FMWB1UZPA\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:cantor.wd1.myworkdayjobs.com|cantor|Search -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"CB9734MWB1UZTK\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:cantor.wd5.myworkdayjobs.com|cantor|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"18CD81MWB1UZXH\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'"
+      "workday:blueowl.wd1.myworkdayjobs.com|blueowl|BlueOwl -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:blueowl.wd1.myworkdayjobs.com|blueowl|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:blueowl.wd1.myworkdayjobs.com|blueowl|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:blueowl.wd1.myworkdayjobs.com|blueowl|External_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:blueowl.wd1.myworkdayjobs.com|blueowl|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:blueowl.wd1.myworkdayjobs.com|blueowl|Search -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:blueowl.wd1.myworkdayjobs.com|blueowl|jobs -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:blueowl.wd5.myworkdayjobs.com|blueowl|BlueOwl -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "greenhouse:blueowl -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "greenhouse:blueowlcapital -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
+      "lever:blueowl -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'",
+      "lever:blueowlcapital -> HTTP 404: b'{\"ok\":false,\"error\":\"Document not found\"}'"
     ]
   },
   {
-    "name": "oppenheimer",
+    "name": "huntington",
+    "ok": true,
+    "ats": "workday",
+    "target": "huntington.wd12.myworkdayjobs.com|huntington|HNBcareers",
+    "count": 735,
+    "sample": "Customer Experience Banker (Part-time) - Allen Park, MI"
+  },
+  {
+    "name": "fifththird",
     "ok": false,
     "ats": null,
     "target": null,
     "count": 0,
     "errors": [
-      "workday:opco.wd1.myworkdayjobs.com|opco|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"1FCEB9MWB1UZM1\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:opco.wd1.myworkdayjobs.com|opco|Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"490CD4MWB1UZXE\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:opco.wd1.myworkdayjobs.com|opco|External_Career_Site -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"8438F8MWB1V02Z\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:opco.wd1.myworkdayjobs.com|opco|Experienced -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"3618C7MWB1V06L\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:opco.wd1.myworkdayjobs.com|opco|Search -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"25D017MWB1V09G\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:opco.wd5.myworkdayjobs.com|opco|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"1B1070MWB1V0OB\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'"
+      "workday:fifththird.wd1.myworkdayjobs.com|fifththird|53 -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:fifththird.wd1.myworkdayjobs.com|fifththird|FifthThird -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:fifththird.wd1.myworkdayjobs.com|fifththird|FifthThirdCareers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:fifththird.wd1.myworkdayjobs.com|fifththird|Fifth_Third -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:fifththird.wd1.myworkdayjobs.com|fifththird|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:fifththird.wd1.myworkdayjobs.com|fifththird|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:fifththird.wd1.myworkdayjobs.com|fifththird|External_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:fifththird.wd1.myworkdayjobs.com|fifththird|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
     ]
   },
   {
-    "name": "blackrock",
-    "ok": true,
-    "ats": "workday",
-    "target": "blackrock.wd1.myworkdayjobs.com|blackrock|BlackRock_Professional",
-    "count": 278,
-    "sample": "Lead Platform Engineer\u00a0-Vice President"
-  },
-  {
-    "name": "blackstone",
-    "ok": true,
-    "ats": "workday",
-    "target": "blackstone.wd1.myworkdayjobs.com|blackstone|Blackstone_Careers",
-    "count": 127,
-    "sample": "Full-Stack Developer, VP \u2013 Investor Portal"
-  },
-  {
-    "name": "kkr",
+    "name": "citizens",
     "ok": false,
     "ats": null,
     "target": null,
     "count": 0,
     "errors": [
-      "workday:kkr.wd1.myworkdayjobs.com|kkr|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"82F2B2MWB1UZUL\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:kkr.wd1.myworkdayjobs.com|kkr|Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"6CB770MWB1UZY9\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:kkr.wd1.myworkdayjobs.com|kkr|External_Career_Site -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"BF46E0MWB1V03C\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:kkr.wd1.myworkdayjobs.com|kkr|Experienced -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"4470B3MWB1V079\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:kkr.wd1.myworkdayjobs.com|kkr|Search -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"4625E3MWB1V0C2\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:kkr.wd1.myworkdayjobs.com|kkr|KKR -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"2356E5MWB1V0F0\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'"
+      "workday:citizens.wd1.myworkdayjobs.com|citizens|citizensbank -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:citizens.wd1.myworkdayjobs.com|citizens|Citizens -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:citizens.wd1.myworkdayjobs.com|citizens|CitizensCareers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:citizens.wd1.myworkdayjobs.com|citizens|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:citizens.wd1.myworkdayjobs.com|citizens|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:citizens.wd1.myworkdayjobs.com|citizens|External_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:citizens.wd1.myworkdayjobs.com|citizens|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:citizens.wd1.myworkdayjobs.com|citizens|Search -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
     ]
   },
   {
-    "name": "carlyle",
-    "ok": true,
-    "ats": "workday",
-    "target": "carlyle.wd1.myworkdayjobs.com|carlyle|Carlyle",
-    "count": 66,
-    "sample": "Investment Data Scientist"
-  },
-  {
-    "name": "apollo",
+    "name": "firstcitizens",
     "ok": false,
     "ats": null,
     "target": null,
     "count": 0,
     "errors": [
-      "workday:apollo.wd1.myworkdayjobs.com|apollo|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"C3E1ECMWB1UZVS\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:apollo.wd1.myworkdayjobs.com|apollo|Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"3E4B4EMWB1V007\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:apollo.wd1.myworkdayjobs.com|apollo|External_Career_Site -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"3618C7MWB1V03H\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:apollo.wd1.myworkdayjobs.com|apollo|Experienced -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"823342MWB1V06W\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:apollo.wd1.myworkdayjobs.com|apollo|Search -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"3E4B4EMWB1V09H\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'",
-      "workday:apollo.wd1.myworkdayjobs.com|apollo|Apollo -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"E9A801MWB1V0CT\",\"httpStatus\":422,\"message\":\"\",\"messageParams\":{}}'"
+      "workday:firstcitizens.wd1.myworkdayjobs.com|firstcitizens|FirstCitizens -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:firstcitizens.wd1.myworkdayjobs.com|firstcitizens|FCB -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:firstcitizens.wd1.myworkdayjobs.com|firstcitizens|First_Citizens -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:firstcitizens.wd1.myworkdayjobs.com|firstcitizens|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:firstcitizens.wd1.myworkdayjobs.com|firstcitizens|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:firstcitizens.wd1.myworkdayjobs.com|firstcitizens|External_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:firstcitizens.wd1.myworkdayjobs.com|firstcitizens|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:firstcitizens.wd1.myworkdayjobs.com|firstcitizens|Search -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
     ]
   },
   {
-    "name": "ares",
-    "ok": true,
-    "ats": "workday",
-    "target": "aresmgmt.wd1.myworkdayjobs.com|aresmgmt|External",
-    "count": 233,
-    "sample": "Senior Associate, Investment Operations, Global Asset Servicing"
-  },
-  {
-    "name": "troweprice",
-    "ok": true,
-    "ats": "workday",
-    "target": "troweprice.wd5.myworkdayjobs.com|troweprice|TRowePrice",
-    "count": 135,
-    "sample": "Senior Portfolio Investment Analyst \u2013 Equity"
-  },
-  {
-    "name": "northerntrust",
-    "ok": true,
-    "ats": "workday",
-    "target": "ntrs.wd1.myworkdayjobs.com|ntrs|northerntrust",
-    "count": 642,
-    "sample": "Cybersecurity Governance Lead"
-  },
-  {
-    "name": "statestreet",
-    "ok": true,
-    "ats": "workday",
-    "target": "statestreet.wd1.myworkdayjobs.com|statestreet|Global",
-    "count": 1176,
-    "sample": "Program Manager"
-  },
-  {
-    "name": "invesco",
-    "ok": true,
-    "ats": "workday",
-    "target": "invesco.wd1.myworkdayjobs.com|invesco|IVZ",
-    "count": 218,
-    "sample": "Front Office Operations Analyst II, ETF & Index Fixed Income EMEA & NA"
-  },
-  {
-    "name": "franklintempleton",
+    "name": "associated",
     "ok": false,
     "ats": null,
     "target": null,
     "count": 0,
     "errors": [
-      "workday:franklintempleton.wd5.myworkdayjobs.com|franklintempleton|Primary-External-1 -> empty"
+      "workday:associatedbank.wd1.myworkdayjobs.com|associatedbank|AssociatedBank -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:associatedbank.wd1.myworkdayjobs.com|associatedbank|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:associatedbank.wd1.myworkdayjobs.com|associatedbank|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:associatedbank.wd1.myworkdayjobs.com|associatedbank|External_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:associatedbank.wd1.myworkdayjobs.com|associatedbank|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:associatedbank.wd1.myworkdayjobs.com|associatedbank|Search -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:associatedbank.wd1.myworkdayjobs.com|associatedbank|jobs -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:associatedbank.wd5.myworkdayjobs.com|associatedbank|AssociatedBank -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
     ]
   },
   {
-    "name": "pimco",
-    "ok": true,
-    "ats": "workday",
-    "target": "pimco.wd1.myworkdayjobs.com|pimco|pimco-careers",
-    "count": 161,
-    "sample": "Associate, ETF & Alternatives Marketing"
-  },
-  {
-    "name": "vanguard",
-    "ok": true,
-    "ats": "workday",
-    "target": "vanguard.wd5.myworkdayjobs.com|vanguard|vanguard_external",
-    "count": 328,
-    "sample": "Financial Advisor"
-  },
-  {
-    "name": "wellington",
-    "ok": true,
-    "ats": "workday",
-    "target": "wellington.wd5.myworkdayjobs.com|wellington|External",
-    "count": 118,
-    "sample": "Product Owner, Investment Risk"
-  },
-  {
-    "name": "nuveen",
-    "ok": true,
-    "ats": "workday",
-    "target": "tiaa.wd1.myworkdayjobs.com|tiaa|Search",
-    "count": 157,
-    "sample": "Institutional Onboarding Consultant"
-  },
-  {
-    "name": "point72",
-    "ok": true,
-    "ats": "greenhouse",
-    "target": "point72",
-    "count": 197,
-    "sample": "2027 Economist Intern"
-  },
-  {
-    "name": "aqr",
-    "ok": true,
-    "ats": "greenhouse",
-    "target": "aqr",
-    "count": 52,
-    "sample": "2027 Business Development Analyst - US Wealth"
-  },
-  {
-    "name": "bridgewater",
-    "ok": true,
-    "ats": "greenhouse",
-    "target": "bridgewater89",
-    "count": 19,
-    "sample": "2027 Investment Associate Intern "
-  },
-  {
-    "name": "generalatlantic",
-    "ok": true,
-    "ats": "greenhouse",
-    "target": "generalatlantic",
-    "count": 13,
-    "sample": "Analyst, China"
-  },
-  {
-    "name": "citadel",
+    "name": "wintrust",
     "ok": false,
     "ats": null,
     "target": null,
     "count": 0,
     "errors": [
-      "greenhouse:citadel -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'",
-      "greenhouse:citadelsecurities -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'"
+      "workday:wintrust.wd1.myworkdayjobs.com|wintrust|Wintrust -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:wintrust.wd1.myworkdayjobs.com|wintrust|WintrustCareers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:wintrust.wd1.myworkdayjobs.com|wintrust|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:wintrust.wd1.myworkdayjobs.com|wintrust|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:wintrust.wd1.myworkdayjobs.com|wintrust|External_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:wintrust.wd1.myworkdayjobs.com|wintrust|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:wintrust.wd1.myworkdayjobs.com|wintrust|Search -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:wintrust.wd1.myworkdayjobs.com|wintrust|jobs -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
     ]
   },
   {
-    "name": "drw",
-    "ok": true,
-    "ats": "greenhouse",
-    "target": "drweng",
-    "count": 162,
-    "sample": "AI Enablement Engineer"
-  },
-  {
-    "name": "jumptrading",
-    "ok": true,
-    "ats": "greenhouse",
-    "target": "jumptrading",
-    "count": 91,
-    "sample": "Campus AI/ML Researcher (Intern)"
-  },
-  {
-    "name": "virtu",
-    "ok": true,
-    "ats": "greenhouse",
-    "target": "virtu",
-    "count": 44,
-    "sample": "2027 Internship \u2013 Core Operations Engineer "
-  },
-  {
-    "name": "tworivers",
+    "name": "oldnational",
     "ok": false,
     "ats": null,
     "target": null,
     "count": 0,
     "errors": [
-      "greenhouse:twosigma -> HTTP 404: b'{\"status\":404,\"error\":\"Job not found\"}'"
+      "workday:oldnational.wd1.myworkdayjobs.com|oldnational|OldNational -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:oldnational.wd1.myworkdayjobs.com|oldnational|ONB -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:oldnational.wd1.myworkdayjobs.com|oldnational|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:oldnational.wd1.myworkdayjobs.com|oldnational|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:oldnational.wd1.myworkdayjobs.com|oldnational|External_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:oldnational.wd1.myworkdayjobs.com|oldnational|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:oldnational.wd1.myworkdayjobs.com|oldnational|Search -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:oldnational.wd1.myworkdayjobs.com|oldnational|jobs -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
+    ]
+  },
+  {
+    "name": "regions",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "workday:regions.wd1.myworkdayjobs.com|regions|Regions_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:regions.wd1.myworkdayjobs.com|regions|Regions -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:regions.wd1.myworkdayjobs.com|regions|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:regions.wd1.myworkdayjobs.com|regions|Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"350D3EMXOLEBL8\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:regions.wd1.myworkdayjobs.com|regions|External_Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"481CE4MXOLECTH\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:regions.wd1.myworkdayjobs.com|regions|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:regions.wd1.myworkdayjobs.com|regions|Search -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:regions.wd1.myworkdayjobs.com|regions|jobs -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
+    ]
+  },
+  {
+    "name": "comerica",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "workday:comerica.wd1.myworkdayjobs.com|comerica|Comerica -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:comerica.wd1.myworkdayjobs.com|comerica|ComericaCareers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:comerica.wd1.myworkdayjobs.com|comerica|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:comerica.wd1.myworkdayjobs.com|comerica|Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:comerica.wd1.myworkdayjobs.com|comerica|External_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:comerica.wd1.myworkdayjobs.com|comerica|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:comerica.wd1.myworkdayjobs.com|comerica|Search -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:comerica.wd1.myworkdayjobs.com|comerica|jobs -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
+    ]
+  },
+  {
+    "name": "keybank",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "workday:keybank.wd5.myworkdayjobs.com|keybank|External_Career_Site -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
+    ]
+  },
+  {
+    "name": "citi",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "workday:citi.wd5.myworkdayjobs.com|citi|2 -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
     ]
   }
 ]
