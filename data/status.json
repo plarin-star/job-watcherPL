@@ -1,15 +1,15 @@
 {
-  "run_time": "2026-12-15T11:13:50Z",
+  "run_time": "2026-12-15T11:56:34Z",
   "first_run_date": "2026-11-10",
   "days_with_success": 36,
-  "open": 11701,
-  "new_today": 1590,
+  "open": 11705,
+  "new_today": 1591,
   "removed_today": 1594,
   "sources": [
     {
       "name": "alixpartners",
       "ok": true,
-      "count": 150
+      "count": 151
     },
     {
       "name": "houlihanlokey",
@@ -64,7 +64,7 @@
     {
       "name": "huntington",
       "ok": true,
-      "count": 735
+      "count": 734
     },
     {
       "name": "pnc",
@@ -74,7 +74,7 @@
     {
       "name": "usbank",
       "ok": true,
-      "count": 1179
+      "count": 1182
     },
     {
       "name": "truist",
@@ -94,7 +94,7 @@
     {
       "name": "jpmorgan",
       "ok": true,
-      "count": 888
+      "count": 889
     }
   ]
 }
