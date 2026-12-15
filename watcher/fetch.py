@@ -111,8 +111,17 @@ def fetch_workday(source):
     the payload's "locations" map (externalPath -> list of locations), so the build can match
     them to my cities from the raw file alone.
     """
-    base = f"https://{source['host']}/wday/cxs/{source['tenant']}/{source['site']}"
     term = source.get("search_term", "")
+    # Try Workday's second address first (see sources.py), then the usual one.
+    pod = re.search(r"\.(wd\d+)\.", source["host"]).group(1)
+    bases = [f"https://{h}/wday/cxs/{source['tenant']}/{source['site']}"
+             for h in (f"{pod}.myworkdaysite.com", source["host"])]
+    base = bases[0]
+    try:
+        get_json(base + "/jobs", {"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": term}, rate_waits=())
+    except Exception:
+        base = bases[1]
+    time.sleep(WORKDAY_PAUSE)
     postings, offset, total = [], 0, None
     while True:
         page = get_json(base + "/jobs", {"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": term})

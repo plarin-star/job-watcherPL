@@ -1,10 +1,15 @@
 """The watch list: every employer job board the pipeline reads, with its applicant tracking system.
 
-Twenty-five employers for an investment / banking analyst search: big-name banks and firms,
-middle-market and boutique investment banks, and asset managers.
+My personal search: entry-level restructuring, middle-market investment banking, valuation
+advisory, private equity / private credit, and credit and commercial banking, focused on
+Chicago, Charlotte, Minneapolis, Milwaukee, Columbus, Philadelphia, Pittsburgh and Seattle.
+The firms come from my career guide; boutiques and small private equity firms there have no
+job board a program can read, so they are not on this list.
 
-Each board returns JSON to a request made with no login. JPMorgan Chase's board returns
-more than 5,000 postings, so it is requested with the search term "analyst".
+Workday boards are read through Workday's second address, wdN.myworkdaysite.com: from
+GitHub's servers the usual address (tenant.wdN.myworkdayjobs.com) answers HTTP 429 to
+nearly every request, while this one answers normally. JPMorgan Chase's board returns more
+than 5,000 postings, so it is requested with the search term "analyst".
 """
 
 
@@ -34,34 +39,28 @@ def _wd(name, employer, host, tenant, site):
 
 
 SOURCES = [
-    # Big names
-    {"name": "goldmansachs", "employer": "Goldman Sachs", "ats": "goldman"},
-    _oracle("jpmorgan", "JPMorgan Chase", "jpmc.fa.oraclecloud.com", "CX_1001", search_term="analyst"),
-    _wd("morganstanley", "Morgan Stanley", "ms.wd5.myworkdayjobs.com", "ms", "External"),
-    _wd("bankofamerica", "Bank of America", "ghr.wd1.myworkdayjobs.com", "ghr", "Lateral-US"),
-    _wd("wellsfargo", "Wells Fargo", "wf.wd1.myworkdayjobs.com", "wf", "WellsFargoJobs"),
-    _wd("barclays", "Barclays", "barclays.wd3.myworkdayjobs.com", "barclays", "External_Career_Site_Barclays"),
-    _wd("deutschebank", "Deutsche Bank", "db.wd3.myworkdayjobs.com", "db", "DBWebsite"),
-    _sr("deloitte", "Deloitte", "Deloitte6"),
-    # Middle-market and boutique investment banks
-    _wd("raymondjames", "Raymond James", "raymondjames.wd1.myworkdayjobs.com", "raymondjames", "RaymondJamesCareers"),
+    # Restructuring and valuation advisory
+    _gh("alixpartners", "AlixPartners"),
     _wd("houlihanlokey", "Houlihan Lokey", "hl.wd1.myworkdayjobs.com", "hl", "Campus"),
-    _wd("pjtpartners", "PJT Partners", "pjtpartners.wd1.myworkdayjobs.com", "pjtpartners", "Careers"),
+    _wd("rsm", "RSM US", "rsm.wd1.myworkdayjobs.com", "rsm", "RSMCareers"),
+    _sr("deloitte", "Deloitte", "Deloitte6"),
+    # Middle-market investment banks
     _gh("williamblair", "William Blair"),
     _gh("lincolninternational", "Lincoln International"),
-    _wd("rbc", "RBC", "rbc.wd3.myworkdayjobs.com", "rbc", "RBCGLOBAL1"),
+    _wd("baird", "Baird", "baird.wd1.myworkdayjobs.com", "baird", "Careers"),
+    _wd("raymondjames", "Raymond James", "raymondjames.wd1.myworkdayjobs.com", "raymondjames", "RaymondJamesCareers"),
+    # Private equity and private credit
+    _wd("barings", "Barings", "barings.wd1.myworkdayjobs.com", "barings", "Barings"),
+    _gh("audax", "Audax Group", slug="audaxgroup"),
+    # Credit and commercial banking
     _wd("bmo", "BMO", "bmo.wd3.myworkdayjobs.com", "bmo", "External"),
-    # Asset managers and private equity
-    _wd("blackrock", "BlackRock", "blackrock.wd1.myworkdayjobs.com", "blackrock", "BlackRock_Professional"),
-    _wd("blackstone", "Blackstone", "blackstone.wd1.myworkdayjobs.com", "blackstone", "Blackstone_Careers"),
-    _wd("fidelity", "Fidelity Investments", "fmr.wd1.myworkdayjobs.com", "fmr", "FidelityCareers"),
-    _wd("troweprice", "T. Rowe Price", "troweprice.wd5.myworkdayjobs.com", "troweprice", "TRowePrice"),
-    _wd("pimco", "PIMCO", "pimco.wd1.myworkdayjobs.com", "pimco", "pimco-careers"),
-    _wd("carlyle", "Carlyle", "carlyle.wd1.myworkdayjobs.com", "carlyle", "Carlyle"),
-    _gh("point72", "Point72"),
-    _wd("ares", "Ares Management", "aresmgmt.wd1.myworkdayjobs.com", "aresmgmt", "External"),
-    _wd("invesco", "Invesco", "invesco.wd1.myworkdayjobs.com", "invesco", "IVZ"),
-    _wd("vanguard", "Vanguard", "vanguard.wd5.myworkdayjobs.com", "vanguard", "vanguard_external"),
+    _wd("huntington", "Huntington", "huntington.wd12.myworkdayjobs.com", "huntington", "HNBcareers"),
+    _wd("pnc", "PNC", "pnc.wd5.myworkdayjobs.com", "pnc", "External"),
+    _wd("usbank", "U.S. Bank", "usbank.wd1.myworkdayjobs.com", "usbank", "US_Bank_Careers"),
+    _wd("truist", "Truist", "truist.wd1.myworkdayjobs.com", "truist", "Careers"),
+    _wd("wellsfargo", "Wells Fargo", "wf.wd1.myworkdayjobs.com", "wf", "WellsFargoJobs"),
+    _wd("bankofamerica", "Bank of America", "ghr.wd1.myworkdayjobs.com", "ghr", "Lateral-US"),
+    _oracle("jpmorgan", "JPMorgan Chase", "jpmc.fa.oraclecloud.com", "CX_1001", search_term="analyst"),
 ]
 
 SOURCES_BY_NAME = {s["name"]: s for s in SOURCES}

@@ -26,14 +26,19 @@ def latest_day(status):
 def changes(rows, day):
     new = [r for r in rows if r["first_seen"] == day and r["first_run"] == "false"]
     removed = [r for r in rows if r["removed_date"] == day]
-    key = lambda r: (r["in_role"] != "true", r["employer"], r["title"])  # in-role first
+    # my fields in my cities first, then my fields anywhere, then everything else
+    key = lambda r: (r["in_role"] != "true", not r.get("city"), r["employer"], r["title"])
     return sorted(new, key=key), sorted(removed, key=key)
 
 
 def _lines(rows):
     out = []
     for r in rows:
-        star = " ⭐" if r["in_role"] == "true" else ""
+        star = ""
+        if r["in_role"] == "true":
+            star = " ⭐ " + r["fields"].replace(";", ", ").replace("_", " ") if r.get("fields") else " ⭐"
+            if r.get("city"):
+                star += " · 📍 " + r["city"].replace(";", ", ")
         where = f" — {r['location']}" if r["location"] else ""
         out.append(f"- [{r['title']}]({r['url']}) · {r['employer']}{where}{star}")
     return out
@@ -51,7 +56,8 @@ def build_body(rows, status, site_url=""):
         f"**Sources:** {len(status['sources']) - len(failed)} of {len(status['sources'])} succeeded"
         + (f" (failed: {', '.join(failed)})" if failed else ""),
         "",
-        "⭐ marks postings in my role (investment / banking analyst, entry and mid level).",
+        "⭐ marks postings in my fields (restructuring, banking, valuation, private equity, credit); "
+        "📍 marks the ones in my eight cities, which are listed first.",
     ]
     if site_url:
         head.append(f"Full lists: {site_url}")

@@ -2,9 +2,9 @@
   "run_time": "2026-12-15T06:30:35Z",
   "first_run_date": "2026-11-10",
   "days_with_success": 36,
-  "open": 12219,
-  "new_today": 51,
-  "removed_today": 43,
+  "open": 5438,
+  "new_today": 28,
+  "removed_today": 29,
   "sources": [
     {
       "name": "goldmansachs",

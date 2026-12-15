@@ -23,6 +23,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 60   # Workday boards are read slowly, one at a time
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -3,9 +3,14 @@
 [![Tests](https://github.com/plarin-star/job-watcherPL/actions/workflows/tests.yml/badge.svg)](https://github.com/plarin-star/job-watcherPL/actions/workflows/tests.yml)
 [![Daily run](https://github.com/plarin-star/job-watcherPL/actions/workflows/daily.yml/badge.svg)](https://github.com/plarin-star/job-watcherPL/actions/workflows/daily.yml)
 
-A tool that watches the job market for **investment and banking analyst** roles. Every day, on its
-own, it pulls the open positions at 25 employers, compares them with the day before, records what
-is new and what is gone, and publishes the result.
+My personal job watcher for **entry-level restructuring, middle-market investment banking, valuation
+advisory, private equity and credit roles** in **Chicago, Charlotte, Minneapolis, Milwaukee,
+Columbus, Philadelphia, Pittsburgh and Seattle**. Every day, on its own, it pulls the open positions
+at 18 employers, compares them with the day before, records what is new and what is gone, and
+publishes the result.
+
+It started as my Financial Data Analytics course project (watching since 2026-11-10) and was
+retargeted for my own search in December 2026.
 
 **Live site:** https://plarin-star.github.io/job-watcherPL/
 
@@ -46,66 +51,84 @@ pip install -r requirements-dev.txt && python -m pytest   # run the tests
 
 ## Sources
 
-25 employers, each read through the JSON API of the applicant tracking system that hosts its job
-board, with no login.
+18 employers from my career guide, each read through the JSON API of the applicant tracking system
+that hosts its job board, with no login.
 
-| Employer | Source name | Applicant tracking system |
-|---|---|---|
-| Goldman Sachs | `goldmansachs` | Goldman Sachs careers API (higher.gs.com) |
-| JPMorgan Chase | `jpmorgan` | Oracle Recruiting Cloud |
-| Morgan Stanley | `morganstanley` | Workday |
-| Bank of America | `bankofamerica` | Workday |
-| Wells Fargo | `wellsfargo` | Workday |
-| Barclays | `barclays` | Workday |
-| Deutsche Bank | `deutschebank` | Workday |
-| Deloitte | `deloitte` | SmartRecruiters |
-| Raymond James | `raymondjames` | Workday |
-| Houlihan Lokey | `houlihanlokey` | Workday |
-| PJT Partners | `pjtpartners` | Workday |
-| William Blair | `williamblair` | Greenhouse |
-| Lincoln International | `lincolninternational` | Greenhouse |
-| RBC | `rbc` | Workday |
-| BMO | `bmo` | Workday |
-| BlackRock | `blackrock` | Workday |
-| Blackstone | `blackstone` | Workday |
-| Fidelity Investments | `fidelity` | Workday |
-| T. Rowe Price | `troweprice` | Workday |
-| PIMCO | `pimco` | Workday |
-| Carlyle | `carlyle` | Workday |
-| Point72 | `point72` | Greenhouse |
-| Ares Management | `ares` | Workday |
-| Invesco | `invesco` | Workday |
-| Vanguard | `vanguard` | Workday |
+| Employer | Source name | Applicant tracking system | Why it is here |
+|---|---|---|---|
+| AlixPartners | `alixpartners` | Greenhouse | Restructuring |
+| Houlihan Lokey | `houlihanlokey` | Workday (campus board) | Restructuring, valuation, banking |
+| RSM US | `rsm` | Workday | Valuation and transaction advisory |
+| Deloitte | `deloitte` | SmartRecruiters | Valuation and transaction advisory |
+| William Blair | `williamblair` | Greenhouse | Middle-market banking (Chicago) |
+| Lincoln International | `lincolninternational` | Greenhouse | Banking, restructuring, valuations (Chicago) |
+| Baird | `baird` | Workday | Middle-market banking (Chicago, Milwaukee) |
+| Raymond James | `raymondjames` | Workday | Banking, including restructuring |
+| Barings | `barings` | Workday | Private credit (Charlotte, Chicago) |
+| Audax Group | `audax` | Greenhouse | Private equity and private credit |
+| BMO | `bmo` | Workday | Commercial and corporate banking (Chicago, Milwaukee) |
+| Huntington | `huntington` | Workday | Credit analyst program (Columbus, Chicago, Pittsburgh) |
+| PNC | `pnc` | Workday | Commercial banking (Pittsburgh) |
+| U.S. Bank | `usbank` | Workday | Commercial banking (Minneapolis) |
+| Truist | `truist` | Workday | Commercial banking (Charlotte) |
+| Wells Fargo | `wellsfargo` | Workday | Commercial banking (Charlotte) |
+| Bank of America | `bankofamerica` | Workday | Commercial banking (Charlotte) |
+| JPMorgan Chase | `jpmorgan` | Oracle Recruiting Cloud | Commercial lending (Columbus, Chicago) |
+
+**Workday.** From GitHub's servers, Workday's usual address (`tenant.wdN.myworkdayjobs.com`) started
+answering HTTP 429 (too many requests) to nearly every request in December 2026, even one request at
+a time. Its second address, `wdN.myworkdaysite.com`, answers normally, so the pipeline reads every
+Workday board there first and falls back to the usual address. Workday boards are read one at a
+time with a one-second pause between requests, and a 429 waits 20, 60 and then 120 seconds before
+the source is given up for the day.
 
 **Search term.** JPMorgan Chase's board returns more than 5,000 postings (about 7,000), so it is
 requested with the search term **`analyst`**. Every other board is requested in full.
 
-The code also has converters for Lever and Ashby boards, which were used while choosing the list.
+**Not on the list.** The boutiques and small private equity firms in my career guide (for example
+Fennebresque, BlackArch, GTCR, Madison Dearborn, Wind Point, Ridgemont, LLR) have no job board a
+program can read. FTI Consulting, Huron, Kroll, Piper Sandler, Fifth Third and Citizens did not
+answer at any address tried. `tools/probe_results.json` has the latest check.
+
+Removed sources (the 25 firms of the course version) keep their raw files in `data/raw/`; the build
+only reads the sources on the current list, so their postings leave the history.
 
 ## Title rule
 
-A posting is marked `in_role` when its title, matched on whole words and ignoring case:
+A posting is in my search when its title, matched on whole words and ignoring case:
 
-1. has a role word: `analyst` or `associate`; **and**
-2. has a field word: `investment(s)`, `equity research`, `credit research`, `fixed income`,
-   `capital markets`, `m&a`, `mergers`, `corporate development`, `private equity`, `valuation(s)`,
-   `portfolio` or `trading`; **and**
+1. has a role word: `analyst`, `associate`, `consultant` or `underwriter`; **and**
+2. matches at least one field:
+   - **restructuring**: restructuring, turnaround, distressed, bankruptcy, special situations,
+     liability management, interim management
+   - **banking**: investment banking, M&A, mergers, capital markets, ECM, DCM, corporate finance,
+     financial sponsors, corporate development
+   - **valuation**: valuation(s), financial advisory, transaction advisory, transaction services,
+     due diligence, fairness opinion, purchase price allocation
+   - **private equity**: private equity, buyout, growth equity, investment(s) analyst/associate
+   - **credit**: credit, underwriting, underwriter, lending, loan(s), commercial banking,
+     corporate banking, leveraged finance, private credit, direct lending, ABL; **and**
 3. has no seniority word: `senior`, `sr`, `principal`, `lead`, `manager`, `director`,
-   `vice president`, `vp`, `head`, `chief` or `managing`; **and**
-4. has no excluded word: `advisor`, `adviser`, `sales`, `insurance`, `compliance`, `fraud`,
-   `crime(s)`, `sanctions`, `aml` or `kyc`.
+   `vice president`, `vp`, `avp`, `head`, `chief`, `managing`, `partner`, `executive`; **and**
+4. is not an internship: `intern`, `internship`, `summer`, `co-op`; **and**
+5. has no excluded word: `advisor`, `adviser`, `sales`, `insurance`, `compliance`, `fraud`,
+   `crime(s)`, `sanctions`, `aml`, `kyc`, `mortgage`, `consumer`, `card`, `collections`,
+   `servicing`, `operations`, `processor`, `software`, `engineer`, `developer`, `technology`, `it`,
+   `investor relations`, `wealth`, `personal`, `controller(s)`, `control`, `trader`, `trading`,
+   `data`, `reporting`, `product`, `experienced`, `audit`.
 
-Goldman Sachs keeps the level (Analyst, Associate, Vice President) in a separate field, so the
-converter adds it to the title before the rule is applied. The rule lives in
-`watcher/title_rule.py`. Every posting a board returns is kept in the history; the rule only sets
-the `in_role` column.
+The rule lives in `watcher/title_rule.py`. It sets two columns: `in_role` (true or false) and
+`fields` (the matching fields, separated by `;`). Every posting a board returns is kept in the
+history; the rule only sets these columns.
 
-## My states
+## My cities
 
-The Today and Browse pages focus on nine states: Washington, Arizona, Texas, Illinois, Pennsylvania,
-Massachusetts, New York, New Jersey and North Carolina. Browse opens on these states and can be
-switched to "Anywhere". This is a display filter only (`myState` in `app.js`): the history file
-keeps every posting every board returns, wherever it is.
+`watcher/cities.py` matches each posting's location to my eight cities and their suburbs (for
+example Oak Brook for Chicago, West Conshohocken and Malvern for Philadelphia, Bellevue for
+Seattle) and writes them to the `city` column, separated by `;`. For Workday postings listed as
+"N Locations" in my fields, the fetcher reads the posting's own page to get every location, so a
+posting in New York and Chicago still counts for Chicago. The site opens on my cities and can show
+any one city or "Anywhere".
 
 ## Files
 
@@ -114,23 +137,26 @@ keeps every posting every board returns, wherever it is.
 | `watcher/sources.py` | The watch list: every employer, its applicant tracking system and board address |
 | `watcher/fetch.py` | Calls every source, saves the raw files, records each source's result |
 | `watcher/normalize.py` | Converts each tracking system's JSON to the common columns |
-| `watcher/title_rule.py` | The title rule that sets `in_role` |
+| `watcher/title_rule.py` | The title rule that sets `in_role` and `fields` |
+| `watcher/cities.py` | Matches each location to my eight cities (the `city` column) |
 | `watcher/build.py` | Builds `data/history.csv` and `data/status.json` from the raw files |
 | `watcher/issue.py` | Opens or updates the day's GitHub Issue and closes the previous one |
 | `watcher/__init__.py` | Marks `watcher` as a Python package |
 | `data/raw/<date>/<source>.json.gz` | What each source returned on each day |
 | `data/raw/<date>/_run.json` | Run time and the result of every source for that day |
-| `data/history.csv` | One row per posting: first seen, last seen, status, removed date |
+| `data/history.csv` | One row per posting: fields, city, first seen, last seen, status, removed date |
 | `data/status.json` | The latest run: time, counts and source results |
 | `index.html`, `today.js` | Today page: last run, source status, counts, new and removed postings |
-| `browse.html`, `browse.js` | Browse page: open postings with role switch, filters, search, sort, apply links, shortlist |
-| `market.html`, `market.js` | Market page: six findings calculated in the browser from the history file |
+| `browse.html`, `browse.js` | Browse page: open postings with a fields switch, city and field filters, search, sort, apply links, shortlist and application status |
+| `market.html`, `market.js` | Market page: seven findings calculated in the browser from the history file |
 | `charts.js` | The SVG charts used on the Market page |
 | `app.js` | Shared navigation bar, data loading and helpers for all three pages |
 | `style.css` | One set of fonts and colors for all three pages |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Make the site installable and let it open offline with the last data it loaded |
 | `tests/test_normalize.py` | Tests the conversion of each source type to the common columns |
-| `tests/test_title_rule.py` | Tests the title rule |
+| `tests/test_title_rule.py` | Tests the title rule and the field tags |
+| `tests/test_cities.py` | Tests matching locations to my cities |
+| `tests/test_fetch.py` | Tests Workday's second address and fallback, location look-ups, and a failed source |
 | `tests/test_history.py` | Tests first-seen, last-seen, removed and reopened logic, the status file, and a failed source |
 | `.github/workflows/daily.yml` | The scheduled daily run |
 | `.github/workflows/tests.yml` | Runs the tests on every push |
@@ -141,7 +167,7 @@ keeps every posting every board returns, wherever it is.
 ## Data columns
 
 `data/history.csv`: `posting_id` (source and the source's own ID), `source`, `source_id`,
-`employer`, `title`, `location`, `department`, `posted_date`, `url`, `in_role`, `first_run`,
+`employer`, `title`, `location`, `department`, `posted_date`, `url`, `in_role`, `fields`, `city`, `first_run`,
 `first_seen`, `last_seen`, `status` (`open` or `removed`), `removed_date`. Dates are UTC,
 `YYYY-MM-DD`. A column a source does not provide is left empty.
 
