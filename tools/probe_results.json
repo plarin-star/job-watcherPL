@@ -21,7 +21,7 @@
     "ats": "workday",
     "target": "wd1.myworkdaysite.com|usbank|US_Bank_Careers",
     "count": 1182,
-    "sample": "Regulatory Reporting Analyst"
+    "sample": "Private Equity Fund Accounting Assistant Manager"
   },
   {
     "name": "truist",
@@ -44,7 +44,7 @@
     "ok": true,
     "ats": "workday",
     "target": "wd1.myworkdaysite.com|ntrs|northerntrust",
-    "count": 610,
+    "count": 609,
     "sample": "Analyst, Sec Pricing"
   },
   {
@@ -77,7 +77,7 @@
     "ats": "workday",
     "target": "wd5.myworkdaysite.com|citi|2",
     "count": 2000,
-    "sample": "Java Full stack developer"
+    "sample": "Head of Solution Architecture - Services Tech - Director"
   },
   {
     "name": "williamblair_wd",
@@ -94,13 +94,13 @@
     "target": null,
     "count": 0,
     "errors": [
-      "workday:wd5.myworkdaysite.com|fticonsulting|FTI_Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"E41C5DMXOLIEP4\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd5.myworkdaysite.com|fticonsulting|FTI_Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"3356DAMXOMXRBS\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
       "workday:fticonsulting.wd5.myworkdayjobs.com|fticonsulting|FTI_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd5.myworkdaysite.com|fticonsulting|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"4B6940MXOLIL25\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd5.myworkdaysite.com|fticonsulting|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"C6D029MXOMXXNQ\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
       "workday:fticonsulting.wd5.myworkdayjobs.com|fticonsulting|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd5.myworkdaysite.com|fticonsulting|FTI -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"44BB6EMXOLIRFA\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd5.myworkdaysite.com|fticonsulting|FTI -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"C794DEMXOMY3YC\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
       "workday:fticonsulting.wd5.myworkdayjobs.com|fticonsulting|FTI -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd1.myworkdaysite.com|fticonsulting|FTI_Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"FA82C2MXOLIXQ9\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd1.myworkdaysite.com|fticonsulting|FTI_Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"813F1BMXOMYAAD\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
       "workday:fticonsulting.wd1.myworkdayjobs.com|fticonsulting|FTI_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
     ]
   },
@@ -111,13 +111,13 @@
     "target": null,
     "count": 0,
     "errors": [
-      "workday:wd1.myworkdaysite.com|huron|Huron -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"0D03EBMXOLJGKC\",\"httpStatus\":404,\"message\":\"not found: Job_Posti",
+      "workday:wd1.myworkdaysite.com|huron|Huron -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"BD9917MXOMYTCC\",\"httpStatus\":404,\"message\":\"not found: Job_Posti",
       "workday:huron.wd1.myworkdayjobs.com|huron|Huron -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd1.myworkdaysite.com|huron|External -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"6064BAMXOLJMUU\",\"httpStatus\":404,\"message\":\"not found: Job_Posti",
+      "workday:wd1.myworkdaysite.com|huron|External -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"59CE8DMXOMYZQ7\",\"httpStatus\":404,\"message\":\"not found: Job_Posti",
       "workday:huron.wd1.myworkdayjobs.com|huron|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd5.myworkdaysite.com|huron|Huron -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"5378C6MXOLJT6A\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
-      "workday:huron.wd5.myworkdayjobs.com|huron|Huron -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd5.myworkdaysite.com|huron|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"1AF6ADMXOLJZI6\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd5.myworkdaysite.com|huron|Huron -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"8F3EFFMXOMZ63B\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:huron.wd5.myworkdayjobs.com|huron|Huron -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"92253EMXOMZ99G\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd5.myworkdaysite.com|huron|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"3E0A92MXOMZCH8\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
       "workday:huron.wd5.myworkdayjobs.com|huron|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
     ]
   },
@@ -128,13 +128,13 @@
     "target": null,
     "count": 0,
     "errors": [
-      "workday:wd1.myworkdaysite.com|kroll|Kroll -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"AFE15FMXOLK5TC\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
-      "workday:kroll.wd1.myworkdayjobs.com|kroll|Kroll -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd1.myworkdaysite.com|kroll|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"2EDBC6MXOLKC3T\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd1.myworkdaysite.com|kroll|Kroll -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"4B5996MXOMZITJ\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:kroll.wd1.myworkdayjobs.com|kroll|Kroll -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"84F922MXOMZM1B\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd1.myworkdaysite.com|kroll|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"3E99F0MXOMZP8O\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
       "workday:kroll.wd1.myworkdayjobs.com|kroll|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd5.myworkdaysite.com|kroll|Kroll -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"01FA95MXOLKIEA\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd5.myworkdaysite.com|kroll|Kroll -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"F066BEMXOMZVLI\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
       "workday:kroll.wd5.myworkdayjobs.com|kroll|Kroll -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd5.myworkdaysite.com|kroll|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"9B2DEAMXOLKOQL\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd5.myworkdaysite.com|kroll|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"6F8EE2MXON01XH\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
       "workday:kroll.wd5.myworkdayjobs.com|kroll|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
     ]
   },
@@ -145,14 +145,14 @@
     "target": null,
     "count": 0,
     "errors": [
-      "workday:wd1.myworkdaysite.com|pipersandler|PiperSandler -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"6EE1C9MXOLKV1M\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
-      "workday:pipersandler.wd1.myworkdayjobs.com|pipersandler|PiperSandler -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"9665CDMXOLKY71\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
-      "workday:wd1.myworkdaysite.com|pipersandler|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"CF76A7MXOLL1CU\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd1.myworkdaysite.com|pipersandler|PiperSandler -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"444BF6MXON0895\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:pipersandler.wd1.myworkdayjobs.com|pipersandler|PiperSandler -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:wd1.myworkdaysite.com|pipersandler|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"83B076MXON0EM9\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
       "workday:pipersandler.wd1.myworkdayjobs.com|pipersandler|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd5.myworkdaysite.com|pipersandler|PiperSandler -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"01FA95MXOLL7O0\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
-      "workday:pipersandler.wd5.myworkdayjobs.com|pipersandler|PiperSandler -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd5.myworkdaysite.com|pipersandler|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"97B638MXOLLE2F\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
-      "workday:pipersandler.wd5.myworkdayjobs.com|pipersandler|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
+      "workday:wd5.myworkdaysite.com|pipersandler|PiperSandler -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"6F8EE2MXON0KY7\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:pipersandler.wd5.myworkdayjobs.com|pipersandler|PiperSandler -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"6E8010MXON0O5B\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd5.myworkdaysite.com|pipersandler|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"9BA387MXON0RCX\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:pipersandler.wd5.myworkdayjobs.com|pipersandler|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"A59E83MXON0UJD\",\"httpStatus\":422,\"message\":\"\",\"messageParam"
     ]
   },
   {
@@ -162,13 +162,13 @@
     "target": null,
     "count": 0,
     "errors": [
-      "workday:wd5.myworkdaysite.com|fifththird|53 -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"F562A4MXOLLKHH\",\"httpStatus\":404,\"message\":\"not found: Job_Posti",
+      "workday:wd5.myworkdaysite.com|fifththird|53 -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"5DF113MXON0XSA\",\"httpStatus\":404,\"message\":\"not found: Job_Posti",
       "workday:fifththird.wd5.myworkdayjobs.com|fifththird|53 -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd5.myworkdaysite.com|fifththird|FifthThirdCareers -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"56006EMXOLLQV3\",\"httpStatus\":404,\"message\":\"not found: Job_Posti",
+      "workday:wd5.myworkdaysite.com|fifththird|FifthThirdCareers -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"771114MXON143B\",\"httpStatus\":404,\"message\":\"not found: Job_Posti",
       "workday:fifththird.wd5.myworkdayjobs.com|fifththird|FifthThirdCareers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd1.myworkdaysite.com|fifththird|53 -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"72D21BMXOLLX53\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd1.myworkdaysite.com|fifththird|53 -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"88E9AEMXON1ADU\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
       "workday:fifththird.wd1.myworkdayjobs.com|fifththird|53 -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd1.myworkdaysite.com|fifththird|FifthThirdCareers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"50BC00MXOLM3EF\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd1.myworkdaysite.com|fifththird|FifthThirdCareers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"83B076MXON1GQD\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
       "workday:fifththird.wd1.myworkdayjobs.com|fifththird|FifthThirdCareers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
     ]
   },
@@ -179,13 +179,13 @@
     "target": null,
     "count": 0,
     "errors": [
-      "workday:wd5.myworkdaysite.com|citizens|citizensbank -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"D8EC90MXOLM9PH\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
-      "workday:citizens.wd5.myworkdayjobs.com|citizens|citizensbank -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"5043CBMXOLMCXB\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
-      "workday:wd5.myworkdaysite.com|citizens|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"F238E3MXOLMG5I\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd5.myworkdaysite.com|citizens|citizensbank -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"095CD0MXON1N29\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:citizens.wd5.myworkdayjobs.com|citizens|citizensbank -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
+      "workday:wd5.myworkdaysite.com|citizens|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"5B428AMXON1TC9\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
       "workday:citizens.wd5.myworkdayjobs.com|citizens|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd1.myworkdaysite.com|citizens|citizensbank -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"6EE1C9MXOLMMFP\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd1.myworkdaysite.com|citizens|citizensbank -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"F183F1MXON1ZNP\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
       "workday:citizens.wd1.myworkdayjobs.com|citizens|citizensbank -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd1.myworkdaysite.com|citizens|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"D386EBMXOLMSP6\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd1.myworkdaysite.com|citizens|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"EE46DEMXON2609\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
       "workday:citizens.wd1.myworkdayjobs.com|citizens|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
     ]
   },
@@ -195,7 +195,7 @@
     "ats": "workday",
     "target": "wd1.myworkdaysite.com|barings|Barings",
     "count": 50,
-    "sample": "Transaction Analyst, Equity Real Estate - Senior Associate"
+    "sample": "Associate Director, UK & EMEA Marketing"
   },
   {
     "name": "stifel",
@@ -204,14 +204,14 @@
     "target": null,
     "count": 0,
     "errors": [
-      "workday:wd1.myworkdaysite.com|stifel|StifelCareers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"D51E3EMXOLN2JN\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd1.myworkdaysite.com|stifel|StifelCareers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"59231FMXON2FYT\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
       "workday:stifel.wd1.myworkdayjobs.com|stifel|StifelCareers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd1.myworkdaysite.com|stifel|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"D386EBMXOLN8TC\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
-      "workday:stifel.wd1.myworkdayjobs.com|stifel|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd5.myworkdaysite.com|stifel|StifelCareers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"97B638MXOLNF4J\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd1.myworkdaysite.com|stifel|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"AEC94DMXON2MA2\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:stifel.wd1.myworkdayjobs.com|stifel|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"E71A09MXON2PHY\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd5.myworkdaysite.com|stifel|StifelCareers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"BA821BMXON2SPI\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
       "workday:stifel.wd5.myworkdayjobs.com|stifel|StifelCareers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd5.myworkdaysite.com|stifel|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"2E6958MXOLNLGF\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
-      "workday:stifel.wd5.myworkdayjobs.com|stifel|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"E94512MXOLNONN\",\"httpStatus\":422,\"message\":\"\",\"messageParam"
+      "workday:wd5.myworkdaysite.com|stifel|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"885531MXON2Z04\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:stifel.wd5.myworkdayjobs.com|stifel|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
     ]
   },
   {
@@ -221,13 +221,13 @@
     "target": null,
     "count": 0,
     "errors": [
-      "workday:wd1.myworkdaysite.com|mesirow|Mesirow -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"10B69BMXOLNRUP\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
-      "workday:mesirow.wd1.myworkdayjobs.com|mesirow|Mesirow -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd1.myworkdaysite.com|mesirow|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"184FCDMXOLNY4E\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd1.myworkdaysite.com|mesirow|Mesirow -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"92CFA6MXON35EN\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:mesirow.wd1.myworkdayjobs.com|mesirow|Mesirow -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"E5A68FMXON38PM\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd1.myworkdaysite.com|mesirow|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"6A1200MXON3BY4\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
       "workday:mesirow.wd1.myworkdayjobs.com|mesirow|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd5.myworkdaysite.com|mesirow|Mesirow -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"07EADFMXOLO4HA\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd5.myworkdaysite.com|mesirow|Mesirow -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"19522DMXON3IAB\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
       "workday:mesirow.wd5.myworkdayjobs.com|mesirow|Mesirow -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd5.myworkdaysite.com|mesirow|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"E41C5DMXOLOATZ\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd5.myworkdaysite.com|mesirow|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"DB6D3EMXON3OL7\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
       "workday:mesirow.wd5.myworkdayjobs.com|mesirow|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
     ]
   },
@@ -238,13 +238,13 @@
     "target": null,
     "count": 0,
     "errors": [
-      "workday:wd1.myworkdaysite.com|wintrust|Wintrust -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"C7C1CFMXOLOH6F\",\"httpStatus\":404,\"message\":\"not found: Job_Posti",
-      "workday:wintrust.wd1.myworkdayjobs.com|wintrust|Wintrust -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd1.myworkdaysite.com|wintrust|External -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"E5A68FMXOLONGW\",\"httpStatus\":404,\"message\":\"not found: Job_Posti",
+      "workday:wd1.myworkdaysite.com|wintrust|Wintrust -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"51F193MXON3UYZ\",\"httpStatus\":404,\"message\":\"not found: Job_Posti",
+      "workday:wintrust.wd1.myworkdayjobs.com|wintrust|Wintrust -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"6D2E3AMXON3Y9U\",\"httpStatus\":404,\"message\":\"not found: Job_Posti",
+      "workday:wd1.myworkdaysite.com|wintrust|External -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"9665CDMXON41HX\",\"httpStatus\":404,\"message\":\"not found: Job_Posti",
       "workday:wintrust.wd1.myworkdayjobs.com|wintrust|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd5.myworkdaysite.com|wintrust|Wintrust -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"278DABMXOLOTSP\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd5.myworkdaysite.com|wintrust|Wintrust -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"F238E3MXON47YV\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
       "workday:wintrust.wd5.myworkdayjobs.com|wintrust|Wintrust -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd5.myworkdaysite.com|wintrust|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"5B428AMXOLP057\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd5.myworkdaysite.com|wintrust|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"E94512MXON4EDE\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
       "workday:wintrust.wd5.myworkdayjobs.com|wintrust|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
     ]
   },
@@ -255,13 +255,13 @@
     "target": null,
     "count": 0,
     "errors": [
-      "workday:wd1.myworkdaysite.com|grantthornton|GT_Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"BD9917MXOLP6FN\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd1.myworkdaysite.com|grantthornton|GT_Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"99A14AMXON4KQ9\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
       "workday:grantthornton.wd1.myworkdayjobs.com|grantthornton|GT_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd1.myworkdaysite.com|grantthornton|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"72D21BMXOLPCPP\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd1.myworkdaysite.com|grantthornton|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"9D55CAMXON4R5C\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
       "workday:grantthornton.wd1.myworkdayjobs.com|grantthornton|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd5.myworkdaysite.com|grantthornton|GT_Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"0CD5D7MXOLPJ21\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd5.myworkdaysite.com|grantthornton|GT_Careers -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"A59E83MXON4XM1\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
       "workday:grantthornton.wd5.myworkdayjobs.com|grantthornton|GT_Careers -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n ",
-      "workday:wd5.myworkdaysite.com|grantthornton|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"0A21EEMXOLPPE8\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
+      "workday:wd5.myworkdaysite.com|grantthornton|External -> HTTP 422: b'{\"errorCode\":\"HTTP_422\",\"errorCaseId\":\"47D8BBMXON541U\",\"httpStatus\":422,\"message\":\"\",\"messageParam",
       "workday:grantthornton.wd5.myworkdayjobs.com|grantthornton|External -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
     ]
   },
@@ -284,11 +284,28 @@
     ]
   },
   {
+    "name": "bankofamerica_campus",
+    "ok": false,
+    "ats": null,
+    "target": null,
+    "count": 0,
+    "errors": [
+      "workday:wd1.myworkdaysite.com|ghr|campus -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"92CFA6MXON5H9U\",\"httpStatus\":404,\"message\":\"not found: Job_Posti",
+      "workday:ghr.wd1.myworkdayjobs.com|ghr|campus -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"A2E6ECMXON5KIX\",\"httpStatus\":404,\"message\":\"not found: Job_Posti",
+      "workday:wd1.myworkdaysite.com|ghr|Campus -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"E71A09MXON5NQQ\",\"httpStatus\":404,\"message\":\"not found: Job_Posti",
+      "workday:ghr.wd1.myworkdayjobs.com|ghr|Campus -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"5291FCMXON5R1P\",\"httpStatus\":404,\"message\":\"not found: Job_Posti",
+      "workday:wd1.myworkdaysite.com|ghr|Campus-US -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"DDEFC3MXON5UAO\",\"httpStatus\":404,\"message\":\"not found: Job_Posti",
+      "workday:ghr.wd1.myworkdayjobs.com|ghr|Campus-US -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"2EDBC6MXON5XLR\",\"httpStatus\":404,\"message\":\"not found: Job_Posti",
+      "workday:wd1.myworkdaysite.com|ghr|BofA_Campus -> HTTP 404: b'{\"errorCode\":\"S21\",\"errorCaseId\":\"A2E6ECMXON60U2\",\"httpStatus\":404,\"message\":\"not found: Job_Posti",
+      "workday:ghr.wd1.myworkdayjobs.com|ghr|BofA_Campus -> HTTP 429: b'<!DOCTYPE html>\\n<html>\\n\\n<head>\\n    <style>\\n        body {\\n            text-align: center;\\n "
+    ]
+  },
+  {
     "name": "huntington",
     "ok": true,
     "ats": "workday",
     "target": "huntington.wd12.myworkdayjobs.com|huntington|HNBcareers",
-    "count": 735,
+    "count": 734,
     "sample": "Customer Experience Banker (Part-time) - Allen Park, MI"
   }
 ]
