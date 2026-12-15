@@ -28,13 +28,17 @@ A title is in my search when, matching whole words in the lower-cased title:
    "consumer banking", "consumer credit", "card", "collections", "servicing", "operations",
    "processor", "software", "engineer", "developer", "it", "investor relations", "wealth",
    "personal", "controller(s)", "control", "trader", "trading", "data", "reporting", "product",
-   "experienced associate", "audit", "retail".
+   "experienced associate", "lateral", "audit", "retail"; and
+6. in investment banking and private equity, "associate" is the rung above analyst (2-3 years
+   of banking or an MBA), so a title whose only role word is "associate" does not count for
+   those two fields. It still counts for restructuring, valuation and credit.
 
 Examples in:  "Investment Banking Analyst" (banking), "Restructuring Consultant" (restructuring),
               "Valuation Advisory Analyst" (valuation), "Commercial Banking Credit Analyst" (credit),
-              "Private Equity Associate" (private_equity).
+              "Associate, Private Credit" (credit).
 Examples out: "Senior Credit Analyst" (seniority), "2026 Summer Analyst, Investment Banking"
-              (internship), "Mortgage Underwriter" (excluded), "Loan Operations Analyst" (excluded),
+              (internship), "Investment Banking Associate" (associate rung), "Mortgage Underwriter"
+              (excluded), "Loan Operations Analyst" (excluded),
               "Software Engineer" (no role or field).
 """
 
@@ -97,9 +101,13 @@ EXCLUDE = _words(
     "aml", "kyc", "mortgage", "consumer lending", "consumer banking", "consumer credit", "card",
     "cards", "collections", "servicing", "operations", "processor", "software", "engineer",
     "developer", "it", "investor relations", "wealth", "personal", "controller", "controllers",
-    "control", "trader", "trading", "data", "reporting", "product", "experienced associate", "audit",
-    "retail",
+    "control", "trader", "trading", "data", "reporting", "product", "experienced associate", "lateral",
+    "audit", "retail",
 )
+# Role words other than "associate": a title with one of these is an analyst-level title.
+ENTRY_ROLE = _words("analyst", "analysts", "consultant", "underwriter")
+# Fields where "associate" means the post-analyst rung.
+ASSOCIATE_IS_SENIOR = ("banking", "private_equity")
 
 
 def _clean(title):
@@ -112,7 +120,10 @@ def fields(title: str) -> list:
     if (not ROLE.search(t) or SENIORITY.search(t) or HIGH_LEVEL.search(t) or INTERNSHIP.search(t)
             or EXCLUDE.search(t)):
         return []
-    return [f for f in FIELDS if FIELD_RULES[f].search(t)]
+    found = [f for f in FIELDS if FIELD_RULES[f].search(t)]
+    if not ENTRY_ROLE.search(t):  # only "associate"
+        found = [f for f in found if f not in ASSOCIATE_IS_SENIOR]
+    return found
 
 
 def in_role(title: str) -> bool:

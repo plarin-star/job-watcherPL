@@ -14,16 +14,16 @@ from watcher.title_rule import fields, in_role
     ("2027 Financial Analyst, Portfolio Valuation and Fund Advisory Services", ["valuation"]),
     ("Transaction Advisory Associate", ["valuation"]),
     ("Private Equity Analyst", ["private_equity"]),
-    ("Investment Associate", ["private_equity"]),
     ("Commercial Banking Credit Analyst", ["credit"]),
     ("Credit Analyst I/II - Corporate Banking", ["credit"]),
     ("Business Banking Underwriter II", ["credit"]),
     ("Leveraged Finance Analyst", ["credit"]),
     ("Associate, Private Credit", ["credit"]),
-    ("Investment Banking Associate (Leveraged Finance)", ["banking", "credit"]),
+    ("Investment Banking Associate (Leveraged Finance)", ["credit"]),
+    ("Associate, Corporate Banking", ["credit"]),
+    ("Commercial Associate - Global Commercial Banking", ["credit"]),
     ("2027 Graduate Financial Analyst - Corporate Finance (Consumer Group)", ["banking"]),
     ("Investment Banking Analyst - Technology", ["banking"]),
-    ("Associate, Capital Advisory", ["banking"]),
     ("Experienced Analyst, Transaction Opinions & Board Advisory", ["valuation"]),
 ])
 def test_titles_in_search(title, expected):
@@ -47,6 +47,11 @@ def test_titles_in_search(title, expected):
     "Underwriter IV - Community Development Banking",       # level IV is senior
     "Credit Analyst 5",                                     # level 5 is senior
     "Experienced Associate, Healthcare M&A",                # post-analyst level
+    "Investment Banking Associate - Healthcare",            # associate rung in banking
+    "Associate, Capital Advisory",                          # associate rung in banking
+    "Investment Associate",                                 # associate rung in private equity
+    "Baird Capital Associate - Investment, Global Private Equity",  # associate rung in PE
+    "Investment Banking Analyst - Tech (Experienced/Lateral)",       # lateral hire
     "Credit Card Fraud Analyst",                            # excluded
     "Private Equity Investor Relations Associate",          # excluded
     "Valuation Control Analyst",                            # excluded

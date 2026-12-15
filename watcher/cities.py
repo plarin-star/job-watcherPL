@@ -25,6 +25,7 @@ CITIES = {
     ],
     "Columbus": [
         "columbus, oh", "columbus, ohio", "columbus-oh", "oh-columbus", "columbus oh",
+        "cols c oh", "easton ops",  # Huntington's office code for Easton, Columbus
         "dublin, oh", "dublin, ohio", "westerville", "worthington, oh", "new albany, oh",
     ],
     "Philadelphia": [

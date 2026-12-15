@@ -13,6 +13,7 @@ from watcher.cities import city_matches
     ("Brookfield, WI, USA", ["Milwaukee"]),
     ("Columbus, OH, United States", ["Columbus"]),
     ("Columbus", ["Columbus"]),
+    ("Easton Ops Cols C Oh; Hoover, AL", ["Columbus"]),
     ("West Conshohocken, PA", ["Philadelphia"]),
     ("Malvern, PA", ["Philadelphia"]),
     ("Pittsburgh, Pennsylvania", ["Pittsburgh"]),

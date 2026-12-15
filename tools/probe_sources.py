@@ -89,6 +89,8 @@ CANDIDATES = {
     "grantthornton": wds("grantthornton", [1, 5], ["GT_Careers", "External"]),
     "rsm": wds("rsm", [1, 5], ["RSMCareers", "External"]),
     "pnc": [("workday", "pnc.wd5.myworkdayjobs.com|pnc|External")],
+    # Bank of America's analyst programs are on a campus board, not Lateral-US.
+    "bankofamerica_campus": wds("ghr", [1], ["campus", "Campus", "Campus-US", "BofA_Campus", "Students"]),
     "huntington": [("workday", "huntington.wd12.myworkdayjobs.com|huntington|HNBcareers")],
 }
 
