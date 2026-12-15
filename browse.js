@@ -1,7 +1,7 @@
 // Browse page: open postings with a role switch, filters, title search, sort, apply links and a shortlist.
 loadData().then(({ rows, lastDay }) => {
   const open = rows.filter(r => r.status === "open");
-  for (const r of open) { r.days_open = daysBetween(r.first_seen, lastDay); r.my_state = myState(r.location); }
+  for (const r of open) { r.days_open = daysBetween(r.first_seen, lastDay); r.my_city = myCity(r); }
   const $ = id => document.getElementById(id);
   const state = { view: "role", limit: 100 };
   let starred = Shortlist.all();
@@ -17,7 +17,11 @@ loadData().then(({ rows, lastDay }) => {
     if ([...el.options].some(o => o.value === keep)) el.value = keep;
   };
 
-  const inRegion = r => $("region").value === "any" || r.my_state !== "";
+  const inRegion = r => {
+    const where = $("region").value;
+    return where === "any" || (where === "mine" ? r.my_city !== "" : r.cities.includes(where));
+  };
+  const inField = r => !$("field").value || r.field_list.includes($("field").value);
   const inView = r => inRegion(r) && (state.view === "all" || (state.view === "role" && r.in_role) || (state.view === "starred" && starred.has(r.posting_id)));
 
   function refreshOptions() {
@@ -30,7 +34,7 @@ loadData().then(({ rows, lastDay }) => {
     const q = $("q").value.trim().toLowerCase();
     const employer = $("employer").value, location = $("location").value;
     const [lo, hi] = $("days").value ? $("days").value.split("-").map(Number) : [0, Infinity];
-    const list = open.filter(r => inView(r)
+    const list = open.filter(r => inView(r) && inField(r)
       && (!q || r.title.toLowerCase().includes(q))
       && (!employer || r.employer === employer)
       && (!location || r.location === location)
@@ -47,7 +51,7 @@ loadData().then(({ rows, lastDay }) => {
             : r.days_open === 0 ? `new in the latest run` : `first seen ${fmtDay(r.first_seen)}, ${plural(r.days_open, "day")} open`,
         })).join("")
       : `<li class="plain"><span></span><span class="muted">${state.view === "starred" ? "Your shortlist is empty. Star a posting to save it here, then mark it Applied, Interviewing or Rejected." : "No open postings match. Try clearing a filter."}</span></li>`;
-    $("list").classList.toggle("role-only", state.view === "role");   // every card is in my role here
+    $("list").classList.toggle("role-only", state.view === "role");   // every card is in my fields here
     $("more").hidden = list.length <= state.limit;
     $("more").textContent = `Show more (${(list.length - state.limit).toLocaleString()} left)`;
   }
@@ -61,8 +65,12 @@ loadData().then(({ rows, lastDay }) => {
   $("show-role").onclick = () => setView("role");
   $("show-all").onclick = () => setView("all");
   $("show-starred").onclick = () => setView("starred");
+  $("region").innerHTML = `<option value="mine">My 8 cities</option>` +
+    MY_CITIES.map(c => `<option value="${c}">${c}</option>`).join("") + `<option value="any">Anywhere</option>`;
+  $("field").innerHTML = `<option value="">All my fields</option>` +
+    Object.entries(FIELD_LABELS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
   $("region").addEventListener("input", () => { state.limit = 100; refreshOptions(); render(); });
-  for (const id of ["q", "employer", "location", "days", "sort"])
+  for (const id of ["q", "field", "employer", "location", "days", "sort"])
     $(id).addEventListener("input", () => { state.limit = 100; render(); });
   $("more").onclick = () => { state.limit += 200; render(); };
   $("list").addEventListener("click", e => {

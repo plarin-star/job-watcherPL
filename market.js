@@ -1,4 +1,4 @@
-// Market page: six findings, every number calculated here from data/history.csv.
+// Market page: seven findings, every number calculated here from data/history.csv.
 loadData().then(({ status, rows, lastDay }) => {
   const firstDay = status.first_run_date;
   const days = [];
@@ -31,11 +31,11 @@ loadData().then(({ status, rows, lastDay }) => {
   const allVals = days.map(d => newAll.get(d) || 0), roleVals = days.map(d => newRole.get(d) || 0);
   const totalNew = allVals.reduce((a, b) => a + b, 0), totalRole = roleVals.reduce((a, b) => a + b, 0);
   section(
-    totalNew ? `${plural(totalNew, "new posting")} appeared, ${totalRole.toLocaleString()} of them in my role` : "No new postings have appeared yet",
+    totalNew ? `${plural(totalNew, "new posting")} appeared, ${totalRole.toLocaleString()} of them in my fields` : "No new postings have appeared yet",
     totalNew
       ? `Postings first seen on each day. ${fmtDay(firstDay)} is zero by definition: everything listed on the first day was already open, so its start date is unknown. ` +
         `The busiest day was ${labels[allVals.indexOf(Math.max(...allVals))]} with ${Math.max(...allVals).toLocaleString()} new postings. ` +
-        `My role is about ${Math.round((totalRole / totalNew) * 100) || "<1"}% of the flow, so it gets its own scale on the right.`
+        `My fields are about ${Math.round((totalRole / totalNew) * 100) || "<1"}% of the flow, so it gets its own scale on the right.`
       : `New postings are counted from the day after a firm is first watched. ${early}`,
     host => {
       host.className = "pair";
@@ -46,11 +46,11 @@ loadData().then(({ status, rows, lastDay }) => {
         barsV(box, days.map((d, i) => ({ label: labels[i], value: values[i] })), { color, W: 380, H: 230, unit: " new", table: false });
       };
       half("All postings", allVals, COLOR.all);
-      half("My role", roleVals, COLOR.role);
+      half("My fields", roleVals, COLOR.role);
       const tbl = document.createElement("div");
       tbl.className = "pair-wide";
       host.append(tbl);
-      dataTable(tbl, ["Day", "All postings", "My role"], days.map((d, i) => [labels[i], allVals[i], roleVals[i]]));
+      dataTable(tbl, ["Day", "All postings", "My fields"], days.map((d, i) => [labels[i], allVals[i], roleVals[i]]));
     });
 
   // 2. Removed postings per day.
@@ -67,7 +67,7 @@ loadData().then(({ status, rows, lastDay }) => {
   const perEmployer = top(countBy(open, r => r.employer), 100);
   section(
     perEmployer.length ? `${perEmployer[0].label} has the most open postings, ${perEmployer[0].value.toLocaleString()}` : "No open postings",
-    `Open postings at each firm as of the last run on ${fmtDay(lastDay)}, ${open.length.toLocaleString()} in total across ${perEmployer.length} firms. This counts every posting on the board, not only my role.`,
+    `Open postings at each firm as of the last run on ${fmtDay(lastDay)}, ${open.length.toLocaleString()} in total across ${perEmployer.length} firms. This counts every posting on the board, not only my fields.`,
     host => barsH(host, perEmployer, { unit: " open", tableHead: ["Employer", "Open postings"] }));
 
   // 4. Days open: removed, non-first-run postings; removed date minus first-seen date; median.
@@ -119,4 +119,22 @@ loadData().then(({ status, rows, lastDay }) => {
     (cities ? `Firms spell the same city differently, so ${cityName} appears ${spellings} ways; the headline adds those together. ` : "") +
     (multi ? `${plural(multi, "posting")} list only a count such as "2 Locations" instead of a place, and are left out.` : ""),
     host => barsH(host, places, { unit: " open", tableHead: ["Location", "Open postings"] }));
+
+  // 7. Open postings in my fields, by my city, and by field across my cities.
+  const mine = open.filter(r => r.in_role && r.cities.length);
+  const perCity = MY_CITIES.map(c => ({ label: c, value: mine.filter(r => r.cities.includes(c)).length }))
+    .sort((a, b) => b.value - a.value);
+  const perField = Object.entries(FIELD_LABELS).map(([k, v]) => ({ label: v, value: mine.filter(r => r.field_list.includes(k)).length }))
+    .sort((a, b) => b.value - a.value);
+  section(
+    mine.length ? `${perCity[0].label} has the most openings in my fields, ${perCity[0].value.toLocaleString()}` : "No open postings in my fields in my cities yet",
+    `Open postings in my five fields in each of my eight cities as of the last run, ${mine.length.toLocaleString()} in total. ` +
+      (mine.length ? `By field, ${perField[0].label.toLowerCase()} leads with ${perField[0].value.toLocaleString()}. ` : "") +
+      `A posting listed in two of my cities counts in both, and a posting can be in more than one field.`,
+    host => {
+      barsH(host, perCity, { unit: " open", color: COLOR.role, tableHead: ["City", "Open postings in my fields"] });
+      const sub = document.createElement("div");
+      host.append(sub);
+      barsH(sub, perField, { unit: " open", tableHead: ["Field", "Open postings in my cities"] });
+    });
 }).catch(showError);

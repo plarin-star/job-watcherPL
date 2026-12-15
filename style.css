@@ -117,7 +117,6 @@ h2 { font-size: 2.4rem; line-height: 1.05; margin: 0 0 0.7rem; }
 .list-head .section-title { margin: 0; }
 .list-head .switch { margin: 0; }
 h2 .n { font: 600 1rem/1 var(--body); color: var(--gray); letter-spacing: 0.04em; margin-left: 0.4rem; vertical-align: 0.35rem; }
-.role-only .tag { display: none; }   /* every card is in my role here, so the tag adds nothing */
 .hint { color: var(--gray); font-size: 0.95rem; margin: -0.4rem 0 1rem; }
 .src-line { margin: 0; display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
 .src-line .bulb { align-self: center; }

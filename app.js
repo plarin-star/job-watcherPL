@@ -111,7 +111,7 @@ function renderChrome() {
       ${rooftops()}
       <div class="masthead-inner">
         <p class="wordmark">Job Watcher</p>
-        <p class="tagline">Investment and banking analyst openings at 25 firms, posted on the town notice board every morning.</p>
+        <p class="tagline">Restructuring, banking, valuation, private equity and credit openings in my eight cities, posted on the town notice board every morning.</p>
       </div>
          <img class="scarecrow" src="download.png" alt="">
       ${skyline()}
@@ -177,6 +177,8 @@ async function loadData() {
   for (const r of rows) {
     r.in_role = r.in_role === "true";
     r.first_run = r.first_run === "true";
+    r.cities = r.city ? r.city.split(";") : [];
+    r.field_list = r.fields ? r.fields.split(";") : [];
   }
   return { status, rows, lastDay: status.run_time.slice(0, 10) };
 }
@@ -187,35 +189,21 @@ const fmtDay = d => new Date(d + "T00:00:00Z").toLocaleDateString(undefined, { m
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const plural = (n, word) => `${n.toLocaleString()} ${word}${n === 1 ? "" : "s"}`;
 
-// My states: the places I want to work. Used to focus the Today and Browse pages.
-// The history file still keeps every posting from everywhere; this only changes what is shown first.
-const MY_STATES = [
-  { name: "Washington", code: "WA", cities: ["seattle", "bellevue", "redmond", "tacoma"] },
-  { name: "Arizona", code: "AZ", cities: ["phoenix", "scottsdale", "tempe", "chandler", "tucson"] },
-  { name: "Texas", code: "TX", cities: ["dallas", "houston", "austin", "plano", "irving", "san antonio", "fort worth"] },
-  { name: "Illinois", code: "IL", cities: ["chicago"] },
-  { name: "Pennsylvania", code: "PA", cities: ["philadelphia", "pittsburgh"] },
-  { name: "Massachusetts", code: "MA", cities: ["boston"] },
-  { name: "New York", code: "NY", cities: ["manhattan", "brooklyn"] },
-  { name: "New Jersey", code: "NJ", cities: ["jersey city", "hoboken"] },
-  { name: "North Carolina", code: "NC", cities: ["charlotte", "raleigh"] },
-];
+// My cities and my fields. The pipeline tags every posting in data/history.csv: "city" holds the
+// cities (of my eight) its location names, and "fields" the fields its title is in (empty when the
+// title is outside my search). The history still keeps every posting from everywhere.
+const MY_CITIES = ["Chicago", "Charlotte", "Minneapolis", "Milwaukee", "Columbus", "Philadelphia", "Pittsburgh", "Seattle"];
+const FIELD_LABELS = {
+  restructuring: "Restructuring",
+  banking: "Investment banking",
+  valuation: "Valuation advisory",
+  private_equity: "Private equity and investing",
+  credit: "Credit and commercial banking",
+};
+const FIELD_SHORT = { restructuring: "restructuring", banking: "IB", valuation: "valuation", private_equity: "PE", credit: "credit" };
 
-// Which of my states a location is in ("" if none). Locations are written many ways:
-// "New York, NY, United States", "Charlotte, North Carolina", "US-TX-Dallas", "Chicago".
-function myState(location) {
-  const text = String(location || "");
-  const lower = text.toLowerCase();
-  const codes = new Set(text.replace(/[^A-Za-z]+/g, " ").split(" ").filter(t => t.length === 2 && (t === t.toUpperCase())));
-  const isDC = /\bD\.?C\.?\b|district of columbia/i.test(text);
-  for (const st of MY_STATES) {
-    const name = st.name.toLowerCase();
-    if (codes.has(st.code)) return st.name;
-    if (lower.includes(name) && !(name === "washington" && isDC)) return st.name;
-    if (st.cities.some(c => new RegExp(`(^|[^a-z])${c}([^a-z]|$)`).test(lower))) return st.name;
-  }
-  return "";
-}
+// The first of my cities a posting is in ("" if none).
+const myCity = r => (r.cities && r.cities[0]) || "";
 
 // Shortlist: posting ids saved in this browser.
 const Shortlist = {
@@ -246,7 +234,9 @@ function postingItem(r, { star = false, starred = false, apply = false, note = "
   const starBtn = star
     ? `<button class="star" data-id="${esc(r.posting_id)}" aria-pressed="${starred}" aria-label="Save ${esc(r.title)} to shortlist" title="Save to shortlist">★</button>`
     : `<span></span>`;
-  const role = r.in_role ? `<span class="tag">my role</span>` : "";
+  const role = r.field_list && r.field_list.length
+    ? r.field_list.map(f => `<span class="tag" title="${esc(FIELD_LABELS[f] || f)}">${esc(FIELD_SHORT[f] || f)}</span>`).join("")
+    : (r.in_role ? `<span class="tag">my fields</span>` : "");
   const where = r.location ? `, ${esc(r.location)}` : "";
   const tombs = status === null ? "" : `<span class="tombs" role="group" aria-label="Application status">${STATUSES.map(([key, label]) =>
     `<button type="button" class="tomb" data-id="${esc(r.posting_id)}" data-status="${key}" aria-pressed="${status === key}">${label}</button>`).join("")}</span>`;

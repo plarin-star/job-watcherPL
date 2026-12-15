@@ -1,5 +1,5 @@
 // Today page: what changed in the latest run.
-// The four counts come first. The new and removed lists show postings in my role by default,
+// The four counts come first. The new and removed lists show postings in my fields by default,
 // a few at a time, so the page reads at a glance; one switch shows every posting, and the
 // status of each board sits in a drop-down under a one-line summary.
 const PREVIEW = 6;
@@ -14,20 +14,20 @@ loadData().then(({ status, rows, lastDay }) => {
   runline.title = status.run_time.replace("T", " ").replace("Z", " UTC");
 
   // ---- the lists ----
-  // postings in my states come first, then by employer and title
-  const order = (a, b) => ((myState(b.location) ? 1 : 0) - (myState(a.location) ? 1 : 0))
+  // postings in my cities come first, then by employer and title
+  const order = (a, b) => ((myCity(b) ? 1 : 0) - (myCity(a) ? 1 : 0))
     || a.employer.localeCompare(b.employer) || a.title.localeCompare(b.title);
   const fresh = rows.filter(r => r.first_seen === lastDay && !r.first_run).sort(order);
   const gone = rows.filter(r => r.removed_date === lastDay).sort(order);
   const inRole = list => list.filter(r => r.in_role);
   const openInRole = rows.filter(r => r.status === "open" && r.in_role).length;
 
-  // ---- the four counts, each with the part that is in my role ----
+  // ---- the four counts, each with the part that is in my fields ----
   const counts = [
     ["", status.days_with_success, "days with a successful run", `since ${fmtDay(status.first_run_date)}`],
-    ["", status.open, "open postings", `${openInRole.toLocaleString()} in my role`],
-    ["new", status.new_today, "new today", `${inRole(fresh).length.toLocaleString()} in my role`],
-    ["gone", status.removed_today, "removed today", `${inRole(gone).length.toLocaleString()} in my role`],
+    ["", status.open, "open postings", `${openInRole.toLocaleString()} in my fields`],
+    ["new", status.new_today, "new today", `${inRole(fresh).length.toLocaleString()} in my fields`],
+    ["gone", status.removed_today, "removed today", `${inRole(gone).length.toLocaleString()} in my fields`],
   ];
   document.getElementById("counts").innerHTML = counts.map(([cls, n, label, sub]) =>
     `<div class="count ${cls}"><b>${Number(n).toLocaleString()}</b><span>${label}</span><small>${sub}</small></div>`).join("");
@@ -46,7 +46,7 @@ loadData().then(({ status, rows, lastDay }) => {
       const list = state.mode === "role" ? inRole(L.all) : L.all;
       const shown = state.open[L.key] ? list : list.slice(0, PREVIEW);
       document.getElementById(`${L.key}-h`).innerHTML = `${L.label} <span class="n">${list.length.toLocaleString()}</span>`;
-      const where = state.mode === "role" ? " in my role" : "";
+      const where = state.mode === "role" ? " in my fields" : "";
       document.getElementById(L.key).innerHTML = list.length
         ? shown.map(r => postingItem(r)).join("")
         : `<li class="plain"><span></span><span class="muted">${firstDay ? L.empty : `${L.empty}${where} in the latest run.`}</span></li>`;
