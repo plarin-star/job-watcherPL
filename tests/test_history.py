@@ -30,7 +30,7 @@ def history(raw):
 def make_three_days(raw):
     write_day(raw, "2026-11-10", {"alpha": board((1, "Investment Analyst"), (2, "Engineer"))})
     write_day(raw, "2026-11-11", {"alpha": board((2, "Engineer"), (3, "Designer")),
-                                  "beta": board((9, "Equity Research Associate"))})
+                                  "beta": board((9, "Restructuring Associate"))})
     write_day(raw, "2026-11-12", {"alpha": board((1, "Investment Analyst"), (3, "Designer"))}, failed=["beta"])
 
 
@@ -75,6 +75,8 @@ def test_rows_sorted_and_in_role_marked(tmp_path):
     assert ids == sorted(ids)
     marks = {r["posting_id"]: r["in_role"] for r in rows}
     assert marks == {"alpha:1": "true", "alpha:2": "false", "alpha:3": "false", "beta:9": "true"}
+    tags = {r["posting_id"]: r["fields"] for r in rows}
+    assert tags == {"alpha:1": "private_equity", "alpha:2": "", "alpha:3": "", "beta:9": "restructuring"}
 
 
 def test_build_is_reproducible(tmp_path):
