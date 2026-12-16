@@ -5,7 +5,7 @@ My personal search, refocused in December 2026: first-year investment banking an
 Charlotte, Cleveland, Richmond, Minneapolis, Milwaukee, Atlanta, Los Angeles, San Francisco
 and Philadelphia. Restructuring, valuation advisory, private equity / private credit and credit
 and commercial banking stay on the list as my other fields. Many boutiques (Piper Sandler,
-Stifel, Janney, Craig-Hallum, Brown Gibbons Lang, Capstone) have no job board a program can
+Stifel, Janney, Craig-Hallum, Stephens, Brown Gibbons Lang, Capstone, Citizens) have no job board a program can
 read, so they are not on this list; tools/probe_sources.py has the latest check.
 
 Every source has a tier: "mid" for middle-market and boutique banks, regional banks' capital
@@ -64,6 +64,10 @@ SOURCES = [
     _wd("harriswilliams", "Harris Williams (PNC)", "pnc.wd5.myworkdayjobs.com", "pnc", "External", search_term="M&A"),
     _wd("regions", "Regions", "regions.wd5.myworkdayjobs.com", "regions", "Regions_Careers"),
     _gh("briley", "B. Riley Securities", slug="brileysecurities"),
+    _lever("dadavidson", "D.A. Davidson"),
+    _gh("ftpartners", "FT Partners", slug="financialtechnologypartners"),
+    _wd("fifththird", "Fifth Third", "fifththird.wd5.myworkdayjobs.com", "fifththird", "53careers"),
+    _wd("mtb", "M&T Bank", "mtb.wd5.myworkdayjobs.com", "mtb", "MTB"),
     _wd("rbccm", "RBC Capital Markets", "rbc.wd3.myworkdayjobs.com", "rbc", "RBCGLOBAL1"),
     # Private equity and private credit
     _wd("barings", "Barings", "barings.wd1.myworkdayjobs.com", "barings", "Barings"),

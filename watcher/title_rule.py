@@ -5,7 +5,9 @@ My search is entry-level, full-time roles for a May 2027 MS Finance graduate, in
 - restructuring:   restructuring, turnaround, distressed, bankruptcy, special situations,
                    liability management, interim management
 - banking:         investment banking (IB), M&A, mergers, capital markets (ECM, DCM), corporate
-                   finance, financial sponsors, corporate development
+                   finance, financial sponsors, corporate development, industry coverage, public
+                   finance, leveraged finance, private capital / placements, secondary advisory,
+                   capital structure advisory, financial institutions group (FIG)
 - valuation:       valuation(s), financial advisory, transaction advisory, transaction services,
                    due diligence, fairness opinion, purchase price allocation, transaction
                    opinions, board advisory
@@ -71,6 +73,12 @@ FIELD_RULES = {
         "capital markets", "equity capital markets", "debt capital markets", "ecm", "dcm",
         "corporate finance", "financial sponsors", "sponsor coverage", "corporate development",
         "capital advisory", "debt advisory", "capital solutions",
+        # other kinds of investment banking: industry coverage groups, public finance, leveraged
+        # finance, private capital and placements, secondaries and capital structure advisory
+        "coverage", "industry coverage", "public finance", "leveraged finance", "private capital",
+        "private capital markets", "private placement", "private placements", "fund placement",
+        "secondary advisory", "secondaries advisory", "capital structure advisory", "strategic advisory",
+        "financial institutions group", "fig",
     ),
     "valuation": _words(
         "valuation", "valuations", "financial advisory", "transaction advisory", "transaction services",
@@ -111,7 +119,9 @@ ASSOCIATE_IS_SENIOR = ("banking", "private_equity")
 
 
 def _clean(title):
-    return " ".join((title or "").lower().split())
+    t = " ".join((title or "").lower().split())
+    # "IT Services" is a banking industry group (Houlihan Lokey), not an IT job.
+    return t.replace("it services", "tech services")
 
 
 def fields(title: str) -> list:

@@ -7,7 +7,7 @@ My personal job watcher for **first-year investment banking analyst roles (full-
 off-cycle) at middle-market and boutique banks** in my ten cities: **Chicago, Charlotte, Cleveland,
 Richmond, Minneapolis, Milwaukee, Atlanta, Los Angeles, San Francisco and Philadelphia**.
 Restructuring, valuation advisory, private equity and credit roles stay tracked as my other
-fields. Every day, on its own, it pulls the open positions at 24 employers, compares them with the
+fields. Every day, on its own, it pulls the open positions at 28 employers, compares them with the
 day before, records what is new and what is gone, and publishes the result.
 
 It started as my Financial Data Analytics course project (watching since 2026-11-10), was
@@ -53,7 +53,7 @@ pip install -r requirements-dev.txt && python -m pytest   # run the tests
 
 ## Sources
 
-24 employers, each read through the JSON API of the applicant tracking system
+28 employers, each read through the JSON API of the applicant tracking system
 that hosts its job board, with no login.
 
 | Employer | Source name | Applicant tracking system | Why it is here |
@@ -70,6 +70,10 @@ that hosts its job board, with no login.
 | Harris Williams (PNC) | `harriswilliams` | Workday (PNC's board, search term `M&A`) | Middle-market M&A (Richmond) |
 | Regions | `regions` | Workday | Regional bank capital markets and corporate banking (Atlanta) |
 | B. Riley Securities | `briley` | Greenhouse | Boutique banking (Los Angeles) |
+| D.A. Davidson | `dadavidson` | Lever | Middle-market banking (industry groups, ECM) |
+| FT Partners | `ftpartners` | Greenhouse | Fintech boutique (San Francisco) |
+| Fifth Third | `fifththird` | Workday | Regional bank capital markets (Chicago, Cleveland, Charlotte) |
+| M&T Bank | `mtb` | Workday | Regional bank capital markets and commercial banking (Philadelphia) |
 | RBC Capital Markets | `rbccm` | Workday | Investment banking (Minneapolis, Chicago, San Francisco) |
 | Barings | `barings` | Workday | Private credit (Charlotte, Chicago) |
 | Audax Group | `audax` | Greenhouse | Private equity and private credit |
@@ -103,8 +107,10 @@ banking at `mid` firms in my cities, and its Bank size filter shows the rest.
 **Not on the list.** The boutiques and small private equity firms in my career guide (for example
 Fennebresque, BlackArch, GTCR, Madison Dearborn, Wind Point, Ridgemont, LLR) have no job board a
 program can read, and neither do Piper Sandler, Stifel (iCIMS), Janney, Craig-Hallum, Brown Gibbons
-Lang, Capstone, Mesirow, Moelis, Evercore, Lazard, Jefferies and Guggenheim. FTI Consulting, Huron,
-Kroll, Fifth Third, Citizens and Synovus did not answer at any address tried. `tools/probe_results.json` has the latest check.
+Lang, Capstone, Mesirow, Moelis, Evercore, Lazard, Jefferies, Guggenheim, Stephens, Stout, Northland,
+Lake Street, Cleary Gull, Livingstone, DC Advisory, TM Capital, Davenport, Wedbush, Roth and
+Canaccord. FTI Consulting, Huron, Kroll, Citizens, Comerica, First Citizens and Synovus did not
+answer at any address tried. `tools/probe_results.json` has the latest check.
 
 Removed sources (the 25 firms of the course version) keep their raw files in `data/raw/`; the build
 only reads the sources on the current list, so their postings leave the history.
@@ -117,7 +123,8 @@ A posting is in my search when its title, matched on whole words and ignoring ca
 2. matches at least one field:
    - **restructuring**: restructuring, turnaround, distressed, bankruptcy, special situations,
      liability management, interim management
-   - **banking**: investment banking, IB, investment banker, M&A, mergers, capital markets, ECM, DCM, corporate finance,
+   - **banking**: investment banking, IB, investment banker, M&A, industry coverage, public finance,
+     leveraged finance, private capital and placements, secondary and capital structure advisory, FIG, mergers, capital markets, ECM, DCM, corporate finance,
      financial sponsors, corporate development, capital advisory, debt advisory, capital solutions
    - **valuation**: valuation(s), financial advisory, transaction advisory, transaction services,
      due diligence, fairness opinion, purchase price allocation, transaction opinions, board advisory
