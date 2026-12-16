@@ -1,0 +1,114 @@
+{
+  "run_time": "2026-12-16T04:16:20Z",
+  "date": "2026-12-16",
+  "sources": [
+    {
+      "name": "alixpartners",
+      "ok": true,
+      "count": 150,
+      "error": null
+    },
+    {
+      "name": "houlihanlokey",
+      "ok": true,
+      "count": 53,
+      "error": null
+    },
+    {
+      "name": "rsm",
+      "ok": true,
+      "count": 608,
+      "error": null
+    },
+    {
+      "name": "deloitte",
+      "ok": true,
+      "count": 185,
+      "error": null
+    },
+    {
+      "name": "williamblair",
+      "ok": true,
+      "count": 56,
+      "error": null
+    },
+    {
+      "name": "lincolninternational",
+      "ok": true,
+      "count": 37,
+      "error": null
+    },
+    {
+      "name": "baird",
+      "ok": true,
+      "count": 120,
+      "error": null
+    },
+    {
+      "name": "raymondjames",
+      "ok": true,
+      "count": 307,
+      "error": null
+    },
+    {
+      "name": "barings",
+      "ok": true,
+      "count": 50,
+      "error": null
+    },
+    {
+      "name": "audax",
+      "ok": true,
+      "count": 2,
+      "error": null
+    },
+    {
+      "name": "bmo",
+      "ok": true,
+      "count": 963,
+      "error": null
+    },
+    {
+      "name": "huntington",
+      "ok": true,
+      "count": 741,
+      "error": null
+    },
+    {
+      "name": "pnc",
+      "ok": true,
+      "count": 2000,
+      "error": null
+    },
+    {
+      "name": "usbank",
+      "ok": true,
+      "count": 1219,
+      "error": null
+    },
+    {
+      "name": "truist",
+      "ok": true,
+      "count": 1148,
+      "error": null
+    },
+    {
+      "name": "wellsfargo",
+      "ok": true,
+      "count": 1422,
+      "error": null
+    },
+    {
+      "name": "bankofamerica",
+      "ok": true,
+      "count": 1932,
+      "error": null
+    },
+    {
+      "name": "jpmorgan",
+      "ok": true,
+      "count": 869,
+      "error": null
+    }
+  ]
+}
