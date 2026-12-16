@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-16T04:16:20Z",
+  "run_time": "2026-12-16T07:20:32Z",
   "date": "2026-12-16",
   "sources": [
     {
@@ -17,7 +17,7 @@
     {
       "name": "rsm",
       "ok": true,
-      "count": 608,
+      "count": 606,
       "error": null
     },
     {
@@ -65,7 +65,7 @@
     {
       "name": "bmo",
       "ok": true,
-      "count": 963,
+      "count": 959,
       "error": null
     },
     {
@@ -83,31 +83,31 @@
     {
       "name": "usbank",
       "ok": true,
-      "count": 1219,
+      "count": 1201,
       "error": null
     },
     {
       "name": "truist",
       "ok": true,
-      "count": 1148,
+      "count": 1144,
       "error": null
     },
     {
       "name": "wellsfargo",
       "ok": true,
-      "count": 1422,
+      "count": 1375,
       "error": null
     },
     {
       "name": "bankofamerica",
       "ok": true,
-      "count": 1932,
+      "count": 1929,
       "error": null
     },
     {
       "name": "jpmorgan",
       "ok": true,
-      "count": 869,
+      "count": 870,
       "error": null
     }
   ]
