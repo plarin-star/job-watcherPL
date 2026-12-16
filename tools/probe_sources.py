@@ -58,43 +58,45 @@ def wds(tenant, nums, sites):
     return out
 
 
-# Round 3 (December 2026): middle-market and boutique investment banks in my ten cities.
-# Round 2's results kept the Workday boards that answer on myworkdaysite.com; this round
-# looks for more banks. A Workday guess may carry a fourth part, a search term
-# ("host|tenant|site|term"), for a bank whose postings sit inside a bigger parent board.
+# Round 4 (December 2026): more middle-market and boutique investment banks, regional banks'
+# capital markets arms and valuation firms with offices in my ten cities.
+# Round 3 found KeyBank, RBC, Capital One, Regions, B. Riley and Harris Williams (on PNC's board).
+# A Workday guess may carry a fourth part, a search term ("host|tenant|site|term").
 CONTROLS = {
     "keybank": wds("keybank", [5], ["External_Career_Site"]),
-    "pnc": wds("pnc", [5], ["External"]),
 }
 
 CANDIDATES = {
-    # Harris Williams (Richmond) is owned by PNC; its postings are on PNC's board, which is
-    # over Workday's 2,000-result cap, so try it with a search term.
-    "harriswilliams_pnc": [("workday", f"wd5.myworkdaysite.com|pnc|External|{t}")
-                           for t in ("Harris Williams", "M&A Analyst", "investment banking")],
-    "harriswilliams": small("harriswilliams", "harriswilliamsco"),
-    "rbc": wds("rbc", [3], ["RBCGLOBAL1"]),
-    "pipersandler": small("pipersandler", "pipersandlercompanies")
-                    + wds("pipersandler", [5, 12, 3, 1], ["Piper_Sandler", "PSC", "Careers", "External_Careers"]),
-    "janney": small("janney", "janneymontgomeryscott")
-              + wds("janney", [1, 5, 12], ["Janney", "JanneyCareers", "External", "Careers"]),
-    "craighallum": small("craighallum", "craig-hallum", "craighallumcapitalgroup"),
-    "moelis": small("moelis", "moelisandcompany", "moeliscompany") + wds("moelis", [1, 5], ["Moelis", "External"]),
-    "evercore": small("evercore") + wds("evercore", [1, 5], ["Evercore", "EvercoreCareers", "External"]),
-    "lazard": small("lazard") + wds("lazard", [1, 5, 3], ["Lazard", "LazardCareers", "External"]),
-    "jefferies": small("jefferies") + wds("jefferies", [1, 5], ["Jefferies", "JefferiesCareers", "External"]),
-    "guggenheim": small("guggenheim", "guggenheimpartners") + wds("guggenheim", [1, 5], ["Guggenheim", "External"]),
-    "capitalone": wds("capitalone", [12, 1, 5], ["Capital_One", "CapitalOne", "External"]),
-    "regions": wds("regions", [5, 1], ["Regions_Careers", "Regions", "External"]),
-    "fifththird": wds("fifththird", [5], ["fifththirdcareers", "FifthThird", "External_Career_Site"]),
-    "citizens": wds("citizensbank", [5, 1], ["Citizens", "External", "careers"]),
-    "synovus": wds("synovus", [1, 5], ["Synovus", "External", "SynovusCareers"]),
-    "browngibbonslang": small("browngibbonslang", "bglco", "bgl"),
-    "capstone": small("capstonepartners", "capstone"),
-    "brileyfinancial": small("brileyfinancial", "briley", "brileysecurities"),
-    "mesirow": small("mesirow", "mesirowfinancial"),
-    "cascadia": small("cascadiacapital"),
-    "houlihanlokey_exp": wds("hl", [1], ["Experienced", "Careers", "External"]),
+    "dadavidson": lever("dadavidson") + gh("dadavidson"),
+    "fifththird": wds("fifththird", [5], ["53careers", "53Careers"]),
+    "citizens": wds("citizensbank", [5, 1, 3, 12], ["CITIZENS", "Citizens_Careers", "CitizensBankCareers",
+                                                     "citizens_bank_careers", "External_Careers"])
+                + wds("citizens", [5, 1, 12], ["CITIZENS", "Citizens_Careers", "CitizensBankCareers"]),
+    "ftpartners": gh("financialtechnologypartners", "ftpartners"),
+    "stout": small("stout", "stoutrisiusross", "stoutadvisory") + wds("stout", [1, 5], ["Stout", "Careers", "External"]),
+    "stephens": small("stephens", "stephensinc") + wds("stephens", [1, 5], ["Stephens", "Careers", "External"]),
+    "oppenheimer": wds("oppenheimer", [1, 5], ["Oppenheimer", "OPCO", "External", "Careers"]) + small("oppenheimer"),
+    "northland": small("northlandsecurities", "northlandcapitalmarkets", "northland"),
+    "lakestreet": small("lakestreetcapitalmarkets", "lakestreet", "lakestreetcm"),
+    "clearygull": small("clearygull"),
+    "livingstone": small("livingstonepartners", "livingstone"),
+    "dcadvisory": small("dcadvisory"),
+    "tmcapital": small("tmcapital"),
+    "unionsquare": small("unionsquareadvisors"),
+    "davenport": small("davenportco", "investdavenport", "davenport"),
+    "wedbush": small("wedbush", "wedbushsecurities") + wds("wedbush", [1, 5], ["Wedbush", "External", "Careers"]),
+    "roth": small("rothcapital", "roth", "rothcapitalpartners"),
+    "canaccord": small("canaccordgenuity", "canaccord") + wds("canaccord", [3, 1], ["Canaccord", "External"]),
+    "configure": small("configurepartners"),
+    "vrc": small("valuationresearch", "vrc", "valuationresearchcorporation"),
+    "comerica": wds("comerica", [1, 5], ["Comerica", "ComericaCareers", "External"]),
+    "mtb": wds("mtb", [5, 1], ["MTB", "External", "mtbcareers"]),
+    "firstcitizens": wds("firstcitizens", [1, 5, 12], ["FCB", "FirstCitizens", "External"]),
+    "associatedbank": wds("associatedbank", [1, 5], ["Associated_Bank", "AssociatedBank", "External"]),
+    "bakertilly": wds("bakertilly", [1, 5], ["BakerTillyCareers", "bakertilly", "External"]),
+    "cohnreznick": wds("cohnreznick", [1, 5], ["CohnReznick", "External"]) + small("cohnreznick"),
+    "seaport": lever("seaportglobal"),
+    "glc": gh("glcadvisors"),
 }
 
 
