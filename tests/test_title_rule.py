@@ -58,6 +58,7 @@ def test_titles_in_search(title, expected):
     "Investment Associate",                                 # associate rung in private equity
     "Baird Capital Associate - Investment, Global Private Equity",  # associate rung in PE
     "Investment Banking Analyst - Tech (Experienced/Lateral)",       # lateral hire
+    "Analyst, PWM Private Capital",                                  # private wealth management
     "Credit Card Fraud Analyst",                            # excluded
     "Private Equity Investor Relations Associate",          # excluded
     "Valuation Control Analyst",                            # excluded

@@ -30,7 +30,7 @@ A title is in my search when, matching whole words in the lower-cased title:
    "consumer banking", "consumer credit", "card", "collections", "servicing", "operations",
    "processor", "software", "engineer", "developer", "it", "investor relations", "wealth",
    "personal", "controller(s)", "control", "trader", "trading", "data", "reporting", "product",
-   "experienced associate", "lateral", "audit", "retail"; and
+   "experienced associate", "lateral", "audit", "retail", "pwm", "private wealth"; and
 6. in investment banking and private equity, "associate" is the rung above analyst (2-3 years
    of banking or an MBA), so a title whose only role word is "associate" does not count for
    those two fields. It still counts for restructuring, valuation and credit.
@@ -110,7 +110,7 @@ EXCLUDE = _words(
     "cards", "collections", "servicing", "operations", "processor", "software", "engineer",
     "developer", "it", "investor relations", "wealth", "personal", "controller", "controllers",
     "control", "trader", "trading", "data", "reporting", "product", "experienced associate", "lateral",
-    "audit", "retail",
+    "audit", "retail", "pwm", "private wealth",
 )
 # Role words other than "associate": a title with one of these is an analyst-level title.
 ENTRY_ROLE = _words("analyst", "analysts", "consultant", "underwriter")

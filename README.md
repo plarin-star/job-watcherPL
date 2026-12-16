@@ -138,7 +138,7 @@ A posting is in my search when its title, matched on whole words and ignoring ca
 5. has no excluded word: `advisor`, `adviser`, `sales`, `insurance`, `compliance`, `fraud`,
    `crime(s)`, `sanctions`, `aml`, `kyc`, `mortgage`, `consumer lending`, `consumer banking`,
    `consumer credit`, `card`, `collections`, `servicing`, `operations`, `processor`, `software`,
-   `engineer`, `developer`, `it`, `investor relations`, `wealth`, `personal`, `controller(s)`,
+   `engineer`, `developer`, `it`, `investor relations`, `wealth`, `personal`, `pwm`, `private wealth`, `controller(s)`,
    `control`, `trader`, `trading`, `data`, `reporting`, `product`, `experienced associate`, `audit`,
    `retail`.
 
