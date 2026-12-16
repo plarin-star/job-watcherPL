@@ -1,8 +1,10 @@
-"""My cities: the eight metro areas I want to work in.
+"""My cities: the ten metro areas I want to work in, chosen for middle-market and boutique
+investment banking (Chicago, Charlotte, Cleveland, Richmond, Minneapolis, Milwaukee, Atlanta,
+Los Angeles, San Francisco, Philadelphia).
 
 city_matches(location) returns the cities a posting's location text falls in. Locations are
 written many ways ("Chicago, IL, USA", "US-IL-Chicago", "Charlotte, North Carolina",
-"West Conshohocken, PA"), so each city has a list of whole-word patterns for the city and
+"West Conshohocken, PA", "Richmond"), so each city has a list of whole-word patterns for the city and
 its suburbs where finance firms sit.
 """
 
@@ -14,6 +16,15 @@ CITIES = {
         "downers grove", "naperville", "lisle", "itasca", "lake forest", "northfield",
     ],
     "Charlotte": ["charlotte", "fort mill", "ballantyne"],
+    "Cleveland": [
+        "cleveland, oh", "cleveland, ohio", "cleveland-oh", "oh-cleveland", "cleveland oh",
+        "beachwood", "independence, oh", "independence, ohio", "brooklyn, oh", "brooklyn, ohio",
+        "mayfield heights", "westlake, oh", "solon, oh",
+    ],
+    "Richmond": [
+        "richmond, va", "richmond, virginia", "richmond-va", "va-richmond", "richmond va",
+        "glen allen", "henrico", "short pump", "midlothian, va",
+    ],
     "Minneapolis": [
         "minneapolis", "st. paul", "st paul", "saint paul", "edina", "minnetonka", "eden prairie",
         "wayzata", "golden valley", "bloomington, mn", "bloomington, minnesota", "plymouth, mn",
@@ -23,30 +34,41 @@ CITIES = {
         "milwaukee", "brookfield, wi", "brookfield, wisconsin", "wauwatosa", "menomonee falls",
         "pewaukee", "waukesha", "glendale, wi",
     ],
-    "Columbus": [
-        "columbus, oh", "columbus, ohio", "columbus-oh", "oh-columbus", "columbus oh",
-        "cols c oh", "easton ops",  # Huntington's office code for Easton, Columbus
-        "dublin, oh", "dublin, ohio", "westerville", "worthington, oh", "new albany, oh",
+    "Atlanta": [
+        "atlanta", "alpharetta", "sandy springs", "buckhead", "dunwoody", "marietta, ga",
+        "duluth, ga", "duluth, georgia", "peachtree corners", "norcross",
+    ],
+    "Los Angeles": [
+        "los angeles", "century city", "santa monica", "beverly hills", "el segundo", "pasadena, ca",
+        "burbank, ca", "culver city", "glendale, ca", "glendale, california", "manhattan beach",
+        "long beach, ca", "torrance", "playa vista", "west hollywood",
+    ],
+    "San Francisco": [
+        "san francisco", "menlo park", "palo alto", "san mateo", "redwood city", "oakland, ca", "oakland, california",
+        "emeryville", "walnut creek",
     ],
     "Philadelphia": [
         "philadelphia", "conshohocken", "west conshohocken", "king of prussia", "radnor",
         "malvern", "plymouth meeting", "bala cynwyd", "berwyn, pa", "wayne, pa", "wayne, pennsylvania",
         "blue bell", "fort washington, pa",
     ],
-    "Pittsburgh": ["pittsburgh", "canonsburg", "cranberry township", "wexford, pa"],
-    "Seattle": ["seattle", "bellevue", "redmond", "kirkland", "bothell"],
 }
 
 CITY_NAMES = list(CITIES)
 
-# "Columbus" alone (Huntington writes just "Columbus") counts unless another state is named.
-_COLUMBUS_ALONE = re.compile(r"(?<![a-z])columbus(?![a-z])(?!\s*[,-]?\s*(?:ga|georgia|in|indiana|ms|mississippi|ne|nebraska|circle|ave|avenue)\b)")
+# A city name written alone ("Cleveland", "Richmond") counts unless another state follows it.
+_ALONE = {
+    "Cleveland": re.compile(r"(?<![a-z])cleveland(?![a-z])(?!\s*[,-]?\s*(?:tn|tennessee|ms|mississippi|tx|texas|ga|georgia|ok|oklahoma|nc|north carolina|park|clinic|ave|avenue|st|street)\b)"),
+    "Richmond": re.compile(r"(?<![a-z])richmond(?![a-z])(?!\s*[,-]?\s*(?:ca|california|bc|british columbia|ky|kentucky|in|indiana|tx|texas|hill|highway|hwy|road|rd|ave|avenue|st|street|upon)\b)"),
+}
 
 
 def _pattern(words):
     escaped = [re.escape(w).replace(r"\ ", r"[\s-]+") for w in words]
     return re.compile(r"(?<![a-z])(?:" + "|".join(escaped) + r")(?![a-z])")
 
+_OTHER_STATE_FIRST = re.compile(
+    r"(?<![a-z])(?:ky|ca|in|tx|bc|tn|ms|ga|ok)\s*-?\s*(?:richmond|cleveland)(?![a-z])")
 
 _PATTERNS = {city: _pattern(words) for city, words in CITIES.items()}
 
@@ -55,8 +77,13 @@ def city_matches(location: str) -> list:
     """The cities (in CITY_NAMES order) that a location text names."""
     text = " ".join(str(location or "").lower().replace("_", " ").split())
     text = text.replace("port charlotte", "")  # Port Charlotte, Florida
+    text = text.replace("new richmond", "")  # New Richmond, Wisconsin
+    text = text.replace("new philadelphia", "")  # New Philadelphia, Ohio
+    text = text.replace("east chicago", "")  # East Chicago, Indiana
+    # A state written before the city ("KY - Richmond", "TN Cleveland") names another state's town.
+    text = _OTHER_STATE_FIRST.sub("", text)
     out = []
     for city, pattern in _PATTERNS.items():
-        if pattern.search(text) or (city == "Columbus" and _COLUMBUS_ALONE.search(text)):
+        if pattern.search(text) or (city in _ALONE and _ALONE[city].search(text)):
             out.append(city)
     return out

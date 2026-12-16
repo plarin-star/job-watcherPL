@@ -4,7 +4,7 @@ My search is entry-level, full-time roles for a May 2027 MS Finance graduate, in
 
 - restructuring:   restructuring, turnaround, distressed, bankruptcy, special situations,
                    liability management, interim management
-- banking:         investment banking, M&A, mergers, capital markets (ECM, DCM), corporate
+- banking:         investment banking (IB), M&A, mergers, capital markets (ECM, DCM), corporate
                    finance, financial sponsors, corporate development
 - valuation:       valuation(s), financial advisory, transaction advisory, transaction services,
                    due diligence, fairness opinion, purchase price allocation, transaction
@@ -67,7 +67,7 @@ FIELD_RULES = {
         "liability management", "interim management",
     ),
     "banking": _words(
-        "investment banking", "investment bank", "m&a", "mergers", "mergers & acquisitions",
+        "investment banking", "investment bank", "investment banker", "ib", "m&a", "mergers", "mergers & acquisitions",
         "capital markets", "equity capital markets", "debt capital markets", "ecm", "dcm",
         "corporate finance", "financial sponsors", "sponsor coverage", "corporate development",
         "capital advisory", "debt advisory", "capital solutions",

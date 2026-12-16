@@ -111,7 +111,7 @@ function renderChrome() {
       ${rooftops()}
       <div class="masthead-inner">
         <p class="wordmark">Job Watcher</p>
-        <p class="tagline">Restructuring, banking, valuation, private equity and credit openings in my eight cities, posted on the town notice board every morning.</p>
+        <p class="tagline">Investment banking analyst openings at middle-market and boutique banks in my ten cities, plus restructuring, valuation, private equity and credit, posted on the town notice board every morning.</p>
       </div>
          <img class="scarecrow" src="download.png" alt="">
       ${skyline()}
@@ -190,9 +190,13 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const plural = (n, word) => `${n.toLocaleString()} ${word}${n === 1 ? "" : "s"}`;
 
 // My cities and my fields. The pipeline tags every posting in data/history.csv: "city" holds the
-// cities (of my eight) its location names, and "fields" the fields its title is in (empty when the
+// cities (of my ten) its location names, and "fields" the fields its title is in (empty when the
 // title is outside my search). The history still keeps every posting from everywhere.
-const MY_CITIES = ["Chicago", "Charlotte", "Minneapolis", "Milwaukee", "Columbus", "Philadelphia", "Pittsburgh", "Seattle"];
+const MY_CITIES = ["Chicago", "Charlotte", "Cleveland", "Richmond", "Minneapolis", "Milwaukee", "Atlanta",
+  "Los Angeles", "San Francisco", "Philadelphia"];
+// Each employer's tier, from watcher/sources.py: "mid" for middle-market and boutique banks and
+// advisory firms (where a non-target MSF graduate has the best odds), "large" for big banks.
+const TIER_LABELS = { mid: "Mid-market & boutique", large: "Large banks" };
 const FIELD_LABELS = {
   restructuring: "Restructuring",
   banking: "Investment banking",

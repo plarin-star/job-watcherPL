@@ -5,6 +5,8 @@ from watcher.title_rule import fields, in_role
 
 @pytest.mark.parametrize("title, expected", [
     ("Investment Banking Analyst", ["banking"]),
+    ("IB Analyst - Consumer", ["banking"]),
+    ("M&A Analyst - Healthcare", ["banking"]),
     ("2027 Investment Banking Analyst - Chicago", ["banking"]),
     ("Analyst, Mergers & Acquisitions", ["banking"]),
     ("Restructuring Consultant", ["restructuring"]),

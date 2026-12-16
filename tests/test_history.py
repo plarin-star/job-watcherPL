@@ -119,3 +119,18 @@ def test_failed_source_does_not_stop_the_run(tmp_path, monkeypatch):
     by_name = {s["name"]: s for s in json.loads((day / "_run.json").read_text())["sources"]}
     assert by_name["alpha"]["ok"] is True and by_name["alpha"]["count"] == 1
     assert by_name["beta"]["ok"] is False
+
+
+def test_tier_comes_from_the_source(tmp_path):
+    sources = {
+        "alpha": dict(SOURCES["alpha"], tier="mid"),
+        "beta": dict(SOURCES["beta"], tier="large"),
+    }
+    make_three_days(tmp_path)
+    h = {r["posting_id"]: r for r in build.build_history(tmp_path, sources)}
+    assert h["alpha:1"]["tier"] == "mid" and h["beta:9"]["tier"] == "large"
+
+
+def test_every_source_has_a_tier():
+    from watcher.sources import SOURCES as WATCH_LIST
+    assert all(s["tier"] in ("mid", "large") for s in WATCH_LIST)
