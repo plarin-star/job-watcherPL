@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-16T19:24:30Z",
+  "run_time": "2026-12-16T22:34:12Z",
   "date": "2026-12-16",
   "sources": [
     {
@@ -17,7 +17,7 @@
     {
       "name": "rsm",
       "ok": true,
-      "count": 601,
+      "count": 602,
       "error": null
     },
     {
@@ -29,7 +29,7 @@
     {
       "name": "williamblair",
       "ok": true,
-      "count": 60,
+      "count": 57,
       "error": null
     },
     {
@@ -41,13 +41,13 @@
     {
       "name": "baird",
       "ok": true,
-      "count": 121,
+      "count": 119,
       "error": null
     },
     {
       "name": "raymondjames",
       "ok": true,
-      "count": 302,
+      "count": 306,
       "error": null
     },
     {
@@ -65,13 +65,13 @@
     {
       "name": "bmo",
       "ok": true,
-      "count": 962,
+      "count": 982,
       "error": null
     },
     {
       "name": "huntington",
       "ok": true,
-      "count": 733,
+      "count": 749,
       "error": null
     },
     {
@@ -83,32 +83,32 @@
     {
       "name": "usbank",
       "ok": true,
-      "count": 1255,
+      "count": 1264,
       "error": null
     },
     {
       "name": "truist",
       "ok": true,
-      "count": 1135,
+      "count": 1132,
       "error": null
     },
     {
       "name": "wellsfargo",
       "ok": true,
-      "count": 1449,
+      "count": 1498,
       "error": null
     },
     {
       "name": "bankofamerica",
       "ok": true,
-      "count": 1931,
+      "count": 1953,
       "error": null
     },
     {
       "name": "jpmorgan",
-      "ok": true,
-      "count": 881,
-      "error": null
+      "ok": false,
+      "count": 0,
+      "error": "<HTTPError 302: 'Moved Temporarily'>"
     }
   ]
 }
