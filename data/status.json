@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-16T07:20:32Z",
+  "run_time": "2026-12-16T19:24:30Z",
   "first_run_date": "2026-11-10",
   "days_with_success": 37,
-  "open": 11785,
-  "new_today": 545,
-  "removed_today": 524,
+  "open": 11907,
+  "new_today": 869,
+  "removed_today": 758,
   "sources": [
     {
       "name": "alixpartners",
@@ -19,37 +19,37 @@
     {
       "name": "rsm",
       "ok": true,
-      "count": 606
+      "count": 601
     },
     {
       "name": "deloitte",
       "ok": true,
-      "count": 185
+      "count": 187
     },
     {
       "name": "williamblair",
       "ok": true,
-      "count": 56
+      "count": 60
     },
     {
       "name": "lincolninternational",
       "ok": true,
-      "count": 37
+      "count": 36
     },
     {
       "name": "baird",
       "ok": true,
-      "count": 120
+      "count": 121
     },
     {
       "name": "raymondjames",
       "ok": true,
-      "count": 307
+      "count": 302
     },
     {
       "name": "barings",
       "ok": true,
-      "count": 50
+      "count": 51
     },
     {
       "name": "audax",
@@ -59,42 +59,42 @@
     {
       "name": "bmo",
       "ok": true,
-      "count": 959
+      "count": 962
     },
     {
       "name": "huntington",
       "ok": true,
-      "count": 741
+      "count": 733
     },
     {
       "name": "pnc",
       "ok": true,
-      "count": 2000
+      "count": 1998
     },
     {
       "name": "usbank",
       "ok": true,
-      "count": 1201
+      "count": 1255
     },
     {
       "name": "truist",
       "ok": true,
-      "count": 1144
+      "count": 1135
     },
     {
       "name": "wellsfargo",
       "ok": true,
-      "count": 1375
+      "count": 1449
     },
     {
       "name": "bankofamerica",
       "ok": true,
-      "count": 1929
+      "count": 1931
     },
     {
       "name": "jpmorgan",
       "ok": true,
-      "count": 870
+      "count": 881
     }
   ]
 }
