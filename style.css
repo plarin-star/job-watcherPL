@@ -282,3 +282,7 @@ footer { text-align: center; color: var(--gray); font-size: 0.9rem; padding: 0 1
   .postings li, .star { transition: none; }
   .postings li:hover, .postings li:focus-within, .postings li:nth-child(even):hover { transform: none; }
 }
+
+/* ---------- Check by hand ---------- */
+.tomb:not([data-status])[aria-pressed="true"] { background: var(--ivory); }
+

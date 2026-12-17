@@ -4,6 +4,7 @@ const PAGES = [
   ["index.html", "Today"],
   ["browse.html", "Browse"],
   ["market.html", "Market"],
+  ["check.html", "Check by hand"],
 ];
 
 const BAT = `<svg class="bat" viewBox="0 0 48 26" aria-hidden="true"><path d="M24 9c1-2 1.500-4 3-6 .500 2 1.500 3 3 3.500C33 3 40 2 48 6c-4 0-6 2-7 6-2-2-4-2-6 0-1 4-5 9-11 12-6-3-10-8-11-12-2-2-4-2-6 0-1-4-3-6-7-6 8-4 15-3 18 .500 1.500-.500 2.500-1.500 3-3.500 1.500 2 2 4 3 6z"/></svg>`;
@@ -111,7 +112,7 @@ function renderChrome() {
       ${rooftops()}
       <div class="masthead-inner">
         <p class="wordmark">Job Watcher</p>
-        <p class="tagline">Investment banking analyst openings at middle-market and boutique banks in my ten cities, plus restructuring, valuation, private equity and credit, posted on the town notice board every morning.</p>
+        <p class="tagline">Investment banking, valuation, Big 4 deal advisory, restructuring and commercial credit openings in Chicago, Charlotte and Atlanta, posted on the town notice board every morning.</p>
       </div>
          <img class="scarecrow" src="download.png" alt="">
       ${skyline()}
@@ -190,17 +191,16 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const plural = (n, word) => `${n.toLocaleString()} ${word}${n === 1 ? "" : "s"}`;
 
 // My cities and my fields. The pipeline tags every posting in data/history.csv: "city" holds the
-// cities (of my ten) its location names, and "fields" the fields its title is in (empty when the
+// cities (of my three) its location names, and "fields" the fields its title is in (empty when the
 // title is outside my search). The history still keeps every posting from everywhere.
-const MY_CITIES = ["Chicago", "Charlotte", "Cleveland", "Richmond", "Minneapolis", "Milwaukee", "Atlanta",
-  "Los Angeles", "San Francisco", "Philadelphia"];
+const MY_CITIES = ["Chicago", "Charlotte", "Atlanta"];
 // Each employer's tier, from watcher/sources.py: "mid" for middle-market and boutique banks and
 // advisory firms (where a non-target MSF graduate has the best odds), "large" for big banks.
 const TIER_LABELS = { mid: "Mid-market & boutique", large: "Large banks" };
 const FIELD_LABELS = {
   restructuring: "Restructuring",
   banking: "Investment banking",
-  valuation: "Valuation advisory",
+  valuation: "Valuation & deal advisory (incl. Big 4)",
   private_equity: "Private equity and investing",
   credit: "Credit and commercial banking",
 };

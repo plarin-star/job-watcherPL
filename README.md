@@ -3,16 +3,17 @@
 [![Tests](https://github.com/plarin-star/job-watcherPL/actions/workflows/tests.yml/badge.svg)](https://github.com/plarin-star/job-watcherPL/actions/workflows/tests.yml)
 [![Daily run](https://github.com/plarin-star/job-watcherPL/actions/workflows/daily.yml/badge.svg)](https://github.com/plarin-star/job-watcherPL/actions/workflows/daily.yml)
 
-My personal job watcher for **first-year investment banking analyst roles (full-time and
-off-cycle) at middle-market and boutique banks** in my ten cities: **Chicago, Charlotte, Cleveland,
-Richmond, Minneapolis, Milwaukee, Atlanta, Los Angeles, San Francisco and Philadelphia**.
-Restructuring, valuation advisory, private equity and credit roles stay tracked as my other
-fields. Every day, on its own, it pulls the open positions at 28 employers, compares them with the
-day before, records what is new and what is gone, and publishes the result.
+My personal job watcher for **entry-level roles in Chicago, Charlotte and Atlanta** in five
+fields: **middle-market and boutique investment banking, valuation advisory, Big 4 and accounting
+firm deal advisory, turnaround and restructuring advisory, and commercial banking credit
+programs** (private equity and private credit stay tracked too). Every day, on its own, it pulls
+the open positions at 35 employers, compares them with the day before, records what is new and
+what is gone, and publishes the result. Firms whose job boards a program can't read are listed on
+the site's **Check by hand** page (from `data/manual_firms.json`), with the resume to send.
 
 It started as my Financial Data Analytics course project (watching since 2026-11-10), was
-retargeted for my own search in December 2026, and was refocused on middle-market investment
-banking in my ten cities on 2026-12-16.
+retargeted for my own search in December 2026, and was narrowed to three cities and five fields
+on 2026-12-17.
 
 **Live site:** https://plarin-star.github.io/job-watcherPL/
 
@@ -72,7 +73,14 @@ that hosts its job board, with no login.
 | B. Riley Securities | `briley` | Greenhouse | Boutique banking (Los Angeles) |
 | D.A. Davidson | `dadavidson` | Lever | Middle-market banking (industry groups, ECM) |
 | FT Partners | `ftpartners` | Greenhouse | Fintech boutique (San Francisco) |
-| Fifth Third | `fifththird` | Workday | Regional bank capital markets (Chicago, Cleveland, Charlotte) |
+| PwC | `pwc` | Workday (US entry-level board) | Big 4 deal advisory |
+| Ankura | `ankura` | Workday | Turnaround and restructuring |
+| Portage Point Partners | `portagepoint` | Lever | Restructuring (Chicago) |
+| Riveron | `riveron` | Ashby | Transaction and accounting advisory (Chicago) |
+| Capstone Partners (Huntington) | `capstone` | Workday (Huntington's board, search term `Capstone`) | Middle-market M&A |
+| Ally | `ally` | Workday | Corporate finance lending (Charlotte) |
+| Northern Trust | `northerntrust` | Workday | Credit (Chicago) |
+| Fifth Third | `fifththird` | Workday | Regional bank capital markets (Chicago, Charlotte, Atlanta) |
 | M&T Bank | `mtb` | Workday | Regional bank capital markets and commercial banking (Philadelphia) |
 | RBC Capital Markets | `rbccm` | Workday | Investment banking (Minneapolis, Chicago, San Francisco) |
 | Barings | `barings` | Workday | Private credit (Charlotte, Chicago) |
@@ -148,10 +156,8 @@ history; the rule only sets these columns.
 
 ## My cities
 
-`watcher/cities.py` matches each posting's location to my ten cities and their suburbs (for
-example Oak Brook for Chicago, Beachwood for Cleveland, Glen Allen for Richmond, Alpharetta for
-Atlanta, Century City for Los Angeles, Menlo Park for San Francisco, West Conshohocken for
-Philadelphia) and writes them to the `city` column, separated by `;`. For Workday postings listed as
+`watcher/cities.py` matches each posting's location to my three cities and their suburbs (for
+example Oak Brook for Chicago, Fort Mill for Charlotte, Alpharetta for Atlanta) and writes them to the `city` column, separated by `;`. For Workday postings listed as
 "N Locations" in my fields, the fetcher reads the posting's own page to get every location, so a
 posting in New York and Chicago still counts for Chicago. The site opens on my cities and can show
 any one city or "Anywhere".
@@ -164,7 +170,7 @@ any one city or "Anywhere".
 | `watcher/fetch.py` | Calls every source, saves the raw files, records each source's result |
 | `watcher/normalize.py` | Converts each tracking system's JSON to the common columns |
 | `watcher/title_rule.py` | The title rule that sets `in_role` and `fields` |
-| `watcher/cities.py` | Matches each location to my ten cities (the `city` column) |
+| `watcher/cities.py` | Matches each location to my three cities (the `city` column) |
 | `watcher/build.py` | Builds `data/history.csv` and `data/status.json` from the raw files |
 | `watcher/issue.py` | Opens or updates the day's GitHub Issue and closes the previous one |
 | `watcher/__init__.py` | Marks `watcher` as a Python package |

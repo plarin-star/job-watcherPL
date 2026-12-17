@@ -1,23 +1,19 @@
 """The watch list: every employer job board the pipeline reads, with its applicant tracking system.
 
-My personal search, refocused in December 2026: first-year investment banking analyst roles
-(full-time and off-cycle) at middle-market and boutique banks, in my ten cities: Chicago,
-Charlotte, Cleveland, Richmond, Minneapolis, Milwaukee, Atlanta, Los Angeles, San Francisco
-and Philadelphia. Restructuring, valuation advisory, private equity / private credit and credit
-and commercial banking stay on the list as my other fields. Many boutiques (Piper Sandler,
-Stifel, Janney, Craig-Hallum, Stephens, Brown Gibbons Lang, Capstone, Citizens) have no job board a program can
-read, so they are not on this list; tools/probe_sources.py has the latest check.
-
-Every source has a tier: "mid" for middle-market and boutique banks, regional banks' capital
-markets arms and advisory firms, where a non-target MS Finance graduate has the best odds, and
-"large" for the biggest banks and firms. The build writes it to the history's "tier" column.
+My search (December 2026): entry-level roles for a May 2027 MS Finance graduate in Chicago,
+Charlotte and Atlanta, in middle-market and boutique investment banking, valuation advisory,
+Big 4 and accounting firm deal advisory, turnaround and restructuring advisory, and commercial
+banking credit programs (private equity and private credit stay in the data).
+Firms whose job board a program cannot read are listed in data/manual_firms.json, which the
+"Check by hand" page shows.
 
 Workday boards are read through Workday's second address, wdN.myworkdaysite.com: from
 GitHub's servers the usual address (tenant.wdN.myworkdayjobs.com) answers HTTP 429 to
 nearly every request, while this one answers normally. JPMorgan Chase's board returns more
 than 5,000 postings and Capital One's more than Workday's 2,000-result cap, so both are
 requested with the search term "analyst". Harris Williams (owned by PNC) posts on PNC's board,
-which is over the cap, so it has its own source: PNC's board searched for "M&A".
+which is over the cap, so it has its own source: PNC's board searched for "M&A". Capstone
+Partners (owned by Huntington) is read the same way, from Huntington's board searched for "Capstone".
 """
 
 
@@ -55,6 +51,10 @@ SOURCES = [
     _wd("houlihanlokey", "Houlihan Lokey", "hl.wd1.myworkdayjobs.com", "hl", "Campus"),
     _wd("rsm", "RSM US", "rsm.wd1.myworkdayjobs.com", "rsm", "RSMCareers"),
     _sr("deloitte", "Deloitte", "Deloitte6"),
+    _wd("pwc", "PwC", "pwc.wd3.myworkdayjobs.com", "pwc", "US_Entry_Level_Careers"),
+    _wd("ankura", "Ankura", "ankura.wd5.myworkdayjobs.com", "ankura", "Ankura"),
+    _lever("portagepoint", "Portage Point Partners", slug="portagepointpartners"),
+    _ashby("riveron", "Riveron"),
     # Middle-market and boutique investment banks
     _gh("williamblair", "William Blair"),
     _gh("lincolninternational", "Lincoln International"),
@@ -62,6 +62,8 @@ SOURCES = [
     _wd("raymondjames", "Raymond James", "raymondjames.wd1.myworkdayjobs.com", "raymondjames", "RaymondJamesCareers"),
     _wd("keybank", "KeyBanc Capital Markets", "keybank.wd5.myworkdayjobs.com", "keybank", "External_Career_Site"),
     _wd("harriswilliams", "Harris Williams (PNC)", "pnc.wd5.myworkdayjobs.com", "pnc", "External", search_term="M&A"),
+    _wd("capstone", "Capstone Partners (Huntington)", "huntington.wd12.myworkdayjobs.com", "huntington", "HNBcareers",
+        search_term="Capstone"),
     _wd("regions", "Regions", "regions.wd5.myworkdayjobs.com", "regions", "Regions_Careers"),
     _gh("briley", "B. Riley Securities", slug="brileysecurities"),
     _lever("dadavidson", "D.A. Davidson"),
@@ -82,11 +84,13 @@ SOURCES = [
     _wd("bankofamerica", "Bank of America", "ghr.wd1.myworkdayjobs.com", "ghr", "Lateral-US"),
     _wd("capitalone", "Capital One", "capitalone.wd12.myworkdayjobs.com", "capitalone", "Capital_One",
         search_term="analyst"),
+    _wd("ally", "Ally", "ally.wd1.myworkdayjobs.com", "ally", "Ally"),
+    _wd("northerntrust", "Northern Trust", "ntrs.wd1.myworkdayjobs.com", "ntrs", "northerntrust"),
     _oracle("jpmorgan", "JPMorgan Chase", "jpmc.fa.oraclecloud.com", "CX_1001", search_term="analyst"),
 ]
 
 # The biggest banks and firms; every other source is middle-market, boutique or regional.
-LARGE = {"deloitte", "rbccm", "bmo", "usbank", "wellsfargo", "bankofamerica", "capitalone", "jpmorgan"}
+LARGE = {"deloitte", "pwc", "ally", "northerntrust", "rbccm", "bmo", "usbank", "wellsfargo", "bankofamerica", "capitalone", "jpmorgan"}
 for _s in SOURCES:
     _s["tier"] = "large" if _s["name"] in LARGE else "mid"
 

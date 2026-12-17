@@ -31,6 +31,9 @@ from watcher.title_rule import fields, in_role
     ("2027 Graduate Financial Analyst - Corporate Finance (Consumer Group)", ["banking"]),
     ("Investment Banking Analyst - Technology", ["banking"]),
     ("Experienced Analyst, Transaction Opinions & Board Advisory", ["valuation"]),
+    ("Deals - Transaction Services Associate", ["valuation"]),
+    ("Deal Advisory Associate - Financial Due Diligence", ["valuation"]),
+    ("Quality of Earnings Analyst", ["valuation"]),
 ])
 def test_titles_in_search(title, expected):
     assert fields(title) == expected

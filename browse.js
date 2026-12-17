@@ -54,7 +54,7 @@ loadData().then(({ rows, lastDay }) => {
           note: r.first_run ? `open since before ${fmtDay(r.first_seen)}`
             : r.days_open === 0 ? `new in the latest run` : `first seen ${fmtDay(r.first_seen)}, ${plural(r.days_open, "day")} open`,
         })).join("")
-      : `<li class="plain"><span></span><span class="muted">${state.view === "starred" ? "Your shortlist is empty. Star a posting to save it here, then mark it Applied, Interviewing or Rejected." : "No open postings match. Most first-year analyst seats open off-cycle, a few at a time; try Bank size: Any size or Where: Anywhere, or clear a filter."}</span></li>`;
+      : `<li class="plain"><span></span><span class="muted">${state.view === "starred" ? "Your shortlist is empty. Star a posting to save it here, then mark it Applied, Interviewing or Rejected." : "No open postings match. Most first-year analyst seats open off-cycle, a few at a time; try Where: Anywhere, clear a filter, or see Check by hand."}</span></li>`;
     $("list").classList.toggle("role-only", state.view === "role");   // every card is in my fields here
     $("more").hidden = list.length <= state.limit;
     $("more").textContent = `Show more (${(list.length - state.limit).toLocaleString()} left)`;
@@ -75,9 +75,7 @@ loadData().then(({ rows, lastDay }) => {
     Object.entries(FIELD_LABELS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
   $("tier").innerHTML = `<option value="">Any size</option>` +
     Object.entries(TIER_LABELS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
-  // Open on my focus: investment banking analyst roles at middle-market and boutique banks.
-  $("field").value = "ib_all";
-  $("tier").value = "mid";
+  // Opens on all my fields, every bank size, in my three cities.
   $("region").addEventListener("input", () => { state.limit = 100; refreshOptions(); render(); });
   for (const id of ["q", "field", "tier", "employer", "location", "days", "sort"])
     $(id).addEventListener("input", () => { state.limit = 100; render(); });

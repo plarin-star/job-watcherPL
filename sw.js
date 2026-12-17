@@ -2,12 +2,12 @@
 // Files from this site (pages, styles, scripts, data): network first, so an online visit always
 // gets the newest version; the last copy is kept and used when offline.
 // Fonts from Google: saved copy first, since they do not change.
-const CACHE = "job-watcher-v10";
+const CACHE = "job-watcher-v11";
 const SHELL = [
-  "./", "index.html", "browse.html", "market.html", "style.css",
-  "app.js", "today.js", "browse.js", "charts.js", "market.js",
+  "./", "index.html", "browse.html", "market.html", "check.html", "style.css",
+  "app.js", "today.js", "browse.js", "charts.js", "market.js", "check.js",
   "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "download.png",
-  "data/status.json", "data/history.csv",
+  "data/status.json", "data/history.csv", "data/manual_firms.json",
 ];
 
 self.addEventListener("install", event => {

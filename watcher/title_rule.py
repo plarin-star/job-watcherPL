@@ -8,9 +8,10 @@ My search is entry-level, full-time roles for a May 2027 MS Finance graduate, in
                    finance, financial sponsors, corporate development, industry coverage, public
                    finance, leveraged finance, private capital / placements, secondary advisory,
                    capital structure advisory, financial institutions group (FIG)
-- valuation:       valuation(s), financial advisory, transaction advisory, transaction services,
-                   due diligence, fairness opinion, purchase price allocation, transaction
-                   opinions, board advisory
+- valuation:       valuation and deal advisory, including Big 4 deal teams: valuation(s),
+                   financial advisory, transaction advisory, transaction services, due diligence,
+                   fairness opinion, purchase price allocation, transaction opinions, board
+                   advisory, deal advisory, deals, M&A advisory, quality of earnings
 - private_equity:  private equity, buyout(s), growth equity, investment analyst/associate,
                    investments analyst/associate
 - credit:          credit, underwriting / underwriter, lending, loan(s), commercial banking,
@@ -51,7 +52,7 @@ FIELDS = ["restructuring", "banking", "valuation", "private_equity", "credit"]
 FIELD_LABELS = {
     "restructuring": "Restructuring",
     "banking": "Investment banking",
-    "valuation": "Valuation advisory",
+    "valuation": "Valuation & deal advisory",
     "private_equity": "Private equity",
     "credit": "Credit and commercial banking",
 }
@@ -84,6 +85,9 @@ FIELD_RULES = {
         "valuation", "valuations", "financial advisory", "transaction advisory", "transaction services",
         "due diligence", "fairness opinion", "fairness opinions", "purchase price allocation",
         "transaction opinions", "board advisory",
+        # Big 4 and accounting firms' deal teams
+        "deal advisory", "deals", "quality of earnings", "financial due diligence",
+        "transaction diligence", "transaction support", "transaction strategy",
     ),
     "private_equity": _words(
         "private equity", "buyout", "buyouts", "growth equity", "investment analyst",
