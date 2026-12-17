@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-17T14:32:51Z",
+  "run_time": "2026-12-17T15:45:00Z",
   "first_run_date": "2026-11-10",
   "days_with_success": 38,
-  "open": 16998,
-  "new_today": 166,
-  "removed_today": 195,
+  "open": 17030,
+  "new_today": 218,
+  "removed_today": 233,
   "sources": [
     {
       "name": "alixpartners",
@@ -19,7 +19,7 @@
     {
       "name": "rsm",
       "ok": true,
-      "count": 602
+      "count": 603
     },
     {
       "name": "deloitte",
@@ -34,7 +34,7 @@
     {
       "name": "ankura",
       "ok": true,
-      "count": 82
+      "count": 81
     },
     {
       "name": "portagepoint",
@@ -59,17 +59,17 @@
     {
       "name": "baird",
       "ok": true,
-      "count": 119
+      "count": 117
     },
     {
       "name": "raymondjames",
       "ok": true,
-      "count": 302
+      "count": 305
     },
     {
       "name": "keybank",
       "ok": true,
-      "count": 591
+      "count": 588
     },
     {
       "name": "harriswilliams",
@@ -104,17 +104,17 @@
     {
       "name": "fifththird",
       "ok": true,
-      "count": 1008
+      "count": 1012
     },
     {
       "name": "mtb",
       "ok": true,
-      "count": 690
+      "count": 692
     },
     {
       "name": "rbccm",
       "ok": true,
-      "count": 872
+      "count": 877
     },
     {
       "name": "barings",
@@ -129,37 +129,37 @@
     {
       "name": "bmo",
       "ok": true,
-      "count": 988
+      "count": 996
     },
     {
       "name": "huntington",
       "ok": true,
-      "count": 748
+      "count": 746
     },
     {
       "name": "pnc",
       "ok": true,
-      "count": 1995
+      "count": 1999
     },
     {
       "name": "usbank",
       "ok": true,
-      "count": 1251
+      "count": 1247
     },
     {
       "name": "truist",
       "ok": true,
-      "count": 1135
+      "count": 1133
     },
     {
       "name": "wellsfargo",
       "ok": true,
-      "count": 1485
+      "count": 1500
     },
     {
       "name": "bankofamerica",
       "ok": true,
-      "count": 1962
+      "count": 1967
     },
     {
       "name": "capitalone",
@@ -169,12 +169,12 @@
     {
       "name": "ally",
       "ok": true,
-      "count": 65
+      "count": 66
     },
     {
       "name": "northerntrust",
       "ok": true,
-      "count": 605
+      "count": 603
     },
     {
       "name": "jpmorgan",

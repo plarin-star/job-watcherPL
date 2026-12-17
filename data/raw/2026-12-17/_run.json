@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-17T14:32:51Z",
+  "run_time": "2026-12-17T15:45:00Z",
   "date": "2026-12-17",
   "sources": [
     {
@@ -17,7 +17,7 @@
     {
       "name": "rsm",
       "ok": true,
-      "count": 602,
+      "count": 603,
       "error": null
     },
     {
@@ -35,7 +35,7 @@
     {
       "name": "ankura",
       "ok": true,
-      "count": 82,
+      "count": 81,
       "error": null
     },
     {
@@ -65,19 +65,19 @@
     {
       "name": "baird",
       "ok": true,
-      "count": 119,
+      "count": 117,
       "error": null
     },
     {
       "name": "raymondjames",
       "ok": true,
-      "count": 302,
+      "count": 305,
       "error": null
     },
     {
       "name": "keybank",
       "ok": true,
-      "count": 591,
+      "count": 588,
       "error": null
     },
     {
@@ -119,19 +119,19 @@
     {
       "name": "fifththird",
       "ok": true,
-      "count": 1008,
+      "count": 1012,
       "error": null
     },
     {
       "name": "mtb",
       "ok": true,
-      "count": 690,
+      "count": 692,
       "error": null
     },
     {
       "name": "rbccm",
       "ok": true,
-      "count": 872,
+      "count": 877,
       "error": null
     },
     {
@@ -149,43 +149,43 @@
     {
       "name": "bmo",
       "ok": true,
-      "count": 988,
+      "count": 996,
       "error": null
     },
     {
       "name": "huntington",
       "ok": true,
-      "count": 748,
+      "count": 746,
       "error": null
     },
     {
       "name": "pnc",
       "ok": true,
-      "count": 1995,
+      "count": 1999,
       "error": null
     },
     {
       "name": "usbank",
       "ok": true,
-      "count": 1251,
+      "count": 1247,
       "error": null
     },
     {
       "name": "truist",
       "ok": true,
-      "count": 1135,
+      "count": 1133,
       "error": null
     },
     {
       "name": "wellsfargo",
       "ok": true,
-      "count": 1485,
+      "count": 1500,
       "error": null
     },
     {
       "name": "bankofamerica",
       "ok": true,
-      "count": 1962,
+      "count": 1967,
       "error": null
     },
     {
@@ -197,13 +197,13 @@
     {
       "name": "ally",
       "ok": true,
-      "count": 65,
+      "count": 66,
       "error": null
     },
     {
       "name": "northerntrust",
       "ok": true,
-      "count": 605,
+      "count": 603,
       "error": null
     },
     {
