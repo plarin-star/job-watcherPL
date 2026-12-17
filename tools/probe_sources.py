@@ -58,45 +58,44 @@ def wds(tenant, nums, sites):
     return out
 
 
-# Round 4 (December 2026): more middle-market and boutique investment banks, regional banks'
-# capital markets arms and valuation firms with offices in my ten cities.
-# Round 3 found KeyBank, RBC, Capital One, Regions, B. Riley and Harris Williams (on PNC's board).
+# Round 5 (December 2026): my three cities (Chicago, Charlotte, Atlanta) and the fields beyond
+# banking: valuation advisory, Big 4 deal advisory, turnaround and restructuring advisory, and
+# commercial banking credit programs. Round 4 found D.A. Davidson, FT Partners, Fifth Third and M&T.
 # A Workday guess may carry a fourth part, a search term ("host|tenant|site|term").
 CONTROLS = {
     "keybank": wds("keybank", [5], ["External_Career_Site"]),
 }
 
 CANDIDATES = {
-    "dadavidson": lever("dadavidson") + gh("dadavidson"),
-    "fifththird": wds("fifththird", [5], ["53careers", "53Careers"]),
-    "citizens": wds("citizensbank", [5, 1, 3, 12], ["CITIZENS", "Citizens_Careers", "CitizensBankCareers",
-                                                     "citizens_bank_careers", "External_Careers"])
-                + wds("citizens", [5, 1, 12], ["CITIZENS", "Citizens_Careers", "CitizensBankCareers"]),
-    "ftpartners": gh("financialtechnologypartners", "ftpartners"),
-    "stout": small("stout", "stoutrisiusross", "stoutadvisory") + wds("stout", [1, 5], ["Stout", "Careers", "External"]),
-    "stephens": small("stephens", "stephensinc") + wds("stephens", [1, 5], ["Stephens", "Careers", "External"]),
-    "oppenheimer": wds("oppenheimer", [1, 5], ["Oppenheimer", "OPCO", "External", "Careers"]) + small("oppenheimer"),
-    "northland": small("northlandsecurities", "northlandcapitalmarkets", "northland"),
-    "lakestreet": small("lakestreetcapitalmarkets", "lakestreet", "lakestreetcm"),
-    "clearygull": small("clearygull"),
-    "livingstone": small("livingstonepartners", "livingstone"),
-    "dcadvisory": small("dcadvisory"),
-    "tmcapital": small("tmcapital"),
-    "unionsquare": small("unionsquareadvisors"),
-    "davenport": small("davenportco", "investdavenport", "davenport"),
-    "wedbush": small("wedbush", "wedbushsecurities") + wds("wedbush", [1, 5], ["Wedbush", "External", "Careers"]),
-    "roth": small("rothcapital", "roth", "rothcapitalpartners"),
-    "canaccord": small("canaccordgenuity", "canaccord") + wds("canaccord", [3, 1], ["Canaccord", "External"]),
-    "configure": small("configurepartners"),
-    "vrc": small("valuationresearch", "vrc", "valuationresearchcorporation"),
-    "comerica": wds("comerica", [1, 5], ["Comerica", "ComericaCareers", "External"]),
-    "mtb": wds("mtb", [5, 1], ["MTB", "External", "mtbcareers"]),
-    "firstcitizens": wds("firstcitizens", [1, 5, 12], ["FCB", "FirstCitizens", "External"]),
-    "associatedbank": wds("associatedbank", [1, 5], ["Associated_Bank", "AssociatedBank", "External"]),
-    "bakertilly": wds("bakertilly", [1, 5], ["BakerTillyCareers", "bakertilly", "External"]),
-    "cohnreznick": wds("cohnreznick", [1, 5], ["CohnReznick", "External"]) + small("cohnreznick"),
-    "seaport": lever("seaportglobal"),
-    "glc": gh("glcadvisors"),
+    # Big 4 and large accounting firms' deal advisory practices
+    "pwc": wds("pwc", [3, 1], ["US_Entry_Level_Careers", "Global_Experienced_Careers", "US_Experienced_Careers"]),
+    "kpmg": wds("kpmg", [1, 5], ["KPMG_Careers", "KPMGUS", "US_Careers"]) + small("kpmg", "kpmgus"),
+    "ey": wds("ey", [1, 3, 5], ["EY_Careers", "EY", "ey_careers"]) + small("ey"),
+    "bdo": wds("bdo", [1, 5], ["BDO_USA", "BDOUSA", "BDO"]) + wds("bdousa", [1, 5], ["BDO_USA", "BDO"]),
+    "crowe": wds("crowe", [1, 5], ["Crowe", "Crowe_Careers"]) + small("crowe"),
+    "forvismazars": wds("forvismazars", [1, 5], ["FORVISMazars", "forvismazars"]) + wds("forvis", [1, 5], ["FORVIS"]),
+    "cherrybekaert": wds("cherrybekaert", [1, 5], ["CherryBekaert", "CB"]) + small("cherrybekaert"),
+    "plantemoran": wds("plantemoran", [1, 5], ["PlanteMoran", "Plante_Moran"]) + small("plantemoran"),
+    # Turnaround and restructuring advisory
+    "ankura": small("ankura", "ankuraconsulting") + wds("ankura", [1, 5], ["Ankura", "Careers"]),
+    "brg": small("thinkbrg", "berkeleyresearchgroup", "brg") + wds("thinkbrg", [1, 5], ["BRG"]),
+    "portagepoint": small("portagepoint", "portagepointpartners"),
+    "riveron": small("riveron", "riveronconsulting") + wds("riveron", [1, 5], ["Riveron"]),
+    "hilco": small("hilco", "hilcoglobal") + wds("hilco", [1, 5], ["Hilco", "HilcoGlobal"]),
+    "solic": small("soliccapital", "solic"),
+    "guidehouse": wds("guidehouse", [1, 5], ["External", "Guidehouse"]),
+    # Valuation advisory
+    "kroll": wds("kroll", [1, 5], ["Kroll", "KrollCareers", "kroll_careers"]) + small("kroll"),
+    "marshallstevens": small("marshallstevens", "marshallandstevens"),
+    # Commercial banking credit programs (Charlotte and Atlanta banks)
+    "capstone": [("workday", "wd12.myworkdaysite.com|huntington|HNBcareers|Capstone")],
+    "synovus": wds("synovus", [1, 5], ["Synovus", "SynovusCareers", "External"]),
+    "firsthorizon": wds("firsthorizon", [1, 5], ["FirstHorizon", "FHN", "External"]),
+    "ally": wds("ally", [1, 5], ["Ally_Careers", "Ally", "External"]),
+    "firstcitizens": wds("firstcitizens", [1, 5, 12], ["FCB", "FirstCitizens", "First_Citizens", "External"]),
+    "wintrust": wds("wintrust", [1, 5], ["Wintrust", "WintrustCareers", "External"]),
+    "oldnational": wds("oldnational", [1, 5], ["ONB", "OldNational", "External"]),
+    "pinnacle": wds("pnfp", [1, 5], ["PNFP", "Pinnacle", "External"]),
 }
 
 
