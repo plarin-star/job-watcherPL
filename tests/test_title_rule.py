@@ -5,6 +5,12 @@ from watcher.title_rule import fields, in_role
 
 @pytest.mark.parametrize("title, expected", [
     ("Investment Banking Analyst", ["banking"]),
+    ("IB Analyst - Consumer", ["banking"]),
+    ("M&A Analyst - Healthcare", ["banking"]),
+    ("Investment Banking Analyst, Industry Coverage - Communications", ["banking"]),
+    ("Public Finance Analyst", ["banking"]),
+    ("Analyst, Private Capital Markets", ["banking"]),
+    ("Graduate Financial Analyst - Corporate Finance (IT Services)", ["banking"]),
     ("2027 Investment Banking Analyst - Chicago", ["banking"]),
     ("Analyst, Mergers & Acquisitions", ["banking"]),
     ("Restructuring Consultant", ["restructuring"]),
@@ -17,7 +23,7 @@ from watcher.title_rule import fields, in_role
     ("Commercial Banking Credit Analyst", ["credit"]),
     ("Credit Analyst I/II - Corporate Banking", ["credit"]),
     ("Business Banking Underwriter II", ["credit"]),
-    ("Leveraged Finance Analyst", ["credit"]),
+    ("Leveraged Finance Analyst", ["banking", "credit"]),
     ("Associate, Private Credit", ["credit"]),
     ("Investment Banking Associate (Leveraged Finance)", ["credit"]),
     ("Associate, Corporate Banking", ["credit"]),
@@ -25,6 +31,9 @@ from watcher.title_rule import fields, in_role
     ("2027 Graduate Financial Analyst - Corporate Finance (Consumer Group)", ["banking"]),
     ("Investment Banking Analyst - Technology", ["banking"]),
     ("Experienced Analyst, Transaction Opinions & Board Advisory", ["valuation"]),
+    ("Deals - Transaction Services Associate", ["valuation"]),
+    ("Deal Advisory Associate - Financial Due Diligence", ["valuation"]),
+    ("Quality of Earnings Analyst", ["valuation"]),
 ])
 def test_titles_in_search(title, expected):
     assert fields(title) == expected
@@ -52,6 +61,7 @@ def test_titles_in_search(title, expected):
     "Investment Associate",                                 # associate rung in private equity
     "Baird Capital Associate - Investment, Global Private Equity",  # associate rung in PE
     "Investment Banking Analyst - Tech (Experienced/Lateral)",       # lateral hire
+    "Analyst, PWM Private Capital",                                  # private wealth management
     "Credit Card Fraud Analyst",                            # excluded
     "Private Equity Investor Relations Associate",          # excluded
     "Valuation Control Analyst",                            # excluded

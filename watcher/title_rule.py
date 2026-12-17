@@ -4,11 +4,14 @@ My search is entry-level, full-time roles for a May 2027 MS Finance graduate, in
 
 - restructuring:   restructuring, turnaround, distressed, bankruptcy, special situations,
                    liability management, interim management
-- banking:         investment banking, M&A, mergers, capital markets (ECM, DCM), corporate
-                   finance, financial sponsors, corporate development
-- valuation:       valuation(s), financial advisory, transaction advisory, transaction services,
-                   due diligence, fairness opinion, purchase price allocation, transaction
-                   opinions, board advisory
+- banking:         investment banking (IB), M&A, mergers, capital markets (ECM, DCM), corporate
+                   finance, financial sponsors, corporate development, industry coverage, public
+                   finance, leveraged finance, private capital / placements, secondary advisory,
+                   capital structure advisory, financial institutions group (FIG)
+- valuation:       valuation and deal advisory, including Big 4 deal teams: valuation(s),
+                   financial advisory, transaction advisory, transaction services, due diligence,
+                   fairness opinion, purchase price allocation, transaction opinions, board
+                   advisory, deal advisory, deals, M&A advisory, quality of earnings
 - private_equity:  private equity, buyout(s), growth equity, investment analyst/associate,
                    investments analyst/associate
 - credit:          credit, underwriting / underwriter, lending, loan(s), commercial banking,
@@ -28,7 +31,7 @@ A title is in my search when, matching whole words in the lower-cased title:
    "consumer banking", "consumer credit", "card", "collections", "servicing", "operations",
    "processor", "software", "engineer", "developer", "it", "investor relations", "wealth",
    "personal", "controller(s)", "control", "trader", "trading", "data", "reporting", "product",
-   "experienced associate", "lateral", "audit", "retail"; and
+   "experienced associate", "lateral", "audit", "retail", "pwm", "private wealth"; and
 6. in investment banking and private equity, "associate" is the rung above analyst (2-3 years
    of banking or an MBA), so a title whose only role word is "associate" does not count for
    those two fields. It still counts for restructuring, valuation and credit.
@@ -49,7 +52,7 @@ FIELDS = ["restructuring", "banking", "valuation", "private_equity", "credit"]
 FIELD_LABELS = {
     "restructuring": "Restructuring",
     "banking": "Investment banking",
-    "valuation": "Valuation advisory",
+    "valuation": "Valuation & deal advisory",
     "private_equity": "Private equity",
     "credit": "Credit and commercial banking",
 }
@@ -67,15 +70,24 @@ FIELD_RULES = {
         "liability management", "interim management",
     ),
     "banking": _words(
-        "investment banking", "investment bank", "m&a", "mergers", "mergers & acquisitions",
+        "investment banking", "investment bank", "investment banker", "ib", "m&a", "mergers", "mergers & acquisitions",
         "capital markets", "equity capital markets", "debt capital markets", "ecm", "dcm",
         "corporate finance", "financial sponsors", "sponsor coverage", "corporate development",
         "capital advisory", "debt advisory", "capital solutions",
+        # other kinds of investment banking: industry coverage groups, public finance, leveraged
+        # finance, private capital and placements, secondaries and capital structure advisory
+        "coverage", "industry coverage", "public finance", "leveraged finance", "private capital",
+        "private capital markets", "private placement", "private placements", "fund placement",
+        "secondary advisory", "secondaries advisory", "capital structure advisory", "strategic advisory",
+        "financial institutions group", "fig",
     ),
     "valuation": _words(
         "valuation", "valuations", "financial advisory", "transaction advisory", "transaction services",
         "due diligence", "fairness opinion", "fairness opinions", "purchase price allocation",
         "transaction opinions", "board advisory",
+        # Big 4 and accounting firms' deal teams
+        "deal advisory", "deals", "quality of earnings", "financial due diligence",
+        "transaction diligence", "transaction support", "transaction strategy",
     ),
     "private_equity": _words(
         "private equity", "buyout", "buyouts", "growth equity", "investment analyst",
@@ -102,7 +114,7 @@ EXCLUDE = _words(
     "cards", "collections", "servicing", "operations", "processor", "software", "engineer",
     "developer", "it", "investor relations", "wealth", "personal", "controller", "controllers",
     "control", "trader", "trading", "data", "reporting", "product", "experienced associate", "lateral",
-    "audit", "retail",
+    "audit", "retail", "pwm", "private wealth",
 )
 # Role words other than "associate": a title with one of these is an analyst-level title.
 ENTRY_ROLE = _words("analyst", "analysts", "consultant", "underwriter")
@@ -111,7 +123,9 @@ ASSOCIATE_IS_SENIOR = ("banking", "private_equity")
 
 
 def _clean(title):
-    return " ".join((title or "").lower().split())
+    t = " ".join((title or "").lower().split())
+    # "IT Services" is a banking industry group (Houlihan Lokey), not an IT job.
+    return t.replace("it services", "tech services")
 
 
 def fields(title: str) -> list:

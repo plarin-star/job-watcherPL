@@ -58,40 +58,44 @@ def wds(tenant, nums, sites):
     return out
 
 
-# Round 2: the first round got HTTP 429 from most Workday boards even one request at a time,
-# while Wells Fargo answered on Workday's second address (myworkdaysite.com). This round tries
-# every board on that address, with a longer pause.
+# Round 5 (December 2026): my three cities (Chicago, Charlotte, Atlanta) and the fields beyond
+# banking: valuation advisory, Big 4 deal advisory, turnaround and restructuring advisory, and
+# commercial banking credit programs. Round 4 found D.A. Davidson, FT Partners, Fifth Third and M&T.
+# A Workday guess may carry a fourth part, a search term ("host|tenant|site|term").
 CONTROLS = {
-    "baird": wds("baird", [1], ["Careers"]),
-    "houlihanlokey": wds("hl", [1], ["Campus", "Experienced"]),
-    "usbank": wds("usbank", [1], ["US_Bank_Careers"]),
-    "truist": wds("truist", [1], ["Careers"]),
-    "raymondjames": wds("raymondjames", [1], ["RaymondJamesCareers"]),
-    "northerntrust": wds("ntrs", [1], ["northerntrust"]),
-    "bmo": wds("bmo", [3], ["External"]),
-    "bankofamerica": wds("ghr", [1], ["Lateral-US", "campus"]),
     "keybank": wds("keybank", [5], ["External_Career_Site"]),
-    "citi": wds("citi", [5], ["2"]),
-    "williamblair_wd": [],
 }
 
 CANDIDATES = {
-    "fti": wds("fticonsulting", [5, 1], ["FTI_Careers", "External", "FTI"]),
-    "huron": wds("huron", [1, 5], ["Huron", "External"]),
-    "kroll": wds("kroll", [1, 5], ["Kroll", "External"]),
-    "pipersandler": wds("pipersandler", [1, 5], ["PiperSandler", "External"]),
-    "fifththird": wds("fifththird", [5, 1], ["53", "FifthThirdCareers"]),
-    "citizens": wds("citizens", [5, 1], ["citizensbank", "External"]),
-    "barings": wds("barings", [1, 5], ["Barings", "External"]),
-    "stifel": wds("stifel", [1, 5], ["StifelCareers", "External"]),
-    "mesirow": wds("mesirow", [1, 5], ["Mesirow", "External"]),
-    "wintrust": wds("wintrust", [1, 5], ["Wintrust", "External"]),
-    "grantthornton": wds("grantthornton", [1, 5], ["GT_Careers", "External"]),
-    "rsm": wds("rsm", [1, 5], ["RSMCareers", "External"]),
-    "pnc": [("workday", "pnc.wd5.myworkdayjobs.com|pnc|External")],
-    # Bank of America's analyst programs are on a campus board, not Lateral-US.
-    "bankofamerica_campus": wds("ghr", [1], ["campus", "Campus", "Campus-US", "BofA_Campus", "Students"]),
-    "huntington": [("workday", "huntington.wd12.myworkdayjobs.com|huntington|HNBcareers")],
+    # Big 4 and large accounting firms' deal advisory practices
+    "pwc": wds("pwc", [3, 1], ["US_Entry_Level_Careers", "Global_Experienced_Careers", "US_Experienced_Careers"]),
+    "kpmg": wds("kpmg", [1, 5], ["KPMG_Careers", "KPMGUS", "US_Careers"]) + small("kpmg", "kpmgus"),
+    "ey": wds("ey", [1, 3, 5], ["EY_Careers", "EY", "ey_careers"]) + small("ey"),
+    "bdo": wds("bdo", [1, 5], ["BDO_USA", "BDOUSA", "BDO"]) + wds("bdousa", [1, 5], ["BDO_USA", "BDO"]),
+    "crowe": wds("crowe", [1, 5], ["Crowe", "Crowe_Careers"]) + small("crowe"),
+    "forvismazars": wds("forvismazars", [1, 5], ["FORVISMazars", "forvismazars"]) + wds("forvis", [1, 5], ["FORVIS"]),
+    "cherrybekaert": wds("cherrybekaert", [1, 5], ["CherryBekaert", "CB"]) + small("cherrybekaert"),
+    "plantemoran": wds("plantemoran", [1, 5], ["PlanteMoran", "Plante_Moran"]) + small("plantemoran"),
+    # Turnaround and restructuring advisory
+    "ankura": small("ankura", "ankuraconsulting") + wds("ankura", [1, 5], ["Ankura", "Careers"]),
+    "brg": small("thinkbrg", "berkeleyresearchgroup", "brg") + wds("thinkbrg", [1, 5], ["BRG"]),
+    "portagepoint": small("portagepoint", "portagepointpartners"),
+    "riveron": small("riveron", "riveronconsulting") + wds("riveron", [1, 5], ["Riveron"]),
+    "hilco": small("hilco", "hilcoglobal") + wds("hilco", [1, 5], ["Hilco", "HilcoGlobal"]),
+    "solic": small("soliccapital", "solic"),
+    "guidehouse": wds("guidehouse", [1, 5], ["External", "Guidehouse"]),
+    # Valuation advisory
+    "kroll": wds("kroll", [1, 5], ["Kroll", "KrollCareers", "kroll_careers"]) + small("kroll"),
+    "marshallstevens": small("marshallstevens", "marshallandstevens"),
+    # Commercial banking credit programs (Charlotte and Atlanta banks)
+    "capstone": [("workday", "wd12.myworkdaysite.com|huntington|HNBcareers|Capstone")],
+    "synovus": wds("synovus", [1, 5], ["Synovus", "SynovusCareers", "External"]),
+    "firsthorizon": wds("firsthorizon", [1, 5], ["FirstHorizon", "FHN", "External"]),
+    "ally": wds("ally", [1, 5], ["Ally_Careers", "Ally", "External"]),
+    "firstcitizens": wds("firstcitizens", [1, 5, 12], ["FCB", "FirstCitizens", "First_Citizens", "External"]),
+    "wintrust": wds("wintrust", [1, 5], ["Wintrust", "WintrustCareers", "External"]),
+    "oldnational": wds("oldnational", [1, 5], ["ONB", "OldNational", "External"]),
+    "pinnacle": wds("pnfp", [1, 5], ["PNFP", "Pinnacle", "External"]),
 }
 
 
@@ -126,11 +130,11 @@ def probe(ats, target):
         c = d.get("content", [])
         return d.get("totalFound"), c[0]["name"] if c else ""
     if ats == "workday":
-        host, tenant, site = target.split("|")
+        host, tenant, site, *term = target.split("|")
         d = get_json(f"https://{host}/wday/cxs/{tenant}/{site}/jobs",
-                     {"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": ""})
+                     {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": term[0] if term else ""})
         p = d.get("jobPostings", [])
-        return d.get("total"), p[0].get("title", "") if p else ""
+        return d.get("total"), " / ".join(x.get("title", "") for x in p[:5]) if term else (p[0].get("title", "") if p else "")
     raise ValueError(ats)
 
 

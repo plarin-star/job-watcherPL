@@ -57,7 +57,7 @@ def build_body(rows, status, site_url=""):
         + (f" (failed: {', '.join(failed)})" if failed else ""),
         "",
         "⭐ marks postings in my fields (restructuring, banking, valuation, private equity, credit); "
-        "📍 marks the ones in my eight cities, which are listed first.",
+        "📍 marks the ones in my three cities (Chicago, Charlotte, Atlanta), which are listed first.",
     ]
     if site_url:
         head.append(f"Full lists: {site_url}")

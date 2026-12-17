@@ -23,7 +23,7 @@ STATUS_PATH = Path("data/status.json")
 
 COLUMNS = [
     "posting_id", "source", "source_id", "employer", "title", "location", "department",
-    "posted_date", "url", "in_role", "fields", "city", "first_run", "first_seen", "last_seen", "status",
+    "posted_date", "url", "in_role", "fields", "city", "tier", "first_run", "first_seen", "last_seen", "status",
     "removed_date",
 ]
 
@@ -85,6 +85,7 @@ def build_history(raw_dir=RAW_DIR, sources_by_name=SOURCES_BY_NAME):
         row["in_role"] = "true" if found else "false"
         row["fields"] = ";".join(found)
         row["city"] = ";".join(city_matches(row["location"]))
+        row["tier"] = sources_by_name.get(row["source"], {}).get("tier", "")
         row["first_run"] = "true" if row["first_run"] else "false"
         rows.append(row)
     return rows

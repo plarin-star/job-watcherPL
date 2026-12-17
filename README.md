@@ -3,14 +3,17 @@
 [![Tests](https://github.com/plarin-star/job-watcherPL/actions/workflows/tests.yml/badge.svg)](https://github.com/plarin-star/job-watcherPL/actions/workflows/tests.yml)
 [![Daily run](https://github.com/plarin-star/job-watcherPL/actions/workflows/daily.yml/badge.svg)](https://github.com/plarin-star/job-watcherPL/actions/workflows/daily.yml)
 
-My personal job watcher for **entry-level restructuring, middle-market investment banking, valuation
-advisory, private equity and credit roles** in **Chicago, Charlotte, Minneapolis, Milwaukee,
-Columbus, Philadelphia, Pittsburgh and Seattle**. Every day, on its own, it pulls the open positions
-at 18 employers, compares them with the day before, records what is new and what is gone, and
-publishes the result.
+My personal job watcher for **entry-level roles in Chicago, Charlotte and Atlanta** in five
+fields: **middle-market and boutique investment banking, valuation advisory, Big 4 and accounting
+firm deal advisory, turnaround and restructuring advisory, and commercial banking credit
+programs** (private equity and private credit stay tracked too). Every day, on its own, it pulls
+the open positions at 35 employers, compares them with the day before, records what is new and
+what is gone, and publishes the result. Firms whose job boards a program can't read are listed on
+the site's **Check by hand** page (from `data/manual_firms.json`), with the resume to send.
 
-It started as my Financial Data Analytics course project (watching since 2026-11-10) and was
-retargeted for my own search in December 2026.
+It started as my Financial Data Analytics course project (watching since 2026-11-10), was
+retargeted for my own search in December 2026, and was narrowed to three cities and five fields
+on 2026-12-17.
 
 **Live site:** https://plarin-star.github.io/job-watcherPL/
 
@@ -51,7 +54,7 @@ pip install -r requirements-dev.txt && python -m pytest   # run the tests
 
 ## Sources
 
-18 employers from my career guide, each read through the JSON API of the applicant tracking system
+28 employers, each read through the JSON API of the applicant tracking system
 that hosts its job board, with no login.
 
 | Employer | Source name | Applicant tracking system | Why it is here |
@@ -64,6 +67,22 @@ that hosts its job board, with no login.
 | Lincoln International | `lincolninternational` | Greenhouse | Banking, restructuring, valuations (Chicago) |
 | Baird | `baird` | Workday | Middle-market banking (Chicago, Milwaukee) |
 | Raymond James | `raymondjames` | Workday | Banking, including restructuring |
+| KeyBanc Capital Markets | `keybank` | Workday | Middle-market banking (Cleveland) |
+| Harris Williams (PNC) | `harriswilliams` | Workday (PNC's board, search term `M&A`) | Middle-market M&A (Richmond) |
+| Regions | `regions` | Workday | Regional bank capital markets and corporate banking (Atlanta) |
+| B. Riley Securities | `briley` | Greenhouse | Boutique banking (Los Angeles) |
+| D.A. Davidson | `dadavidson` | Lever | Middle-market banking (industry groups, ECM) |
+| FT Partners | `ftpartners` | Greenhouse | Fintech boutique (San Francisco) |
+| PwC | `pwc` | Workday (US entry-level board) | Big 4 deal advisory |
+| Ankura | `ankura` | Workday | Turnaround and restructuring |
+| Portage Point Partners | `portagepoint` | Lever | Restructuring (Chicago) |
+| Riveron | `riveron` | Ashby | Transaction and accounting advisory (Chicago) |
+| Capstone Partners (Huntington) | `capstone` | Workday (Huntington's board, search term `Capstone`) | Middle-market M&A |
+| Ally | `ally` | Workday | Corporate finance lending (Charlotte) |
+| Northern Trust | `northerntrust` | Workday | Credit (Chicago) |
+| Fifth Third | `fifththird` | Workday | Regional bank capital markets (Chicago, Charlotte, Atlanta) |
+| M&T Bank | `mtb` | Workday | Regional bank capital markets and commercial banking (Philadelphia) |
+| RBC Capital Markets | `rbccm` | Workday | Investment banking (Minneapolis, Chicago, San Francisco) |
 | Barings | `barings` | Workday | Private credit (Charlotte, Chicago) |
 | Audax Group | `audax` | Greenhouse | Private equity and private credit |
 | BMO | `bmo` | Workday | Commercial and corporate banking (Chicago, Milwaukee) |
@@ -73,6 +92,7 @@ that hosts its job board, with no login.
 | Truist | `truist` | Workday | Commercial banking (Charlotte) |
 | Wells Fargo | `wellsfargo` | Workday | Commercial banking (Charlotte) |
 | Bank of America | `bankofamerica` | Workday | Commercial banking (Charlotte) |
+| Capital One | `capitalone` | Workday (search term `analyst`) | Commercial banking (Richmond) |
 | JPMorgan Chase | `jpmorgan` | Oracle Recruiting Cloud | Commercial lending (Columbus, Chicago) |
 
 **Workday.** From GitHub's servers, Workday's usual address (`tenant.wdN.myworkdayjobs.com`) started
@@ -82,12 +102,22 @@ Workday board there first and falls back to the usual address. Workday boards ar
 time with a one-second pause between requests, and a 429 waits 20, 60 and then 120 seconds before
 the source is given up for the day.
 
-**Search term.** JPMorgan Chase's board returns more than 5,000 postings (about 7,000), so it is
-requested with the search term **`analyst`**. Every other board is requested in full.
+**Search term.** JPMorgan Chase's board returns more than 5,000 postings (about 7,000), and
+Capital One's is over Workday's 2,000-result cap, so both are requested with the search term
+**`analyst`**. Harris Williams posts on PNC's board, which is also over the cap, so it has its own
+source that searches PNC's board for **`M&A`**. Every other board is requested in full.
+
+**Tier.** Every source is tagged `mid` (middle-market and boutique banks, regional banks' capital
+markets arms and advisory firms) or `large` (Deloitte, RBC, BMO, U.S. Bank, Wells Fargo, Bank of
+America, Capital One, JPMorgan Chase) in `watcher/sources.py`. The Browse page opens on investment
+banking at `mid` firms in my cities, and its Bank size filter shows the rest.
 
 **Not on the list.** The boutiques and small private equity firms in my career guide (for example
 Fennebresque, BlackArch, GTCR, Madison Dearborn, Wind Point, Ridgemont, LLR) have no job board a
-program can read. FTI Consulting, Huron, Kroll, Piper Sandler, Fifth Third and Citizens did not
+program can read, and neither do Piper Sandler, Stifel (iCIMS), Janney, Craig-Hallum, Brown Gibbons
+Lang, Capstone, Mesirow, Moelis, Evercore, Lazard, Jefferies, Guggenheim, Stephens, Stout, Northland,
+Lake Street, Cleary Gull, Livingstone, DC Advisory, TM Capital, Davenport, Wedbush, Roth and
+Canaccord. FTI Consulting, Huron, Kroll, Citizens, Comerica, First Citizens and Synovus did not
 answer at any address tried. `tools/probe_results.json` has the latest check.
 
 Removed sources (the 25 firms of the course version) keep their raw files in `data/raw/`; the build
@@ -101,7 +131,8 @@ A posting is in my search when its title, matched on whole words and ignoring ca
 2. matches at least one field:
    - **restructuring**: restructuring, turnaround, distressed, bankruptcy, special situations,
      liability management, interim management
-   - **banking**: investment banking, M&A, mergers, capital markets, ECM, DCM, corporate finance,
+   - **banking**: investment banking, IB, investment banker, M&A, industry coverage, public finance,
+     leveraged finance, private capital and placements, secondary and capital structure advisory, FIG, mergers, capital markets, ECM, DCM, corporate finance,
      financial sponsors, corporate development, capital advisory, debt advisory, capital solutions
    - **valuation**: valuation(s), financial advisory, transaction advisory, transaction services,
      due diligence, fairness opinion, purchase price allocation, transaction opinions, board advisory
@@ -115,7 +146,7 @@ A posting is in my search when its title, matched on whole words and ignoring ca
 5. has no excluded word: `advisor`, `adviser`, `sales`, `insurance`, `compliance`, `fraud`,
    `crime(s)`, `sanctions`, `aml`, `kyc`, `mortgage`, `consumer lending`, `consumer banking`,
    `consumer credit`, `card`, `collections`, `servicing`, `operations`, `processor`, `software`,
-   `engineer`, `developer`, `it`, `investor relations`, `wealth`, `personal`, `controller(s)`,
+   `engineer`, `developer`, `it`, `investor relations`, `wealth`, `personal`, `pwm`, `private wealth`, `controller(s)`,
    `control`, `trader`, `trading`, `data`, `reporting`, `product`, `experienced associate`, `audit`,
    `retail`.
 
@@ -125,9 +156,8 @@ history; the rule only sets these columns.
 
 ## My cities
 
-`watcher/cities.py` matches each posting's location to my eight cities and their suburbs (for
-example Oak Brook for Chicago, West Conshohocken and Malvern for Philadelphia, Bellevue for
-Seattle) and writes them to the `city` column, separated by `;`. For Workday postings listed as
+`watcher/cities.py` matches each posting's location to my three cities and their suburbs (for
+example Oak Brook for Chicago, Fort Mill for Charlotte, Alpharetta for Atlanta) and writes them to the `city` column, separated by `;`. For Workday postings listed as
 "N Locations" in my fields, the fetcher reads the posting's own page to get every location, so a
 posting in New York and Chicago still counts for Chicago. The site opens on my cities and can show
 any one city or "Anywhere".
@@ -140,7 +170,7 @@ any one city or "Anywhere".
 | `watcher/fetch.py` | Calls every source, saves the raw files, records each source's result |
 | `watcher/normalize.py` | Converts each tracking system's JSON to the common columns |
 | `watcher/title_rule.py` | The title rule that sets `in_role` and `fields` |
-| `watcher/cities.py` | Matches each location to my eight cities (the `city` column) |
+| `watcher/cities.py` | Matches each location to my three cities (the `city` column) |
 | `watcher/build.py` | Builds `data/history.csv` and `data/status.json` from the raw files |
 | `watcher/issue.py` | Opens or updates the day's GitHub Issue and closes the previous one |
 | `watcher/__init__.py` | Marks `watcher` as a Python package |
@@ -149,7 +179,7 @@ any one city or "Anywhere".
 | `data/history.csv` | One row per posting: fields, city, first seen, last seen, status, removed date |
 | `data/status.json` | The latest run: time, counts and source results |
 | `index.html`, `today.js` | Today page: last run, source status, counts, new and removed postings |
-| `browse.html`, `browse.js` | Browse page: open postings with a fields switch, city and field filters, search, sort, apply links, shortlist and application status |
+| `browse.html`, `browse.js` | Browse page: open postings with a fields switch, city, field and bank size filters, search, sort, apply links, shortlist and application status |
 | `market.html`, `market.js` | Market page: seven findings calculated in the browser from the history file |
 | `charts.js` | The SVG charts used on the Market page |
 | `app.js` | Shared navigation bar, data loading and helpers for all three pages |
@@ -169,7 +199,8 @@ any one city or "Anywhere".
 ## Data columns
 
 `data/history.csv`: `posting_id` (source and the source's own ID), `source`, `source_id`,
-`employer`, `title`, `location`, `department`, `posted_date`, `url`, `in_role`, `fields`, `city`, `first_run`,
+`employer`, `title`, `location`, `department`, `posted_date`, `url`, `in_role`, `fields`, `city`,
+`tier` (`mid` or `large`), `first_run`,
 `first_seen`, `last_seen`, `status` (`open` or `removed`), `removed_date`. Dates are UTC,
 `YYYY-MM-DD`. A column a source does not provide is left empty.
 
