@@ -19,15 +19,16 @@ loadData().then(({ status, rows, lastDay }) => {
     || a.employer.localeCompare(b.employer) || a.title.localeCompare(b.title);
   const fresh = rows.filter(r => r.first_seen === lastDay && !r.first_run).sort(order);
   const gone = rows.filter(r => r.removed_date === lastDay).sort(order);
-  const inRole = list => list.filter(r => r.in_role);
-  const openInRole = rows.filter(r => r.status === "open" && r.in_role).length;
+  // "Mine": in my fields AND in Chicago, Charlotte or Atlanta.
+  const inRole = list => list.filter(r => r.in_role && r.cities.length);
+  const openInRole = rows.filter(r => r.status === "open" && r.in_role && r.cities.length).length;
 
   // ---- the four counts, each with the part that is in my fields ----
   const counts = [
     ["", status.days_with_success, "days with a successful run", `since ${fmtDay(status.first_run_date)}`],
-    ["", status.open, "open postings", `${openInRole.toLocaleString()} in my fields`],
-    ["new", status.new_today, "new today", `${inRole(fresh).length.toLocaleString()} in my fields`],
-    ["gone", status.removed_today, "removed today", `${inRole(gone).length.toLocaleString()} in my fields`],
+    ["", status.open, "open postings", `${openInRole.toLocaleString()} in my fields & cities`],
+    ["new", status.new_today, "new today", `${inRole(fresh).length.toLocaleString()} in my fields & cities`],
+    ["gone", status.removed_today, "removed today", `${inRole(gone).length.toLocaleString()} in my fields & cities`],
   ];
   document.getElementById("counts").innerHTML = counts.map(([cls, n, label, sub]) =>
     `<div class="count ${cls}"><b>${Number(n).toLocaleString()}</b><span>${label}</span><small>${sub}</small></div>`).join("");
@@ -46,7 +47,7 @@ loadData().then(({ status, rows, lastDay }) => {
       const list = state.mode === "role" ? inRole(L.all) : L.all;
       const shown = state.open[L.key] ? list : list.slice(0, PREVIEW);
       document.getElementById(`${L.key}-h`).innerHTML = `${L.label} <span class="n">${list.length.toLocaleString()}</span>`;
-      const where = state.mode === "role" ? " in my fields" : "";
+      const where = state.mode === "role" ? " in my fields and cities" : "";
       document.getElementById(L.key).innerHTML = list.length
         ? shown.map(r => postingItem(r)).join("")
         : `<li class="plain"><span></span><span class="muted">${firstDay ? L.empty : `${L.empty}${where} in the latest run.`}</span></li>`;
