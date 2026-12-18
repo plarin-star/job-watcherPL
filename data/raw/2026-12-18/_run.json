@@ -1,23 +1,23 @@
 {
-  "run_time": "2026-12-18T15:42:43Z",
+  "run_time": "2026-12-18T19:38:10Z",
   "date": "2026-12-18",
   "sources": [
     {
       "name": "alixpartners",
       "ok": true,
-      "count": 151,
+      "count": 147,
       "error": null
     },
     {
       "name": "houlihanlokey",
       "ok": true,
-      "count": 44,
+      "count": 46,
       "error": null
     },
     {
       "name": "rsm",
       "ok": true,
-      "count": 599,
+      "count": 598,
       "error": null
     },
     {
@@ -35,7 +35,7 @@
     {
       "name": "ankura",
       "ok": true,
-      "count": 80,
+      "count": 81,
       "error": null
     },
     {
@@ -47,7 +47,7 @@
     {
       "name": "riveron",
       "ok": true,
-      "count": 56,
+      "count": 60,
       "error": null
     },
     {
@@ -71,13 +71,13 @@
     {
       "name": "raymondjames",
       "ok": true,
-      "count": 302,
+      "count": 305,
       "error": null
     },
     {
       "name": "keybank",
       "ok": true,
-      "count": 590,
+      "count": 593,
       "error": null
     },
     {
@@ -95,7 +95,7 @@
     {
       "name": "regions",
       "ok": true,
-      "count": 498,
+      "count": 513,
       "error": null
     },
     {
@@ -107,7 +107,7 @@
     {
       "name": "dadavidson",
       "ok": true,
-      "count": 41,
+      "count": 42,
       "error": null
     },
     {
@@ -119,19 +119,19 @@
     {
       "name": "fifththird",
       "ok": true,
-      "count": 1001,
+      "count": 1010,
       "error": null
     },
     {
       "name": "mtb",
       "ok": true,
-      "count": 686,
+      "count": 687,
       "error": null
     },
     {
       "name": "rbccm",
       "ok": true,
-      "count": 885,
+      "count": 905,
       "error": null
     },
     {
@@ -149,49 +149,49 @@
     {
       "name": "bmo",
       "ok": true,
-      "count": 979,
+      "count": 1006,
       "error": null
     },
     {
       "name": "huntington",
       "ok": true,
-      "count": 730,
+      "count": 739,
       "error": null
     },
     {
       "name": "pnc",
       "ok": true,
-      "count": 1998,
+      "count": 1999,
       "error": null
     },
     {
       "name": "usbank",
       "ok": true,
-      "count": 1218,
+      "count": 1239,
       "error": null
     },
     {
       "name": "truist",
       "ok": true,
-      "count": 1140,
+      "count": 1120,
       "error": null
     },
     {
       "name": "wellsfargo",
       "ok": true,
-      "count": 1487,
+      "count": 1508,
       "error": null
     },
     {
       "name": "bankofamerica",
       "ok": true,
-      "count": 1963,
+      "count": 1979,
       "error": null
     },
     {
       "name": "capitalone",
       "ok": true,
-      "count": 359,
+      "count": 353,
       "error": null
     },
     {
@@ -203,7 +203,7 @@
     {
       "name": "northerntrust",
       "ok": true,
-      "count": 593,
+      "count": 571,
       "error": null
     },
     {
