@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-19T14:56:50Z",
+  "run_time": "2026-12-19T19:02:53Z",
   "date": "2026-12-19",
   "sources": [
     {
@@ -179,13 +179,13 @@
     {
       "name": "wellsfargo",
       "ok": true,
-      "count": 1510,
+      "count": 1508,
       "error": null
     },
     {
       "name": "bankofamerica",
       "ok": true,
-      "count": 1990,
+      "count": 1989,
       "error": null
     },
     {
@@ -203,13 +203,13 @@
     {
       "name": "northerntrust",
       "ok": true,
-      "count": 569,
+      "count": 567,
       "error": null
     },
     {
       "name": "jpmorgan",
       "ok": true,
-      "count": 886,
+      "count": 882,
       "error": null
     }
   ]

@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-19T14:56:50Z",
+  "run_time": "2026-12-19T19:02:53Z",
   "first_run_date": "2026-11-10",
   "days_with_success": 40,
-  "open": 16983,
-  "new_today": 322,
-  "removed_today": 392,
+  "open": 16974,
+  "new_today": 324,
+  "removed_today": 402,
   "sources": [
     {
       "name": "alixpartners",
@@ -154,12 +154,12 @@
     {
       "name": "wellsfargo",
       "ok": true,
-      "count": 1510
+      "count": 1508
     },
     {
       "name": "bankofamerica",
       "ok": true,
-      "count": 1990
+      "count": 1989
     },
     {
       "name": "capitalone",
@@ -174,12 +174,12 @@
     {
       "name": "northerntrust",
       "ok": true,
-      "count": 569
+      "count": 567
     },
     {
       "name": "jpmorgan",
       "ok": true,
-      "count": 886
+      "count": 882
     }
   ]
 }
