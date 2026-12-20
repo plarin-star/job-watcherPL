@@ -1,0 +1,216 @@
+{
+  "run_time": "2026-12-20T15:11:57Z",
+  "date": "2026-12-20",
+  "sources": [
+    {
+      "name": "alixpartners",
+      "ok": true,
+      "count": 147,
+      "error": null
+    },
+    {
+      "name": "houlihanlokey",
+      "ok": true,
+      "count": 32,
+      "error": null
+    },
+    {
+      "name": "rsm",
+      "ok": true,
+      "count": 599,
+      "error": null
+    },
+    {
+      "name": "deloitte",
+      "ok": true,
+      "count": 188,
+      "error": null
+    },
+    {
+      "name": "pwc",
+      "ok": true,
+      "count": 20,
+      "error": null
+    },
+    {
+      "name": "ankura",
+      "ok": true,
+      "count": 80,
+      "error": null
+    },
+    {
+      "name": "portagepoint",
+      "ok": true,
+      "count": 50,
+      "error": null
+    },
+    {
+      "name": "riveron",
+      "ok": true,
+      "count": 60,
+      "error": null
+    },
+    {
+      "name": "williamblair",
+      "ok": true,
+      "count": 57,
+      "error": null
+    },
+    {
+      "name": "lincolninternational",
+      "ok": true,
+      "count": 37,
+      "error": null
+    },
+    {
+      "name": "baird",
+      "ok": true,
+      "count": 114,
+      "error": null
+    },
+    {
+      "name": "raymondjames",
+      "ok": true,
+      "count": 308,
+      "error": null
+    },
+    {
+      "name": "keybank",
+      "ok": true,
+      "count": 592,
+      "error": null
+    },
+    {
+      "name": "harriswilliams",
+      "ok": true,
+      "count": 3,
+      "error": null
+    },
+    {
+      "name": "capstone",
+      "ok": true,
+      "count": 7,
+      "error": null
+    },
+    {
+      "name": "regions",
+      "ok": true,
+      "count": 517,
+      "error": null
+    },
+    {
+      "name": "briley",
+      "ok": true,
+      "count": 4,
+      "error": null
+    },
+    {
+      "name": "dadavidson",
+      "ok": true,
+      "count": 43,
+      "error": null
+    },
+    {
+      "name": "ftpartners",
+      "ok": true,
+      "count": 23,
+      "error": null
+    },
+    {
+      "name": "fifththird",
+      "ok": true,
+      "count": 991,
+      "error": null
+    },
+    {
+      "name": "mtb",
+      "ok": true,
+      "count": 680,
+      "error": null
+    },
+    {
+      "name": "rbccm",
+      "ok": true,
+      "count": 892,
+      "error": null
+    },
+    {
+      "name": "barings",
+      "ok": true,
+      "count": 53,
+      "error": null
+    },
+    {
+      "name": "audax",
+      "ok": true,
+      "count": 2,
+      "error": null
+    },
+    {
+      "name": "bmo",
+      "ok": true,
+      "count": 987,
+      "error": null
+    },
+    {
+      "name": "huntington",
+      "ok": true,
+      "count": 735,
+      "error": null
+    },
+    {
+      "name": "pnc",
+      "ok": true,
+      "count": 2000,
+      "error": null
+    },
+    {
+      "name": "usbank",
+      "ok": true,
+      "count": 1227,
+      "error": null
+    },
+    {
+      "name": "truist",
+      "ok": true,
+      "count": 1114,
+      "error": null
+    },
+    {
+      "name": "wellsfargo",
+      "ok": true,
+      "count": 1462,
+      "error": null
+    },
+    {
+      "name": "bankofamerica",
+      "ok": true,
+      "count": 1989,
+      "error": null
+    },
+    {
+      "name": "capitalone",
+      "ok": true,
+      "count": 356,
+      "error": null
+    },
+    {
+      "name": "ally",
+      "ok": true,
+      "count": 60,
+      "error": null
+    },
+    {
+      "name": "northerntrust",
+      "ok": true,
+      "count": 567,
+      "error": null
+    },
+    {
+      "name": "jpmorgan",
+      "ok": true,
+      "count": 877,
+      "error": null
+    }
+  ]
+}
