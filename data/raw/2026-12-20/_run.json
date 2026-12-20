@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-20T15:11:57Z",
+  "run_time": "2026-12-20T19:14:06Z",
   "date": "2026-12-20",
   "sources": [
     {
@@ -77,7 +77,7 @@
     {
       "name": "keybank",
       "ok": true,
-      "count": 592,
+      "count": 590,
       "error": null
     },
     {
@@ -149,7 +149,7 @@
     {
       "name": "bmo",
       "ok": true,
-      "count": 987,
+      "count": 986,
       "error": null
     },
     {
@@ -167,7 +167,7 @@
     {
       "name": "usbank",
       "ok": true,
-      "count": 1227,
+      "count": 1225,
       "error": null
     },
     {
@@ -179,7 +179,7 @@
     {
       "name": "wellsfargo",
       "ok": true,
-      "count": 1462,
+      "count": 1449,
       "error": null
     },
     {
@@ -203,7 +203,7 @@
     {
       "name": "northerntrust",
       "ok": true,
-      "count": 567,
+      "count": 558,
       "error": null
     },
     {

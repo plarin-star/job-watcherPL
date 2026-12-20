@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-20T15:11:57Z",
+  "run_time": "2026-12-20T19:14:06Z",
   "first_run_date": "2026-11-10",
   "days_with_success": 41,
-  "open": 16873,
-  "new_today": 11,
-  "removed_today": 113,
+  "open": 16846,
+  "new_today": 13,
+  "removed_today": 144,
   "sources": [
     {
       "name": "alixpartners",
@@ -69,7 +69,7 @@
     {
       "name": "keybank",
       "ok": true,
-      "count": 592
+      "count": 590
     },
     {
       "name": "harriswilliams",
@@ -129,7 +129,7 @@
     {
       "name": "bmo",
       "ok": true,
-      "count": 987
+      "count": 986
     },
     {
       "name": "huntington",
@@ -144,7 +144,7 @@
     {
       "name": "usbank",
       "ok": true,
-      "count": 1227
+      "count": 1225
     },
     {
       "name": "truist",
@@ -154,7 +154,7 @@
     {
       "name": "wellsfargo",
       "ok": true,
-      "count": 1462
+      "count": 1449
     },
     {
       "name": "bankofamerica",
@@ -174,7 +174,7 @@
     {
       "name": "northerntrust",
       "ok": true,
-      "count": 567
+      "count": 558
     },
     {
       "name": "jpmorgan",
