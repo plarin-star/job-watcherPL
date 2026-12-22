@@ -14,7 +14,7 @@ import json
 
 from .normalize import convert
 from .sources import SOURCES_BY_NAME
-from .cities import city_matches
+from .cities import city_matches, title_is_elsewhere
 from .title_rule import fields
 
 RAW_DIR = Path("data/raw")
@@ -81,10 +81,10 @@ def build_history(raw_dir=RAW_DIR, sources_by_name=SOURCES_BY_NAME):
     rows = []
     for pid in sorted(history):
         row = dict(history[pid])
-        found = fields(row["title"])
+        found = fields(row["title"], row["department"])
         row["in_role"] = "true" if found else "false"
         row["fields"] = ";".join(found)
-        row["city"] = ";".join(city_matches(row["location"]))
+        row["city"] = "" if title_is_elsewhere(row["title"]) else ";".join(city_matches(row["location"]))
         row["tier"] = sources_by_name.get(row["source"], {}).get("tier", "")
         row["first_run"] = "true" if row["first_run"] else "false"
         rows.append(row)

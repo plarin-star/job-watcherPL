@@ -99,8 +99,10 @@ EXCLUDE = _words(
     "audit", "retail", "pwm", "private wealth", "private bank", "operational risk", "quantitative",
     "stress", "stress testing", "deposit", "treasury", "marketing", "teller", "branch", "administration",
     "closing", "military", "technology risk", "human resources", "valuation control", "appraisal",
-    "hedge funds", "home", "auto", "student", "document", "documentation", "disputes",
+    "hedge funds", "home", "auto", "student loan", "student loans", "student lending", "document", "documentation", "disputes",
 )
+# A title that is only the role: "Analyst", "Associate I", "Analyst (Current Student - Remote)".
+BARE_TITLE = re.compile(r"(?:financial )?(?:analyst|associate|underwriter)s?(?: i| ii| i/ii)?(?:\s*[(,-].*)?$")
 # Role words other than "associate": a title with one of these is an analyst-level title.
 ENTRY_ROLE = _words("analyst", "analysts", "underwriter", "trainee")
 # Fields where "associate" means the post-analyst rung.
@@ -113,8 +115,12 @@ def _clean(title):
     return t.replace("it services", "tech services")
 
 
-def fields(title: str) -> list:
-    """The fields a title belongs to, in FIELDS order. Empty when it is not in my search."""
+def fields(title: str, department: str = "") -> list:
+    """The fields a title belongs to, in FIELDS order. Empty when it is not in my search.
+
+    Small firms often post a bare "Analyst"; when the title names no field at all, the posting's
+    department is matched instead (for example Fireclay Partners' "Investment Banking").
+    """
     t = _clean(title)
     if PROGRAM.search(t) and not INTERNSHIP.search(t) and not EXCLUDE.search(t):
         return ["commercial"]
@@ -122,6 +128,8 @@ def fields(title: str) -> list:
             or EXCLUDE.search(t)):
         return []
     found = [f for f in FIELDS if FIELD_RULES[f].search(t)]
+    if not found and BARE_TITLE.match(t):
+        found = [f for f in FIELDS if FIELD_RULES[f].search(_clean(department))]
     if not ENTRY_ROLE.search(t):  # only "associate"
         found = [f for f in found if f not in ASSOCIATE_IS_SENIOR]
     return found

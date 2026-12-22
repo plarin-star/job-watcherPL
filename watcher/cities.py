@@ -56,3 +56,15 @@ def city_matches(location: str) -> list:
         if pattern.search(text):
             out.append(city)
     return out
+
+
+MY_STATES = {"TX", "MO", "KS", "NC", "SC"}
+
+
+def title_is_elsewhere(title: str) -> bool:
+    """True when a title names a city in other states only ("Trainee: Fresno, CA").
+
+    Banks list some jobs at their headquarters too, so the location alone would count them.
+    """
+    states = set(re.findall(r"\b[A-Z][a-z]+, ([A-Z]{2})\b", title or ""))
+    return bool(states) and not states & MY_STATES

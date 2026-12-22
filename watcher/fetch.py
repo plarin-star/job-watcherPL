@@ -12,7 +12,6 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 import gzip
-import html
 import json
 import shutil
 import time
@@ -154,8 +153,16 @@ def fetch_adp(source):
         jobs.extend(items)
         if not items or len(jobs) >= total or len(jobs) >= MAX_POSTINGS:
             break
-    keep = ("itemID", "requisitionTitle", "requisitionLocations", "customFieldGroup")
-    return {"totalNumber": total, "jobRequisitions": [{k: j.get(k) for k in keep} for j in jobs]}
+    keep = ("itemID", "requisitionTitle", "requisitionLocations")
+    out = []
+    for j in jobs:
+        slim, groups = {k: j.get(k) for k in keep}, j.get("customFieldGroup") or {}
+        for kind, value, code, name in (("dateFields", "dateValue", "PostingDate", "postingDate"),
+                                        ("stringFields", "stringValue", "ExternalJobID", "externalJobID")):
+            slim[name] = next((f.get(value) for f in groups.get(kind) or []
+                               if (f.get("nameCode") or {}).get("codeValue") == code), "")
+        out.append(slim)
+    return {"totalNumber": total, "jobRequisitions": out}
 
 
 def fetch_paylocity(source):
@@ -188,25 +195,22 @@ def fetch_phenom(source):
 
 
 def fetch_successfactors(source):
-    """SAP SuccessFactors career sites: the site's public RSS feed, without the long descriptions."""
-    feed = get_text(f"https://{source['host']}/services/rss/job/?locale=en_US&keywords=({source['search_term']})")
-    items = []
-    for item in re.findall(r"<item>(.*?)</item>", feed, re.S):
-        part = lambda tag: re.sub(r"^<!\[CDATA\[|\]\]>$", "", (re.search(rf"<{tag}>(.*?)</{tag}>", item, re.S) or ["", ""])[1].strip())
-        items.append({"title": part("title"), "link": part("link"), "pubDate": part("pubDate")})
-    return {"items": items}
+    """SAP SuccessFactors career sites: the site's public RSS feed, without the long descriptions.
 
-
-def fetch_peopleadmin(source):
-    """Zions Bancorporation's career sites (Amegy Bank): the openings linked from the search pages."""
-    jobs = {}
-    for term in ("credit", "commercial", "analyst", "development program"):
-        page = get_text(f"https://{source['host']}/jobs?keywords={urllib.parse.quote(term)}")
-        for path, text in re.findall(r'href="(?:https://[^/"]+)?(/jobs/[^"?#]+-\d+)[^"]*"[^>]*>(.*?)</a>', page, re.S):
-            title = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", text)).split())
-            if len(title) > len(jobs.get(path, "")):
-                jobs[path] = title
-    return {"jobs": [{"path": p, "title": t} for p, t in sorted(jobs.items())]}
+    A feed returns its 20 newest matches, so the source's search terms are asked for one by one
+    and merged.
+    """
+    items = {}
+    for term in source["search_terms"]:
+        feed = get_text(f"https://{source['host']}/services/rss/job/?locale=en_US&keywords=({urllib.parse.quote(term)})")
+        for item in re.findall(r"<item>(.*?)</item>", feed, re.S):
+            part = {}
+            for tag in ("title", "link", "pubDate"):
+                m = re.search(rf"<{tag}>(.*?)</{tag}>", item, re.S)
+                part[tag] = re.sub(r"^<!\[CDATA\[|\]\]>$", "", m.group(1).strip()) if m else ""
+            part["link"] = part["link"].split("?")[0]
+            items[part["link"]] = part
+    return {"items": [items[k] for k in sorted(items)]}
 
 
 WORKDAY_PAUSE = 1.0        # seconds between Workday requests
@@ -331,7 +335,6 @@ FETCHERS = {
     "paylocity": fetch_paylocity,
     "phenom": fetch_phenom,
     "successfactors": fetch_successfactors,
-    "peopleadmin": fetch_peopleadmin,
 }
 
 

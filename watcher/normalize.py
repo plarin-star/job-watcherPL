@@ -172,16 +172,12 @@ def from_ultipro(raw, source, snapshot_date):
 
 
 def from_adp(raw, source, snapshot_date):
-    """ADP gives no address for a single opening, so the link opens the bank's list of openings."""
+    """The link opens the posting on the bank's ADP board (or the board, without a posting number)."""
     rows = []
     board = ("https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html"
              f"?cid={source['cid']}&ccId={source['cc_id']}&lang=en_US")
     for job in raw.get("jobRequisitions", []):
-        groups = job.get("customFieldGroup") or {}
-        posted = next((f.get("dateValue") for f in groups.get("dateFields") or []
-                       if (f.get("nameCode") or {}).get("codeValue") == "PostingDate"), "")
-        external = next((f.get("stringValue") for f in groups.get("stringFields") or []
-                         if (f.get("nameCode") or {}).get("codeValue") == "ExternalJobID"), "")
+        external = job.get("externalJobID")
         places = []
         for loc in job.get("requisitionLocations") or []:
             address = loc.get("address") or {}
@@ -192,7 +188,7 @@ def from_adp(raw, source, snapshot_date):
                 places.append(place)
         rows.append(_row(
             source, job.get("itemID"), job.get("requisitionTitle"), "; ".join(places), "",
-            iso_to_utc_date(posted), f"{board}&jobId={external}" if external else board,
+            iso_to_utc_date(job.get("postingDate")), f"{board}&jobId={external}" if external else board,
         ))
     return rows
 
@@ -232,15 +228,9 @@ def from_successfactors(raw, source, snapshot_date):
             posted = parsedate_to_datetime(job.get("pubDate")).date().isoformat()
         except (TypeError, ValueError):
             posted = ""
-        link = _clean(job.get("link")).split("?")[0]
+        link = _clean(job.get("link"))
         rows.append(_row(source, link.rstrip("/").split("/")[-1], title, location, "", posted, link))
     return rows
-
-
-def from_peopleadmin(raw, source, snapshot_date):
-    """The search page gives a title only; these banks write the city in it ("Dallas Associate ...")."""
-    return [_row(source, job["path"].rsplit("-", 1)[-1], job.get("title"), job.get("title"), "", "",
-                 f"https://{source['host']}{job['path']}") for job in raw.get("jobs", [])]
 
 
 def workday_id(external_path: str) -> str:
@@ -340,7 +330,6 @@ CONVERTERS = {
     "paylocity": from_paylocity,
     "phenom": from_phenom,
     "successfactors": from_successfactors,
-    "peopleadmin": from_peopleadmin,
 }
 
 
