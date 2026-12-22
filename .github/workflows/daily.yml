@@ -7,10 +7,11 @@ on:
     - cron: "7 9 * * *"    # 09:07 UTC (3:07 am Central)
     - cron: "7 15 * * *"   # 15:07 UTC (9:07 am Central), backup
   workflow_dispatch:
-  push:   # also run when this file changes, so a change can be tested right away
+  push:   # also run when the pipeline changes, so the site shows the new rules right away
     branches: [main]
     paths:
       - .github/workflows/daily.yml
+      - watcher/**
 
 permissions:
   contents: write

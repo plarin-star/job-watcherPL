@@ -83,7 +83,7 @@ h2 { font-size: 2.4rem; line-height: 1.05; margin: 0 0 0.7rem; }
 .panel::after { right: 0.5rem; }
 .notice { border-top-color: var(--pumpkin); }
 
-/* ---------- Today: four iron plaques bolted to one rail ---------- */
+/* ---------- Today: four iron plaques, one per city, bolted to one rail ---------- */
 .counts {
   position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem;
   margin: 0.4rem 0 2.2rem; padding-top: 0.55rem;
@@ -283,6 +283,10 @@ footer { text-align: center; color: var(--gray); font-size: 0.9rem; padding: 0 1
   .postings li:hover, .postings li:focus-within, .postings li:nth-child(even):hover { transform: none; }
 }
 
-/* ---------- Check by hand ---------- */
+/* ---------- Firms to email ---------- */
 .tomb:not([data-status])[aria-pressed="true"] { background: var(--ivory); }
 
+.hint.after { margin: 1rem 0 0; }
+a.count { text-decoration: none; }
+a.count:hover b, a.count:focus-visible b { color: var(--pumpkin); }
+.firm-filters { display: flex; gap: 0.8rem; flex-wrap: wrap; }

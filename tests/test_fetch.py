@@ -6,8 +6,8 @@ SOURCE = {"name": "acme", "employer": "Acme", "ats": "workday",
 
 def fake_board(calls, blocked_host=None):
     jobs = [
-        {"title": "Restructuring Analyst", "locationsText": "2 Locations", "externalPath": "/job/Chicago-IL/Restructuring-Analyst_R-1"},
-        {"title": "Software Engineer", "locationsText": "3 Locations", "externalPath": "/job/Chicago-IL/Software-Engineer_R-2"},
+        {"title": "Commercial Credit Analyst", "locationsText": "2 Locations", "externalPath": "/job/Dallas-TX/Commercial-Credit-Analyst_R-1"},
+        {"title": "Software Engineer", "locationsText": "3 Locations", "externalPath": "/job/Dallas-TX/Software-Engineer_R-2"},
         {"title": "Credit Analyst", "locationsText": "Charlotte, NC", "externalPath": "/job/Charlotte-NC/Credit-Analyst_R-3"},
     ]
 
@@ -18,7 +18,7 @@ def fake_board(calls, blocked_host=None):
         if url.endswith("/jobs"):
             page = jobs[body["offset"]:body["offset"] + body["limit"]]
             return {"total": len(jobs), "jobPostings": page}
-        return {"jobPostingInfo": {"location": "Chicago, IL", "additionalLocations": ["Pittsburgh, PA"]}}
+        return {"jobPostingInfo": {"location": "Dallas, TX", "additionalLocations": ["Houston, TX"]}}
     return get_json
 
 
@@ -30,7 +30,7 @@ def test_workday_uses_second_address_and_reads_locations(monkeypatch):
     assert all(u.startswith("https://wd1.myworkdaysite.com/wday/cxs/acme/Careers") for u in calls)
     assert len(raw["jobPostings"]) == 3
     # only the multi-location posting in my search gets its page read
-    assert raw["locations"] == {"/job/Chicago-IL/Restructuring-Analyst_R-1": ["Chicago, IL", "Pittsburgh, PA"]}
+    assert raw["locations"] == {"/job/Dallas-TX/Commercial-Credit-Analyst_R-1": ["Dallas, TX", "Houston, TX"]}
 
 
 def test_workday_falls_back_to_usual_address(monkeypatch):

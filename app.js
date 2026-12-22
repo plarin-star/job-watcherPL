@@ -1,10 +1,10 @@
-// Shared by all three pages: header and navigation, data loading, and small helpers.
+// Shared by every page: header and navigation, data loading, and small helpers.
 
 const PAGES = [
   ["index.html", "Today"],
-  ["browse.html", "Browse"],
+  ["browse.html", "Jobs"],
+  ["firms.html", "Firms to email"],
   ["market.html", "Market"],
-  ["check.html", "Check by hand"],
 ];
 
 const BAT = `<svg class="bat" viewBox="0 0 48 26" aria-hidden="true"><path d="M24 9c1-2 1.500-4 3-6 .500 2 1.500 3 3 3.500C33 3 40 2 48 6c-4 0-6 2-7 6-2-2-4-2-6 0-1 4-5 9-11 12-6-3-10-8-11-12-2-2-4-2-6 0-1-4-3-6-7-6 8-4 15-3 18 .500 1.500-.500 2.500-1.500 3-3.500 1.500 2 2 4 3 6z"/></svg>`;
@@ -112,7 +112,7 @@ function renderChrome() {
       ${rooftops()}
       <div class="masthead-inner">
         <p class="wordmark">Job Watcher</p>
-        <p class="tagline">Investment banking, valuation, Big 4 deal advisory, restructuring and commercial credit openings in Chicago, Charlotte and Atlanta, posted on the town notice board every morning.</p>
+        <p class="tagline">Investment banking and commercial banking openings in Dallas, Kansas City, Houston and Charlotte, posted on the town notice board every morning.</p>
       </div>
          <img class="scarecrow" src="download.png" alt="">
       ${skyline()}
@@ -178,8 +178,8 @@ async function loadData() {
   for (const r of rows) {
     r.in_role = r.in_role === "true";
     r.first_run = r.first_run === "true";
-    r.cities = r.city ? r.city.split(";") : [];
-    r.field_list = r.fields ? r.fields.split(";") : [];
+    r.cities = r.city.split(";").filter(c => MY_CITIES.includes(c));
+    r.field_list = r.fields.split(";").filter(f => f in FIELD_LABELS);
   }
   return { status, rows, lastDay: status.run_time.slice(0, 10) };
 }
@@ -191,20 +191,35 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const plural = (n, word) => `${n.toLocaleString()} ${word}${n === 1 ? "" : "s"}`;
 
 // My cities and my fields. The pipeline tags every posting in data/history.csv: "city" holds the
-// cities (of my three) its location names, and "fields" the fields its title is in (empty when the
+// cities (of my four) its location names, and "fields" the fields its title is in (empty when the
 // title is outside my search). The history still keeps every posting from everywhere.
-const MY_CITIES = ["Chicago", "Charlotte", "Atlanta"];
-// Each employer's tier, from watcher/sources.py: "mid" for middle-market and boutique banks and
-// advisory firms (where a non-target MSF graduate has the best odds), "large" for big banks.
-const TIER_LABELS = { mid: "Mid-market & boutique", large: "Large banks" };
-const FIELD_LABELS = {
-  restructuring: "Restructuring",
-  banking: "Investment banking",
-  valuation: "Valuation & deal advisory (incl. Big 4)",
-  private_equity: "Private equity and investing",
-  credit: "Credit and commercial banking",
-};
-const FIELD_SHORT = { restructuring: "restructuring", banking: "IB", valuation: "valuation", private_equity: "PE", credit: "credit" };
+const MY_CITIES = ["Dallas", "Kansas City", "Houston", "Charlotte"];
+// Each employer's tier, from watcher/sources.py: "mid" for boutique and middle-market investment
+// banks and for regional and small banks, "large" for the national banks.
+const TIER_LABELS = { mid: "Middle-market, regional & small", large: "National banks" };
+const FIELD_LABELS = { banking: "Investment banking", commercial: "Commercial banking" };
+const FIELD_SHORT = { banking: "IB", commercial: "commercial" };
+const RESUMES = { banking: "Investment Banking resume", commercial: "Credit and Commercial Banking resume" };
+
+// In my search: one of my two fields, in one of my four cities.
+const isMine = r => r.field_list.length > 0 && r.cities.length > 0;
+
+// Which openings to apply to first. Points for what makes a posting a good match for an MS Finance
+// graduate starting in 2027; the same points rank the "Apply first" list and the "Best match" sort.
+function matchPoints(r, lastDay) {
+  const t = r.title.toLowerCase();
+  let p = 0;
+  if (r.tier === "mid") p += 3;                                   // smaller firms first
+  if (r.field_list.includes("banking")) p += 2;
+  if (/\binvestment bank(ing|er)\b|\bib\b|\bm&a\b/.test(t)) p += 2;   // the core seat
+  if (/\banalysts?\b|\btrainee\b|\bprogram\b/.test(t)) p += 2;    // the entry rung
+  if (/\b2027\b/.test(t)) p += 3;                                 // my graduating class
+  if (/\b(associate|analyst|underwriter) i\b(?!i)/.test(t)) p += 1;
+  if (/\bii\b|\bexperienced\b/.test(t) && !/\bi\/ii\b/.test(t)) p -= 3;   // usually asks for experience
+  if (/middle market|industrial|corporate bank|leveraged finance|commercial (credit|bank|real estate)/.test(t)) p += 1;
+  if (daysBetween(r.first_seen, lastDay) <= 7) p += 1;            // early applications get read
+  return p;
+}
 
 // The first of my cities a posting is in ("" if none).
 const myCity = r => (r.cities && r.cities[0]) || "";
@@ -219,6 +234,7 @@ const Shortlist = {
     try { localStorage.setItem(this.key, JSON.stringify([...s])); } catch {}
     return s.has(id);
   },
+  add(id) { if (!this.all().has(id)) this.toggle(id); },
 };
 
 // Application status for shortlisted postings, saved in this browser.
@@ -248,6 +264,48 @@ function postingItem(r, { star = false, starred = false, apply = false, note = "
     <span><a class="title" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a>${role}</span>
     ${apply ? `<a class="apply" href="${esc(r.url)}" target="_blank" rel="noopener">Apply</a>` : ""}
     <span class="meta">${BAT}<span>${esc(r.employer)}${where}${note ? ` · ${note}` : ""}</span></span>${tombs}</li>`;
+}
+
+// ---- the firm list (data/firms.json), used by the Today and Firms pages ----
+const FIRM_ODDS = ["Priority", "Competitive", "Reach"];
+async function loadFirms() {
+  const res = await fetch("data/firms.json", { cache: "no-store" });
+  if (!res.ok) throw new Error("data/firms.json did not load");
+  const { firms } = await res.json();
+  for (const f of firms) f.id = `${f.field}:${f.firm}`;
+  // best odds first; within them, take turns between cities and fields so no city hides the others
+  const turn = new Map();
+  for (const f of firms) {
+    const k = `${f.odds}|${f.cities[0]}|${f.field}`;
+    f.turn = turn.get(k) || 0;
+    turn.set(k, f.turn + 1);
+  }
+  return firms.sort((a, b) => FIRM_ODDS.indexOf(a.odds) - FIRM_ODDS.indexOf(b.odds) || a.turn - b.turn);
+}
+
+// When I last checked and emailed each firm, saved in this browser.
+const FirmLog = {
+  key: "job-watcher-firms",
+  all() { try { return JSON.parse(localStorage.getItem(this.key) || "{}"); } catch { return {}; } },
+  click(e) {                              // a press on a Checked or Emailed button; true if handled
+    const b = e.target.closest(".tomb[data-mark]");
+    if (!b) return false;
+    const m = this.all(), row = m[b.dataset.id] || {}, today = new Date().toLocaleDateString("en-CA");
+    if (row[b.dataset.mark] === today) delete row[b.dataset.mark]; else row[b.dataset.mark] = today;
+    m[b.dataset.id] = row;
+    try { localStorage.setItem(this.key, JSON.stringify(m)); } catch {}
+    return true;
+  },
+};
+
+function firmItem(f, log = {}) {
+  const mark = (key, label) => `<button type="button" class="tomb" data-mark="${key}" data-id="${esc(f.id)}" aria-pressed="${Boolean(log[key])}">${label}${log[key] ? ` ${esc(fmtDay(log[key]))}` : ""}</button>`;
+  return `<li><span></span>
+    <span><a class="title" href="${esc(f.link)}" target="_blank" rel="noopener">${esc(f.firm)}</a><span class="tag">${esc(f.odds)}</span></span>
+    <a class="apply" href="${esc(f.link)}" target="_blank" rel="noopener">Open</a>
+    <span class="meta">${BAT}<span>${esc(f.cities.join(", "))} · ${esc(FIELD_LABELS[f.field])} · ${esc(f.kind)}</span></span>
+    <span class="meta"><span>${esc(f.notes)} Look for: ${esc(f.look_for)}. ${f.watched ? "Its openings show on the Jobs page." : f.reach === "Apply" ? "Check its job board by hand." : ""}${f.email ? ` General inbox: <a href="mailto:${esc(f.email)}">${esc(f.email)}</a>` : ""}</span></span>
+    <span class="tombs">${mark("emailed", "Emailed")}${mark("checked", "Checked")}</span></li>`;
 }
 
 function showError(err) {

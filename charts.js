@@ -61,7 +61,7 @@ function barsV(host, items, { unit = "", color = COLOR.all, tableHead = ["", "Co
   const max = niceMax(Math.max(1, ...items.map(d => d.value)));
   yAxis(svg, max, L, W - R, H - B, T);
   const step = (W - L - R) / items.length, bw = Math.min(46, step - 2);
-  const every = Math.ceil(items.length / 12);
+  const every = Math.ceil(items.length / Math.min(12, Math.floor((W - L - R) / 56)));   // room for "Nov 10"
   items.forEach((d, i) => {
     const cx = L + step * (i + 0.5), h = (d.value / max) * (H - B - T);
     if (d.value > 0) {

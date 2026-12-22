@@ -1,41 +1,45 @@
 import pytest
 
-from watcher.cities import city_matches
+from watcher.cities import city_matches, title_is_elsewhere
 
 
 @pytest.mark.parametrize("location, expected", [
-    ("Chicago, IL, USA", ["Chicago"]),
-    ("CHICAGO, IL", ["Chicago"]),
-    ("Oak Brook, Illinois, United States of America", ["Chicago"]),
-    ("Charlotte", ["Charlotte"]),
+    ("Dallas, TX, USA", ["Dallas"]),
+    ("TX - Dallas (75240)", ["Dallas"]),
+    ("Plano, TX, United States", ["Dallas"]),
+    ("Westlake, TX", ["Dallas"]),
+    ("FORT WORTH (+9 more)", ["Dallas"]),
+    ("Kansas City, MO", ["Kansas City"]),
+    ("Overland Park KS (+1 more)", ["Kansas City"]),
+    ("Leawood, Kansas", ["Kansas City"]),
+    ("HOUSTON, TX", ["Houston"]),
+    ("The Woodlands, TX", ["Houston"]),
     ("Charlotte-NC-USA", ["Charlotte"]),
     ("Fort Mill, SC", ["Charlotte"]),
-    ("GA - Alpharetta (30004)", ["Atlanta"]),
-    ("Atlanta GA - 303 Peachtree Street - Truist Plaza", ["Atlanta"]),
-    ("Sandy Springs, Georgia", ["Atlanta"]),
-    ("New York, NY; Chicago, IL; Charlotte, NC", ["Chicago", "Charlotte"]),
-    ("Atlanta, GA; Charlotte, NC; Chicago, IL", ["Chicago", "Charlotte", "Atlanta"]),
+    ("Dallas; New York; Houston; Charlotte", ["Dallas", "Houston", "Charlotte"]),
 ])
 def test_city_matches(location, expected):
     assert city_matches(location) == expected
 
 
 @pytest.mark.parametrize("location", [
-    "Minneapolis, Minnesota, United States of America",
-    "Cleveland, OH",
-    "Richmond, VA",
-    "Philadelphia, PA",
-    "Los Angeles, CA",
-    "San Francisco, CA",
-    "Dallas, TX",
-    "Houston, TX",
+    "Chicago, IL, USA",
+    "Atlanta, GA",
     "Little Rock, AR",
-    "Bentonville, AR",
-    "East Chicago, IN, USA",
+    "Austin, TX",
+    "Westlake, OH",                                 # a suburb of Cleveland
+    "Dallas, PA",
+    "Houston, MS - Houston Northgate Branch",
     "PORT CHARLOTTE, FL",
-    "Berwyn, IL",
+    "CHARLOTTESVILLE, VA",
     "",
     None,
 ])
 def test_not_my_cities(location):
     assert city_matches(location) == []
+
+
+def test_title_that_names_another_city():
+    assert title_is_elsewhere("Commercial Banker Development Trainee: Fresno, CA")
+    assert not title_is_elsewhere("Commercial Real Estate Associate - Dallas, TX")
+    assert not title_is_elsewhere("Credit Analyst")

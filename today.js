@@ -1,8 +1,8 @@
-// Today page: what changed in the latest run.
-// The four counts come first. The new and removed lists show postings in my fields by default,
-// a few at a time, so the page reads at a glance; one switch shows every posting, and the
-// status of each board sits in a drop-down under a one-line summary.
+// Today page: how many openings each of my cities has, which ones to apply to first, a few firms
+// to email today, and what changed in the latest run.
 const PREVIEW = 6;
+const APPLY_FIRST = 8;
+const EMAIL_TODAY = 5;
 
 loadData().then(({ status, rows, lastDay }) => {
   // ---- last run ----
@@ -14,24 +14,54 @@ loadData().then(({ status, rows, lastDay }) => {
   runline.title = status.run_time.replace("T", " ").replace("Z", " UTC");
 
   // ---- the lists ----
-  // postings in my cities come first, then by employer and title
-  const order = (a, b) => ((myCity(b) ? 1 : 0) - (myCity(a) ? 1 : 0))
+  // my postings come first, then by employer and title
+  const order = (a, b) => ((isMine(b) ? 1 : 0) - (isMine(a) ? 1 : 0))
     || a.employer.localeCompare(b.employer) || a.title.localeCompare(b.title);
   const fresh = rows.filter(r => r.first_seen === lastDay && !r.first_run).sort(order);
   const gone = rows.filter(r => r.removed_date === lastDay).sort(order);
-  // "Mine": in my fields AND in Chicago, Charlotte or Atlanta.
-  const inRole = list => list.filter(r => r.in_role && r.cities.length);
-  const openInRole = rows.filter(r => r.status === "open" && r.in_role && r.cities.length).length;
+  const inRole = list => list.filter(isMine);
+  const mine = rows.filter(r => r.status === "open" && isMine(r));
 
-  // ---- the four counts, each with the part that is in my fields ----
-  const counts = [
-    ["", status.days_with_success, "days with a successful run", `since ${fmtDay(status.first_run_date)}`],
-    ["", status.open, "open postings", `${openInRole.toLocaleString()} in my fields & cities`],
-    ["new", status.new_today, "new today", `${inRole(fresh).length.toLocaleString()} in my fields & cities`],
-    ["gone", status.removed_today, "removed today", `${inRole(gone).length.toLocaleString()} in my fields & cities`],
-  ];
-  document.getElementById("counts").innerHTML = counts.map(([cls, n, label, sub]) =>
-    `<div class="count ${cls}"><b>${Number(n).toLocaleString()}</b><span>${label}</span><small>${sub}</small></div>`).join("");
+  // ---- one plaque per city; each opens the Jobs page on that city ----
+  document.getElementById("counts").innerHTML = MY_CITIES.map(c => {
+    const here = mine.filter(r => r.cities.includes(c));
+    const n = f => here.filter(r => r.field_list.includes(f)).length;
+    return `<a class="count" href="browse.html?where=${encodeURIComponent(c)}"><b>${here.length}</b><span>${c}</span>
+      <small>${n("banking")} IB · ${n("commercial")} commercial</small></a>`;
+  }).join("");
+
+  // ---- apply first: the best matches I have not marked yet ----
+  const first = document.getElementById("first");
+  const drawFirst = () => {
+    const marks = Status.all();
+    const list = mine.filter(r => !marks[r.posting_id])
+      .sort((a, b) => matchPoints(b, lastDay) - matchPoints(a, lastDay) || b.first_seen.localeCompare(a.first_seen) || a.title.localeCompare(b.title));
+    document.getElementById("first-h").innerHTML = `Apply first <span class="n">${Math.min(APPLY_FIRST, list.length)} of ${list.length}</span>`;
+    first.innerHTML = list.slice(0, APPLY_FIRST).map(r => postingItem(r, {
+      apply: true, status: "", note: `send the ${RESUMES[r.field_list[0]]}`,
+    })).join("") || `<li class="plain"><span></span><span class="muted">You have marked every open match. New ones show up here each morning.</span></li>`;
+  };
+  first.addEventListener("click", e => {
+    const b = e.target.closest(".tomb");
+    if (!b) return;
+    Status.toggle(b.dataset.id, b.dataset.status);
+    Shortlist.add(b.dataset.id);
+    drawFirst();
+  });
+  drawFirst();
+
+  // ---- email today: a few firms a day, best odds first, skipping the ones already emailed ----
+  loadFirms().then(firms => {
+    const box = document.getElementById("email");
+    const draw = () => {
+      const log = FirmLog.all();
+      const list = firms.filter(f => f.reach === "Email" && !(log[f.id] || {}).emailed);
+      document.getElementById("email-h").innerHTML = `Email today <span class="n">${list.length} firms left</span>`;
+      box.innerHTML = list.slice(0, EMAIL_TODAY).map(f => firmItem(f, log[f.id])).join("");
+    };
+    box.addEventListener("click", e => { if (FirmLog.click(e)) draw(); });
+    draw();
+  }).catch(() => { document.getElementById("email-panel").hidden = true; });
 
   const firstDay = status.days_with_success <= 1;
   const state = { mode: "role", open: { new: false, gone: false } };
