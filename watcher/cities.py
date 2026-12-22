@@ -1,25 +1,29 @@
-"""My cities: the three metro areas I am focusing on (December 2026): Chicago, Charlotte and Atlanta.
-Each has middle-market and boutique investment banks, valuation and restructuring advisory
-firms, Big 4 deal advisory offices and commercial banking credit programs.
+"""My cities: the four metro areas I am focusing on (December 22, 2026): Dallas, Kansas City,
+Houston and Charlotte. The South and Midwest are where a University of Arkansas degree carries the
+most weight, and each metro has middle-market investment banks and regional and small banks.
 
 city_matches(location) returns the cities a posting's location text falls in. Locations are
-written many ways ("Chicago, IL, USA", "US-IL-Chicago", "Charlotte, North Carolina",
-"GA - Alpharetta"), so each city has a list of whole-word patterns for the city and
+written many ways ("Dallas, TX, USA", "TX - Houston (77024)", "Charlotte, North Carolina",
+"Overland Park KS"), so each city has a list of whole-word patterns for the city and
 its suburbs where finance firms sit.
 """
 
 import re
 
 CITIES = {
-    "Chicago": [
-        "chicago", "evanston", "oak brook", "northbrook", "deerfield", "schaumburg", "rosemont",
-        "downers grove", "naperville", "lisle", "itasca", "lake forest", "northfield",
+    "Dallas": [
+        "dallas", "fort worth", "ft worth", "ft. worth", "plano", "frisco", "irving", "las colinas",
+        "richardson", "addison, tx", "addison, texas", "southlake", "westlake, tx", "westlake, texas",
+        "mckinney", "allen, tx", "allen, texas", "arlington, tx", "arlington, texas", "grapevine",
     ],
-    "Charlotte": ["charlotte", "fort mill", "ballantyne"],
-    "Atlanta": [
-        "atlanta", "alpharetta", "sandy springs", "buckhead", "dunwoody", "marietta, ga",
-        "duluth, ga", "duluth, georgia", "peachtree corners", "norcross",
+    "Kansas City": [
+        "kansas city", "overland park", "leawood", "lenexa", "olathe", "mission woods", "prairie village",
+        "north kansas city", "lee's summit", "lees summit", "shawnee mission",
     ],
+    "Houston": [
+        "houston", "the woodlands", "sugar land", "katy, tx", "katy, texas",
+    ],
+    "Charlotte": ["charlotte", "fort mill", "ballantyne", "matthews, nc", "huntersville", "cornelius, nc"],
 }
 
 CITY_NAMES = list(CITIES)
@@ -30,6 +34,12 @@ def _pattern(words):
     return re.compile(r"(?<![a-z])(?:" + "|".join(escaped) + r")(?![a-z])")
 
 
+# Towns with the same name in other states.
+OTHER_STATES = {
+    "dallas": "pa|pennsylvania|ga|georgia|nc|north carolina|or|oregon",
+    "houston": "ms|mississippi|mo|missouri|al|alabama|pa|de|mn",
+}
+
 _PATTERNS = {city: _pattern(words) for city, words in CITIES.items()}
 
 
@@ -37,7 +47,10 @@ def city_matches(location: str) -> list:
     """The cities (in CITY_NAMES order) that a location text names."""
     text = " ".join(str(location or "").lower().replace("_", " ").split())
     text = text.replace("port charlotte", "")  # Port Charlotte, Florida
-    text = text.replace("east chicago", "")  # East Chicago, Indiana
+    if not re.search(r"\b(?:tx|texas)\b", text):  # Dallas, PA; Houston, MS
+        for name, states in OTHER_STATES.items():
+            if re.search(rf"\b{name},? (?:{states})\b", text):
+                text = text.replace(name, "")
     out = []
     for city, pattern in _PATTERNS.items():
         if pattern.search(text):

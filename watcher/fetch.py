@@ -12,6 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 import gzip
+import html
 import json
 import shutil
 import time
@@ -69,6 +70,19 @@ def get_json(url, body=None, attempts=3, rate_waits=(20, 60, 120)):
         time.sleep(2 * tries)
 
 
+def get_text(url, attempts=3):
+    """GET a page or feed as text, for boards that have no JSON address."""
+    for tries in range(1, attempts + 1):
+        try:
+            req = urllib.request.Request(url, headers=dict(HEADERS, Accept="*/*"))
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                return resp.read().decode("utf-8", "replace")
+        except Exception:
+            if tries == attempts:
+                raise
+            time.sleep(2 * tries)
+
+
 def fetch_greenhouse(source):
     return get_json(f"https://boards-api.greenhouse.io/v1/boards/{source['slug']}/jobs?content=false")
 
@@ -98,6 +112,103 @@ def fetch_smartrecruiters(source):
     return {"totalFound": total, "content": content}
 
 
+def fetch_workable(source):
+    """The public feed behind a Workable careers page: every open job in one payload."""
+    return get_json(f"https://apply.workable.com/api/v1/widget/accounts/{source['slug']}")
+
+
+def fetch_breezy(source):
+    """Breezy's public feed: a list of every open job."""
+    return get_json(f"https://{source['slug']}.breezy.hr/json")
+
+
+def fetch_ultipro(source):
+    """UKG (UltiPro) job boards. Paginated: 100 openings per request, merged into one payload."""
+    url = (f"https://{source['host']}/{source['company']}/JobBoard/{source['board']}"
+           "/JobBoardView/LoadSearchResults")
+    jobs, total = [], None
+    while True:
+        page = get_json(url, {"opportunitySearch": {
+            "Top": 100, "Skip": len(jobs), "QueryString": "", "OrderBy": [], "Filters": []}})
+        if total is None:
+            total = page.get("totalCount", 0)
+        items = page.get("opportunities") or []
+        jobs.extend(items)
+        if not items or len(jobs) >= total or len(jobs) >= MAX_POSTINGS:
+            break
+    keep = ("Id", "Title", "JobCategoryName", "PostedDate", "Locations")
+    return {"totalCount": total, "opportunities": [{k: j.get(k) for k in keep} for j in jobs]}
+
+
+def fetch_adp(source):
+    """ADP Workforce Now job boards. Paginated: 100 openings per request, merged."""
+    url = ("https://workforcenow.adp.com/mascsr/default/careercenter/public/events/staffing/v1/job-requisitions"
+           f"?cid={source['cid']}&lang=en_US&locale=en_US&$top=100")
+    jobs, seen, total = [], set(), None
+    while True:
+        page = get_json(f"{url}&$skip={len(jobs) + 1 if jobs else 0}")
+        if total is None:
+            total = (page.get("meta") or {}).get("totalNumber", 0)
+        items = [j for j in page.get("jobRequisitions") or [] if j.get("itemID") not in seen]
+        seen.update(j.get("itemID") for j in items)
+        jobs.extend(items)
+        if not items or len(jobs) >= total or len(jobs) >= MAX_POSTINGS:
+            break
+    keep = ("itemID", "requisitionTitle", "requisitionLocations", "customFieldGroup")
+    return {"totalNumber": total, "jobRequisitions": [{k: j.get(k) for k in keep} for j in jobs]}
+
+
+def fetch_paylocity(source):
+    """Paylocity job boards: the page itself carries every opening as JSON (window.pageData)."""
+    page = get_text(f"https://recruiting.paylocity.com/recruiting/jobs/All/{source['board']}/jobs")
+    start = re.search(r"window\.pageData\s*=\s*", page).end()
+    data, _ = json.JSONDecoder().raw_decode(page[start:])
+    keep = ("JobId", "JobTitle", "LocationName", "PublishedDate", "HiringDepartment", "JobLocation")
+    return {"Jobs": [{k: j.get(k) for k in keep} for j in data.get("Jobs", [])]}
+
+
+def fetch_phenom(source):
+    """Phenom career sites. Paginated: 100 openings per request, merged."""
+    jobs, total = [], None
+    while True:
+        page = get_json(f"https://{source['host']}/widgets", {
+            "lang": "en_us", "deviceType": "desktop", "country": "us", "pageName": "search-results",
+            "ddoKey": "refineSearch", "sortBy": "", "subsearch": "", "from": len(jobs), "jobs": True,
+            "counts": True, "all_fields": ["category"], "size": 100, "clearAll": False, "jdsource": "facets",
+            "isSliderEnable": False, "pageId": "page1", "siteType": "external", "keywords": "",
+            "global": True, "selected_fields": {}, "locationData": {}})["refineSearch"]
+        if total is None:
+            total = page.get("totalHits", 0)
+        items = (page.get("data") or {}).get("jobs") or []
+        jobs.extend(items)
+        if not items or len(jobs) >= total or len(jobs) >= MAX_POSTINGS:
+            break
+    keep = ("jobId", "title", "category", "postedDate", "cityState", "multi_location")
+    return {"totalHits": total, "jobs": [{k: j.get(k) for k in keep} for j in jobs]}
+
+
+def fetch_successfactors(source):
+    """SAP SuccessFactors career sites: the site's public RSS feed, without the long descriptions."""
+    feed = get_text(f"https://{source['host']}/services/rss/job/?locale=en_US&keywords=({source['search_term']})")
+    items = []
+    for item in re.findall(r"<item>(.*?)</item>", feed, re.S):
+        part = lambda tag: re.sub(r"^<!\[CDATA\[|\]\]>$", "", (re.search(rf"<{tag}>(.*?)</{tag}>", item, re.S) or ["", ""])[1].strip())
+        items.append({"title": part("title"), "link": part("link"), "pubDate": part("pubDate")})
+    return {"items": items}
+
+
+def fetch_peopleadmin(source):
+    """Zions Bancorporation's career sites (Amegy Bank): the openings linked from the search pages."""
+    jobs = {}
+    for term in ("credit", "commercial", "analyst", "development program"):
+        page = get_text(f"https://{source['host']}/jobs?keywords={urllib.parse.quote(term)}")
+        for path, text in re.findall(r'href="(?:https://[^/"]+)?(/jobs/[^"?#]+-\d+)[^"]*"[^>]*>(.*?)</a>', page, re.S):
+            title = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", text)).split())
+            if len(title) > len(jobs.get(path, "")):
+                jobs[path] = title
+    return {"jobs": [{"path": p, "title": t} for p, t in sorted(jobs.items())]}
+
+
 WORKDAY_PAUSE = 1.0        # seconds between Workday requests
 WORKDAY_DETAIL_LIMIT = 60  # most detail lookups per source per run
 MULTI_LOCATION = re.compile(r"^\d+ locations$", re.I)
@@ -107,7 +218,7 @@ def fetch_workday(source):
     """Paginated POST: 20 postings per request, one request at a time, merged into one payload.
 
     A board with a search term is requested with it. For postings in my search that Workday
-    lists as "N Locations", the posting's own page is read to get every location; those go in
+    lists as "N Locations" (or with no location), the posting's own page is read to get every location; those go in
     the payload's "locations" map (externalPath -> list of locations), so the build can match
     them to my cities from the raw file alone.
     """
@@ -135,8 +246,8 @@ def fetch_workday(source):
         time.sleep(WORKDAY_PAUSE)
 
     locations = {}
-    wanted = [p for p in postings
-              if MULTI_LOCATION.match(p.get("locationsText") or "") and in_role(p.get("title"))]
+    wanted = [p for p in postings if in_role(p.get("title"))
+              and (not p.get("locationsText") or MULTI_LOCATION.match(p["locationsText"]))]
     for p in wanted[:WORKDAY_DETAIL_LIMIT]:
         time.sleep(WORKDAY_PAUSE)
         try:
@@ -213,6 +324,14 @@ FETCHERS = {
     "ashby": fetch_ashby,
     "smartrecruiters": fetch_smartrecruiters,
     "workday": fetch_workday,
+    "workable": fetch_workable,
+    "breezy": fetch_breezy,
+    "ultipro": fetch_ultipro,
+    "adp": fetch_adp,
+    "paylocity": fetch_paylocity,
+    "phenom": fetch_phenom,
+    "successfactors": fetch_successfactors,
+    "peopleadmin": fetch_peopleadmin,
 }
 
 
