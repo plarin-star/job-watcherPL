@@ -1,0 +1,162 @@
+{
+  "run_time": "2026-12-22T15:34:55Z",
+  "date": "2026-12-22",
+  "sources": [
+    {
+      "name": "bridgepoint",
+      "ok": true,
+      "count": 2,
+      "error": null
+    },
+    {
+      "name": "stephens",
+      "ok": true,
+      "count": 20,
+      "error": null
+    },
+    {
+      "name": "fireclay",
+      "ok": true,
+      "count": 25,
+      "error": null
+    },
+    {
+      "name": "texascapital",
+      "ok": true,
+      "count": 99,
+      "error": null
+    },
+    {
+      "name": "pipersandler",
+      "ok": true,
+      "count": 54,
+      "error": null
+    },
+    {
+      "name": "stout",
+      "ok": true,
+      "count": 38,
+      "error": null
+    },
+    {
+      "name": "moelis",
+      "ok": true,
+      "count": 20,
+      "error": null
+    },
+    {
+      "name": "lazard",
+      "ok": true,
+      "count": 67,
+      "error": null
+    },
+    {
+      "name": "umb",
+      "ok": true,
+      "count": 135,
+      "error": null
+    },
+    {
+      "name": "commerce",
+      "ok": true,
+      "count": 152,
+      "error": null
+    },
+    {
+      "name": "fnbo",
+      "ok": true,
+      "count": 66,
+      "error": null
+    },
+    {
+      "name": "intrust",
+      "ok": true,
+      "count": 15,
+      "error": null
+    },
+    {
+      "name": "securitybankkc",
+      "ok": true,
+      "count": 6,
+      "error": null
+    },
+    {
+      "name": "nbkc",
+      "ok": true,
+      "count": 8,
+      "error": null
+    },
+    {
+      "name": "simmons",
+      "ok": true,
+      "count": 155,
+      "error": null
+    },
+    {
+      "name": "happystate",
+      "ok": true,
+      "count": 124,
+      "error": null
+    },
+    {
+      "name": "susser",
+      "ok": true,
+      "count": 15,
+      "error": null
+    },
+    {
+      "name": "thirdcoast",
+      "ok": true,
+      "count": 4,
+      "error": null
+    },
+    {
+      "name": "prosperity",
+      "ok": true,
+      "count": 202,
+      "error": null
+    },
+    {
+      "name": "sunflower",
+      "ok": true,
+      "count": 105,
+      "error": null
+    },
+    {
+      "name": "frost",
+      "ok": true,
+      "count": 167,
+      "error": null
+    },
+    {
+      "name": "bokf",
+      "ok": true,
+      "count": 51,
+      "error": null
+    },
+    {
+      "name": "southstate",
+      "ok": true,
+      "count": 150,
+      "error": null
+    },
+    {
+      "name": "pinnacle",
+      "ok": true,
+      "count": 167,
+      "error": null
+    },
+    {
+      "name": "firsthorizon",
+      "ok": true,
+      "count": 242,
+      "error": null
+    },
+    {
+      "name": "townebank",
+      "ok": true,
+      "count": 83,
+      "error": null
+    }
+  ]
+}
