@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-22T16:39:29Z",
+  "run_time": "2026-12-22T20:45:38Z",
   "date": "2026-12-22",
   "sources": [
     {
@@ -23,7 +23,7 @@
     {
       "name": "texascapital",
       "ok": true,
-      "count": 99,
+      "count": 98,
       "error": null
     },
     {
@@ -35,7 +35,7 @@
     {
       "name": "stout",
       "ok": true,
-      "count": 38,
+      "count": 39,
       "error": null
     },
     {
@@ -59,13 +59,13 @@
     {
       "name": "baird",
       "ok": true,
-      "count": 116,
+      "count": 114,
       "error": null
     },
     {
       "name": "raymondjames",
       "ok": true,
-      "count": 310,
+      "count": 307,
       "error": null
     },
     {
@@ -107,25 +107,25 @@
     {
       "name": "lazard",
       "ok": true,
-      "count": 67,
+      "count": 65,
       "error": null
     },
     {
       "name": "umb",
       "ok": true,
-      "count": 134,
+      "count": 132,
       "error": null
     },
     {
       "name": "commerce",
       "ok": true,
-      "count": 150,
+      "count": 154,
       "error": null
     },
     {
       "name": "fnbo",
       "ok": true,
-      "count": 67,
+      "count": 69,
       "error": null
     },
     {
@@ -149,19 +149,19 @@
     {
       "name": "simmons",
       "ok": true,
-      "count": 155,
+      "count": 156,
       "error": null
     },
     {
       "name": "happystate",
       "ok": true,
-      "count": 124,
+      "count": 127,
       "error": null
     },
     {
       "name": "susser",
       "ok": true,
-      "count": 15,
+      "count": 14,
       "error": null
     },
     {
@@ -173,19 +173,19 @@
     {
       "name": "prosperity",
       "ok": true,
-      "count": 200,
+      "count": 199,
       "error": null
     },
     {
       "name": "sunflower",
       "ok": true,
-      "count": 105,
+      "count": 108,
       "error": null
     },
     {
       "name": "frost",
       "ok": true,
-      "count": 161,
+      "count": 167,
       "error": null
     },
     {
@@ -197,91 +197,91 @@
     {
       "name": "southstate",
       "ok": true,
-      "count": 149,
+      "count": 147,
       "error": null
     },
     {
       "name": "pinnacle",
       "ok": true,
-      "count": 167,
+      "count": 164,
       "error": null
     },
     {
       "name": "firsthorizon",
       "ok": true,
-      "count": 243,
+      "count": 247,
       "error": null
     },
     {
       "name": "townebank",
       "ok": true,
-      "count": 83,
+      "count": 81,
       "error": null
     },
     {
       "name": "regions",
       "ok": true,
-      "count": 521,
+      "count": 517,
       "error": null
     },
     {
       "name": "fifththird",
       "ok": true,
-      "count": 1006,
+      "count": 1004,
       "error": null
     },
     {
       "name": "huntington",
       "ok": true,
-      "count": 739,
+      "count": 732,
       "error": null
     },
     {
       "name": "keybank",
       "ok": true,
-      "count": 585,
+      "count": 583,
       "error": null
     },
     {
       "name": "truist",
       "ok": true,
-      "count": 1106,
+      "count": 1101,
       "error": null
     },
     {
       "name": "pnc",
       "ok": true,
-      "count": 1998,
+      "count": 2000,
       "error": null
     },
     {
       "name": "rbccm",
       "ok": true,
-      "count": 916,
+      "count": 940,
       "error": null
     },
     {
       "name": "bmo",
       "ok": true,
-      "count": 994,
+      "count": 1018,
       "error": null
     },
     {
       "name": "usbank",
       "ok": true,
-      "count": 1195,
+      "count": 1196,
       "error": null
     },
     {
       "name": "wellsfargo",
       "ok": true,
-      "count": 1431,
+      "count": 1460,
       "error": null
     },
     {
       "name": "bankofamerica",
       "ok": true,
-      "count": 1987,
+      "count": 1984,
       "error": null
     },
     {
@@ -293,13 +293,13 @@
     {
       "name": "ally",
       "ok": true,
-      "count": 69,
+      "count": 73,
       "error": null
     },
     {
       "name": "jpmorgan",
       "ok": true,
-      "count": 876,
+      "count": 879,
       "error": null
     }
   ]
