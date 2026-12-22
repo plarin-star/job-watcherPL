@@ -33,9 +33,25 @@ equitybank.com centralbank.net nbkc.com securitybankkc.com capfed.com intrustban
 firstcitizens.com pnfp.com synovus.com atlanticunionbank.com ucbi.com htb.com localfirstbank.com townebank.com amerisbank.com
 dogwoodstatebank.com liveoakbank.com citizensbank.com
 """.split()
-ATS = re.compile(r"(?<![\w.-])[\w.-]{1,60}(?:myworkdayjobs\.com|myworkdaysite\.com|greenhouse\.io|lever\.co|workable\.com|breezy\.hr|bamboohr\.com|paylocity\.com|icims\.com|"
-                 r"ultipro\.com|ukg\.net|workforcenow\.adp\.com|recruiting\.adp\.com|myjobs\.adp\.com|dayforcehcm\.com|successfactors\.com|taleo\.net|oraclecloud\.com|jobvite\.com|smartrecruiters\.com|"
-                 r"paycomonline\.net|applicantpro\.com|applytojob\.com|ashbyhq\.com|rippling\.com|isolvedhire\.com|tal\.net|recruitee\.com|csod\.com|avature\.net|phenompeople\.com|jobs\.net|teamtailor\.com|clearcompany\.com|silkroad\.com|pinpointhq\.com)[^\s\"'<>\\)]*", re.I)
+ATS = ['myworkdayjobs.com', 'myworkdaysite.com', 'greenhouse.io', 'lever.co', 'workable.com', 'breezy.hr', 'bamboohr.com', 'paylocity.com', 'icims.com', 'ultipro.com', 'ukg.net', 'workforcenow.adp', 'recruiting.adp', 'myjobs.adp', 'dayforcehcm.com', 'successfactors.com', 'taleo.net', 'oraclecloud.com', 'jobvite.com', 'smartrecruiters.com', 'paycomonline.net', 'applicantpro.com', 'applytojob.com', 'ashbyhq.com', 'rippling.com', 'isolvedhire.com', 'tal.net', 'recruitee.com', 'csod.com', 'avature.net', 'phenompeople.com', 'jobs.net', 'teamtailor.com', 'clearcompany.com', 'silkroad.com', 'pinpointhq.com']
+
+
+def boards(text):
+    """Every job board address in the text, found by plain search so that long pages stay quick."""
+    low, out = text.lower(), set()
+    for d in ATS:
+        at = low.find(d)
+        while at != -1:
+            a, b = at, at + len(d)
+            while a > 0 and at - a < 60 and (text[a - 1].isalnum() or text[a - 1] in ".-_"):
+                a -= 1
+            while b < len(text) and b - at < 130 and text[b] not in " \"'<>\\)\n":
+                b += 1
+            out.add(html.unescape(text[a:b]))
+            at = low.find(d, b)
+    return sorted(out)
+
+
 CITY = re.compile(r"\b(Dallas|Plano|Fort Worth|Houston|Kansas City|Overland Park|Leawood|Charlotte|Little Rock)\b")
 MAIL = re.compile(r"\b(?:info|contact|careers|hr|jobs|recruiting|recruitment|inquiries|admin|office|hello|resumes?|humanresources|talent)@[\w.-]+\.\w+", re.I)
 
@@ -78,8 +94,8 @@ def scout(site):
         except Exception as e:
             pages.append(f"{u} !{str(e)[:30]}")
     out["pages"] = pages
-    out["ats"] = sorted({html.unescape(m.group(0))[:130] for m in ATS.finditer(blob)})[:8]
-    plain = re.sub(r"<[^>]+>", " ", blob)
+    out["ats"] = boards(blob)[:8]
+    plain = blob
     out["cities"] = sorted(set(CITY.findall(plain)))
     out["mail"] = sorted({m.group(0).lower() for m in MAIL.finditer(blob)})[:4]
     return out
