@@ -1,182 +1,91 @@
-"""Probe candidate job boards and report which ones return JSON with no login.
+"""Scout firms in my cities: is the site up, does it name my cities, and which job board does it use?
 
-Used while choosing the watch list. Each candidate has several guesses (variants);
-the first one that answers with postings wins. Workday guesses run one at a time
-with a pause between them, because Workday rate-limits fast callers (HTTP 429).
-Writes tools/probe_results.json.
-
-Run: python tools/probe_sources.py
+For each firm: open the home page and up to four of its careers / contact / locations pages, and
+report the job board addresses, city names and general inboxes found there.
 """
-
-from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
+import concurrent.futures as cf
+import html
 import json
-import time
-import urllib.error
+import re
+import urllib.parse
 import urllib.request
 
-HEADERS = {"User-Agent": "job-watcher-personal/2.0", "Accept": "application/json"}
-GENERIC = ["External", "Careers", "External_Careers", "External_Career_Site", "Search", "jobs"]
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/126 Safari/537.36", "Accept": "text/html,*/*"}
+SITES = """
+bridgepointib.com stephens.com texascapitalbank.com mhtpartners.com foundersib.com generational.com hamptonrock.com
+kratoscapital.com pinecrestcap.com teloscap.com commercestreetcapital.com nrgcap.com stonegateinc.com allcapcorp.com
+chartwellfa.com hilltopsecurities.com ehmuni.com stout.com weaver.com tenoaksenergyadvisors.com carnegiepoint.com
+transituscapital.com capitalalliance.com vertess.com whitleypenn.com westlakesecurities.com
+gulfstargroup.com pphb.com pickeringenergypartners.com postoakgroup.com chironfinance.com romanchukco.com hgp.com
+eiapartners.com detring.com entoro.com intrepidfp.com petrie.com kingspointllc.com smhgroup.com woodrockandco.com pwpartners.com
+bddfinancialllc.com gap-advisors.com moelis.com evercore.com lazard.com jefferies.com cantor.com stifel.com pipersandler.com
+turnstoneib.com fireclaypartners.com frontierib.com thedvsgroup.com kingsbridgecapitalpartners.com greatplainscp.com ok-om.com
+adastraequity.com waypointprivatecapital.com dla-usa.com marinercapitaladvisors.com tfacapitalpartners.com burchco.com
+blackarchpartners.com bundygroup.com 7mileadvisors.com pbandw.com andersonleneave.com decisionpointint.com dragonflycapital.com
+tobinandco.com greerwalker.com providenceadvisorsllc.com robertsonfoley.com fennebresque.com fiduspartners.com vikingmergers.com
+cbh.com capstonepartners.com
+frostbank.com amegybank.com bokfinancial.com plainscapital.com ozk.com simmonsbank.com southstatebank.com origin.bank vistabank.com
+susserbank.com texassecuritybank.com northdallasbank.com inwoodbank.com prosperitybankusa.com firsthorizon.com triumphfinancial.com
+thirdcoast.bank bankencore.com pegasusbankdallas.com comerica.com cadencebank.com stellar.bank gulfcapitalbank.com woodforest.com
+sunflowerbank.com veritexbank.com bancfirst.bank happybank.com
+commercebank.com umb.com countryclubbank.com crossfirstbank.com busey.com academybank.com arvest.com enterprisebank.com
+equitybank.com centralbank.net nbkc.com securitybankkc.com capfed.com intrustbank.com lead.bank greatsouthernbank.com
+firstcitizens.com pnfp.com synovus.com atlanticunionbank.com ucbi.com htb.com localfirstbank.com townebank.com amerisbank.com
+dogwoodstatebank.com liveoakbank.com citizensbank.com
+""".split()
+ATS = re.compile(r"[\w.-]*(?:myworkdayjobs\.com|myworkdaysite\.com|greenhouse\.io|lever\.co|workable\.com|breezy\.hr|bamboohr\.com|paylocity\.com|icims\.com|"
+                 r"ultipro\.com|ukg\.net|workforcenow\.adp\.com|recruiting\.adp\.com|myjobs\.adp\.com|dayforcehcm\.com|successfactors\.com|taleo\.net|oraclecloud\.com|jobvite\.com|smartrecruiters\.com|"
+                 r"paycomonline\.net|applicantpro\.com|applytojob\.com|ashbyhq\.com|rippling\.com|isolvedhire\.com|tal\.net|recruitee\.com|csod\.com|avature\.net|phenompeople\.com|jobs\.net|teamtailor\.com|clearcompany\.com|silkroad\.com|pinpointhq\.com)[^\s\"'<>\\)]*", re.I)
+CITY = re.compile(r"\b(Dallas|Plano|Fort Worth|Houston|Kansas City|Overland Park|Leawood|Charlotte|Little Rock)\b")
+MAIL = re.compile(r"\b(?:info|contact|careers|hr|jobs|recruiting|recruitment|inquiries|admin|office|hello|resumes?|humanresources|talent)@[\w.-]+\.\w+", re.I)
 
 
-def wd(tenant, nums=(1, 5), sites=(), host=None):
-    sites = list(sites) + GENERIC
-    return [("workday", f"{host or f'{tenant}.wd{n}.myworkdayjobs.com'}|{tenant}|{s}") for n in nums for s in sites]
+def get(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
+        return r.geturl(), r.read(1500000).decode("utf-8", "replace")
 
 
-def gh(*slugs):
-    return [("greenhouse", s) for s in slugs]
-
-
-def lever(*slugs):
-    return [("lever", s) for s in slugs]
-
-
-def ashby(*slugs):
-    return [("ashby", s) for s in slugs]
-
-
-def sr(*ids):
-    return [("smartrecruiters", s) for s in ids]
-
-
-def small(*slugs):
-    """Small firm: try the boards that small firms use, under each slug guess."""
-    return gh(*slugs) + lever(*slugs) + ashby(*slugs)
-
-
-WORKDAY_PAUSE = 4.0
-
-
-def wds(tenant, nums, sites):
-    """Workday guesses on its second address, wdN.myworkdaysite.com, then the usual one."""
-    out = []
-    for n in nums:
-        for site in sites:
-            out.append(("workday", f"wd{n}.myworkdaysite.com|{tenant}|{site}"))
-            out.append(("workday", f"{tenant}.wd{n}.myworkdayjobs.com|{tenant}|{site}"))
+def scout(site):
+    out = {"site": site}
+    text = base = None
+    for u in (f"https://www.{site}", f"https://{site}"):
+        try:
+            base, text = get(u)
+            break
+        except Exception as e:
+            out["error"] = str(e)[:80]
+    if text is None:
+        return out
+    out.pop("error", None)
+    out["url"] = base
+    t = re.search(r"<title[^>]*>(.*?)</title>", text, re.S | re.I)
+    out["title"] = html.unescape(t.group(1)).strip()[:90] if t else ""
+    links = {}
+    for h in re.findall(r"href=[\"']([^\"'#]+)", text):
+        full = urllib.parse.urljoin(base, html.unescape(h))
+        if full.startswith("http") and re.search(r"career|join|jobs|work-with|contact|location|offices|opportunit", full, re.I) and not re.search(r"\.(css|js|png|jpg|svg)", full):
+            links.setdefault(full, 0)
+    order = sorted(links, key=lambda x: (0 if re.search("career|jobs|join", x, re.I) else 1, len(x)))
+    career = [x for x in order if re.search("career|jobs|join|opportunit", x, re.I)][:3]
+    place = [x for x in order if re.search("contact|location|office", x, re.I)][:2]
+    blob = text
+    pages = []
+    for u in career + place:
+        try:
+            f, b = get(u)
+            blob += b
+            pages.append(f)
+        except Exception as e:
+            pages.append(f"{u} !{str(e)[:30]}")
+    out["pages"] = pages
+    out["ats"] = sorted({html.unescape(a)[:130] for a in ATS.findall(blob)} if not ATS.groups else {html.unescape(m.group(0))[:130] for m in ATS.finditer(blob)})[:8]
+    plain = re.sub(r"<[^>]+>", " ", blob)
+    out["cities"] = sorted(set(CITY.findall(plain)))
+    out["mail"] = sorted({m.group(0).lower() for m in MAIL.finditer(blob)})[:4]
     return out
 
 
-# Round 5 (December 2026): my three cities (Chicago, Charlotte, Atlanta) and the fields beyond
-# banking: valuation advisory, Big 4 deal advisory, turnaround and restructuring advisory, and
-# commercial banking credit programs. Round 4 found D.A. Davidson, FT Partners, Fifth Third and M&T.
-# A Workday guess may carry a fourth part, a search term ("host|tenant|site|term").
-CONTROLS = {
-    "keybank": wds("keybank", [5], ["External_Career_Site"]),
-}
-
-CANDIDATES = {
-    # Big 4 and large accounting firms' deal advisory practices
-    "pwc": wds("pwc", [3, 1], ["US_Entry_Level_Careers", "Global_Experienced_Careers", "US_Experienced_Careers"]),
-    "kpmg": wds("kpmg", [1, 5], ["KPMG_Careers", "KPMGUS", "US_Careers"]) + small("kpmg", "kpmgus"),
-    "ey": wds("ey", [1, 3, 5], ["EY_Careers", "EY", "ey_careers"]) + small("ey"),
-    "bdo": wds("bdo", [1, 5], ["BDO_USA", "BDOUSA", "BDO"]) + wds("bdousa", [1, 5], ["BDO_USA", "BDO"]),
-    "crowe": wds("crowe", [1, 5], ["Crowe", "Crowe_Careers"]) + small("crowe"),
-    "forvismazars": wds("forvismazars", [1, 5], ["FORVISMazars", "forvismazars"]) + wds("forvis", [1, 5], ["FORVIS"]),
-    "cherrybekaert": wds("cherrybekaert", [1, 5], ["CherryBekaert", "CB"]) + small("cherrybekaert"),
-    "plantemoran": wds("plantemoran", [1, 5], ["PlanteMoran", "Plante_Moran"]) + small("plantemoran"),
-    # Turnaround and restructuring advisory
-    "ankura": small("ankura", "ankuraconsulting") + wds("ankura", [1, 5], ["Ankura", "Careers"]),
-    "brg": small("thinkbrg", "berkeleyresearchgroup", "brg") + wds("thinkbrg", [1, 5], ["BRG"]),
-    "portagepoint": small("portagepoint", "portagepointpartners"),
-    "riveron": small("riveron", "riveronconsulting") + wds("riveron", [1, 5], ["Riveron"]),
-    "hilco": small("hilco", "hilcoglobal") + wds("hilco", [1, 5], ["Hilco", "HilcoGlobal"]),
-    "solic": small("soliccapital", "solic"),
-    "guidehouse": wds("guidehouse", [1, 5], ["External", "Guidehouse"]),
-    # Valuation advisory
-    "kroll": wds("kroll", [1, 5], ["Kroll", "KrollCareers", "kroll_careers"]) + small("kroll"),
-    "marshallstevens": small("marshallstevens", "marshallandstevens"),
-    # Commercial banking credit programs (Charlotte and Atlanta banks)
-    "capstone": [("workday", "wd12.myworkdaysite.com|huntington|HNBcareers|Capstone")],
-    "synovus": wds("synovus", [1, 5], ["Synovus", "SynovusCareers", "External"]),
-    "firsthorizon": wds("firsthorizon", [1, 5], ["FirstHorizon", "FHN", "External"]),
-    "ally": wds("ally", [1, 5], ["Ally_Careers", "Ally", "External"]),
-    "firstcitizens": wds("firstcitizens", [1, 5, 12], ["FCB", "FirstCitizens", "First_Citizens", "External"]),
-    "wintrust": wds("wintrust", [1, 5], ["Wintrust", "WintrustCareers", "External"]),
-    "oldnational": wds("oldnational", [1, 5], ["ONB", "OldNational", "External"]),
-    "pinnacle": wds("pnfp", [1, 5], ["PNFP", "Pinnacle", "External"]),
-}
-
-
-def get_json(url, body=None):
-    headers = dict(HEADERS)
-    data = None
-    if body is not None:
-        data = json.dumps(body).encode()
-        headers["Content-Type"] = "application/json"
-    req = urllib.request.Request(url, data=data, headers=headers)
-    try:
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            return json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        retry = exc.headers.get("Retry-After") if exc.headers else None
-        raise RuntimeError(f"HTTP {exc.code}{f' retry-after={retry}' if retry else ''}: {exc.read()[:100]!r}") from None
-
-
-def probe(ats, target):
-    """Return (count, sample title)."""
-    if ats == "greenhouse":
-        jobs = get_json(f"https://boards-api.greenhouse.io/v1/boards/{target}/jobs").get("jobs", [])
-        return len(jobs), jobs[0]["title"] if jobs else ""
-    if ats == "lever":
-        jobs = get_json(f"https://api.lever.co/v0/postings/{target}?mode=json")
-        return len(jobs), jobs[0]["text"] if jobs else ""
-    if ats == "ashby":
-        jobs = get_json(f"https://api.ashbyhq.com/posting-api/job-board/{target}").get("jobs", [])
-        return len(jobs), jobs[0]["title"] if jobs else ""
-    if ats == "smartrecruiters":
-        d = get_json(f"https://api.smartrecruiters.com/v1/companies/{target}/postings?limit=1")
-        c = d.get("content", [])
-        return d.get("totalFound"), c[0]["name"] if c else ""
-    if ats == "workday":
-        host, tenant, site, *term = target.split("|")
-        d = get_json(f"https://{host}/wday/cxs/{tenant}/{site}/jobs",
-                     {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": term[0] if term else ""})
-        p = d.get("jobPostings", [])
-        return d.get("total"), " / ".join(x.get("title", "") for x in p[:5]) if term else (p[0].get("title", "") if p else "")
-    raise ValueError(ats)
-
-
-def probe_candidate(item, workday):
-    """Try the candidate's variants of one kind (Workday or not). Returns a result or None."""
-    name, variants = item
-    errors = []
-    for ats, target in variants:
-        if (ats == "workday") != workday:
-            continue
-        try:
-            count, sample = probe(ats, target)
-            if count:
-                return {"name": name, "ok": True, "ats": ats, "target": target, "count": count, "sample": sample}
-            errors.append(f"{ats}:{target} -> empty")
-        except Exception as exc:
-            errors.append(f"{ats}:{target} -> {str(exc)[:110]}")
-        finally:
-            if ats == "workday":
-                time.sleep(WORKDAY_PAUSE)
-    return {"name": name, "ok": False, "ats": None, "target": None, "count": 0, "errors": errors}
-
-
-def main():
-    items = list(CONTROLS.items()) + list(CANDIDATES.items())
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        other = dict(zip([n for n, _ in items], pool.map(lambda it: probe_candidate(it, False), items)))
-    results = []
-    for item in items:  # Workday: one request at a time
-        name = item[0]
-        r = other[name]
-        if not r["ok"]:
-            w = probe_candidate(item, True)
-            if w["ok"]:
-                r = w
-            else:
-                r["errors"] = w["errors"][:8] + r["errors"][:4]
-        results.append(r)
-        print(f"{'OK  ' if r['ok'] else 'FAIL'} {name:24} {r['ats'] or '':16} {r['count']}  "
-              f"{r['target'] or (r.get('errors') or [''])[0][:100]}", flush=True)
-    Path("tools/probe_results.json").write_text(json.dumps(results, indent=2) + "\n")
-
-
 if __name__ == "__main__":
-    main()
+    with cf.ThreadPoolExecutor(10) as ex:
+        for r in ex.map(scout, SITES):
+            print("SCOUT " + json.dumps(r), flush=True)
