@@ -21,10 +21,7 @@ loadData().then(({ rows, lastDay }) => {
     const where = $("region").value;
     return where === "any" || (where === "mine" ? r.my_city !== "" : r.cities.includes(where));
   };
-  // "ib_all": every kind of investment banking (M&A, coverage, capital markets, restructuring, valuation).
-  const IB_ALL = ["banking", "restructuring", "valuation"];
-  const inField = r => (!$("field").value
-      || ($("field").value === "ib_all" ? IB_ALL.some(f => r.field_list.includes(f)) : r.field_list.includes($("field").value)))
+  const inField = r => (!$("field").value || r.field_list.includes($("field").value))
     && (!$("tier").value || r.tier === $("tier").value);
   const inView = r => inRegion(r) && (state.view === "all" || (state.view === "role" && r.in_role) || (state.view === "starred" && starred.has(r.posting_id)));
 
@@ -43,8 +40,8 @@ loadData().then(({ rows, lastDay }) => {
       && (!employer || r.employer === employer)
       && (!location || r.location === location)
       && r.days_open >= lo && r.days_open <= hi);
-    const dir = $("sort").value === "new" ? -1 : 1;
-    list.sort((a, b) => dir * a.first_seen.localeCompare(b.first_seen) || a.employer.localeCompare(b.employer) || a.title.localeCompare(b.title));
+    const best = $("sort").value === "best", dir = $("sort").value === "old" ? 1 : -1;
+    list.sort((a, b) => (best ? matchPoints(b, lastDay) - matchPoints(a, lastDay) : 0) || dir * a.first_seen.localeCompare(b.first_seen) || a.employer.localeCompare(b.employer) || a.title.localeCompare(b.title));
 
     $("resultline").textContent = `${plural(list.length, "open posting")} match.`;
     $("list").innerHTML = list.length
@@ -54,7 +51,7 @@ loadData().then(({ rows, lastDay }) => {
           note: r.first_run ? `open since before ${fmtDay(r.first_seen)}`
             : r.days_open === 0 ? `new in the latest run` : `first seen ${fmtDay(r.first_seen)}, ${plural(r.days_open, "day")} open`,
         })).join("")
-      : `<li class="plain"><span></span><span class="muted">${state.view === "starred" ? "Your shortlist is empty. Star a posting to save it here, then mark it Applied, Interviewing or Rejected." : "No open postings match. Most first-year analyst seats open off-cycle, a few at a time; try Where: Anywhere, clear a filter, or see Check by hand."}</span></li>`;
+      : `<li class="plain"><span></span><span class="muted">${state.view === "starred" ? "Your shortlist is empty. Star a posting to save it here, then mark it Applied, Interviewing or Rejected." : "No open postings match. Try Where: Anywhere, clear a filter, or email a firm from Firms to email."}</span></li>`;
     $("list").classList.toggle("role-only", state.view === "role");   // every card is in my fields here
     $("more").hidden = list.length <= state.limit;
     $("more").textContent = `Show more (${(list.length - state.limit).toLocaleString()} left)`;
@@ -71,11 +68,13 @@ loadData().then(({ rows, lastDay }) => {
   $("show-starred").onclick = () => setView("starred");
   $("region").innerHTML = `<option value="mine">My ${MY_CITIES.length} cities</option>` +
     MY_CITIES.map(c => `<option value="${c}">${c}</option>`).join("") + `<option value="any">Anywhere</option>`;
-  $("field").innerHTML = `<option value="">All my fields</option><option value="ib_all">IB, all types</option>` +
+  $("field").innerHTML = `<option value="">Both my fields</option>` +
     Object.entries(FIELD_LABELS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
   $("tier").innerHTML = `<option value="">Any size</option>` +
     Object.entries(TIER_LABELS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
-  // Opens on all my fields, every bank size, in my three cities.
+  const asked = new URLSearchParams(location.search).get("where");   // from a city plaque on Today
+  if (MY_CITIES.includes(asked)) $("region").value = asked;
+  // Opens on all my fields, every bank size, in my four cities.
   $("region").addEventListener("input", () => { state.limit = 100; refreshOptions(); render(); });
   for (const id of ["q", "field", "tier", "employer", "location", "days", "sort"])
     $(id).addEventListener("input", () => { state.limit = 100; render(); });

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Browse · Job Watcher</title>
-<meta name="description" content="Daily tracker of entry-level investment banking, valuation, Big 4 deal advisory, restructuring and commercial banking credit roles in Chicago, Charlotte and Atlanta.">
+<title>Jobs · Job Watcher</title>
+<meta name="description" content="Daily tracker of entry-level investment banking and commercial banking roles in Dallas, Kansas City, Houston and Charlotte.">
 <meta name="theme-color" content="#0b0b0d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -13,8 +13,8 @@
 </head>
 <body>
 <main>
-  <h1>Browse open postings</h1>
-  <p class="lede">Every posting still open at the last run, starting with my fields in Chicago, Charlotte and Atlanta: middle-market and boutique investment banking, valuation and Big 4 deal advisory, restructuring, and commercial banking credit. Use Field and Bank size to narrow it. Firms whose boards can't be read are on <a href="check.html">Check by hand</a>. Star a posting to save it to your shortlist, then track it as Applied, Interviewing or Rejected.</p>
+  <h1>Open jobs</h1>
+  <p class="lede">Entry-level investment banking and commercial banking openings in Dallas, Kansas City, Houston and Charlotte, best match first. Star a posting to save it, then mark it Applied, Interviewing or Rejected.</p>
   <div class="switch" role="group" aria-label="Which postings to show">
     <button type="button" id="show-role" aria-pressed="true">My fields</button>
     <button type="button" id="show-all" aria-pressed="false">All postings</button>
@@ -22,18 +22,18 @@
   </div>
   <section class="panel">
     <div class="filters">
-      <label class="gate">Search<span class="gate-frame"><input type="search" id="q" placeholder="Search titles: investment banking analyst, valuation, transaction services, credit analyst…"></span></label>
+      <label class="gate">Search<span class="gate-frame"><input type="search" id="q" placeholder="Search titles: investment banking analyst, credit analyst, commercial real estate…"></span></label>
       <label>Where<select id="region"></select></label>
       <label>Field<select id="field"></select></label>
-      <label>Bank size<select id="tier"></select></label>
+      <label>Firm size<select id="tier"></select></label>
       <label>Employer<select id="employer"></select></label>
       <label>Location<select id="location"></select></label>
       <label>Days open<select id="days">
         <option value="">Any</option><option value="0-1">Today or yesterday</option>
         <option value="0-3">3 days or less</option><option value="0-7">7 days or less</option>
         <option value="8-9999">More than 7 days</option></select></label>
-      <label>Sort by first seen<select id="sort">
-        <option value="new">Newest first</option><option value="old">Oldest first</option></select></label>
+      <label>Sort<select id="sort">
+        <option value="best">Best match first</option><option value="new">Newest first</option><option value="old">Oldest first</option></select></label>
     </div>
     <p class="resultline" id="resultline"></p>
   </section>

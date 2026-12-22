@@ -28,10 +28,10 @@ def history(raw):
 
 
 def make_three_days(raw):
-    write_day(raw, "2026-11-10", {"alpha": board((1, "Investment Analyst"), (2, "Engineer"))})
+    write_day(raw, "2026-11-10", {"alpha": board((1, "Credit Analyst"), (2, "Engineer"))})
     write_day(raw, "2026-11-11", {"alpha": board((2, "Engineer"), (3, "Designer")),
-                                  "beta": board((9, "Restructuring Associate"))})
-    write_day(raw, "2026-11-12", {"alpha": board((1, "Investment Analyst"), (3, "Designer"))}, failed=["beta"])
+                                  "beta": board((9, "Corporate Banking Associate"))})
+    write_day(raw, "2026-11-12", {"alpha": board((1, "Credit Analyst"), (3, "Designer"))}, failed=["beta"])
 
 
 def test_first_seen_last_seen_and_first_run(tmp_path):
@@ -76,7 +76,7 @@ def test_rows_sorted_and_in_role_marked(tmp_path):
     marks = {r["posting_id"]: r["in_role"] for r in rows}
     assert marks == {"alpha:1": "true", "alpha:2": "false", "alpha:3": "false", "beta:9": "true"}
     tags = {r["posting_id"]: r["fields"] for r in rows}
-    assert tags == {"alpha:1": "private_equity", "alpha:2": "", "alpha:3": "", "beta:9": "restructuring"}
+    assert tags == {"alpha:1": "commercial", "alpha:2": "", "alpha:3": "", "beta:9": "commercial"}
 
 
 def test_build_is_reproducible(tmp_path):

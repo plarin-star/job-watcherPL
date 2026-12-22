@@ -170,3 +170,64 @@ def test_convert_drops_duplicates_and_missing_ids():
     ]}
     rows = convert(raw, src("greenhouse", slug="acme"), DAY)
     assert [r["posting_id"] for r in rows] == ["acme:1"]
+
+
+def test_workable():
+    raw = {"name": "Acme", "jobs": [{
+        "title": "Investment Banking Analyst", "shortcode": "ABC123", "department": "Investment Banking",
+        "url": "https://apply.workable.com/j/ABC123", "published_on": "2026-11-05",
+        "country": "United States", "city": "Dallas", "state": "Texas",
+    }]}
+    row = convert(raw, src("workable", slug="acme"), DAY)[0]
+    assert row["posting_id"] == "acme:ABC123" and row["location"] == "Dallas, Texas, United States"
+    assert row["posted_date"] == "2026-11-05" and row["url"] == "https://apply.workable.com/j/ABC123"
+
+
+def test_breezy():
+    raw = [{"id": "p1", "name": "Analyst", "published_date": "2026-11-05T10:00:00.000Z",
+            "url": "https://acme.breezy.hr/p/p1", "location": {"name": "Kansas City, MO"}, "department": "M&A"}]
+    row = convert(raw, src("breezy", slug="acme"), DAY)[0]
+    assert row["title"] == "Analyst" and row["location"] == "Kansas City, MO"
+    assert row["posted_date"] == "2026-11-05"
+
+
+def test_ultipro():
+    raw = {"opportunities": [{
+        "Id": "g-1", "Title": "Analyst", "JobCategoryName": "Lending", "PostedDate": "2026-11-05T10:00:00Z",
+        "Locations": [{"Address": {"City": "Dallas", "State": {"Code": "TX"}}}, {"Address": {"City": "Houston", "State": {"Code": "TX"}}}],
+    }]}
+    row = convert(raw, src("ultipro", host="recruiting2.ultipro.com", company="ACM", board="b"), DAY)[0]
+    assert row["location"] == "Dallas, TX; Houston, TX" and row["department"] == "Lending"
+    assert row["url"].endswith("/ACM/JobBoard/b/OpportunityDetail?opportunityId=g-1")
+
+
+def test_adp():
+    raw = {"jobRequisitions": [{
+        "itemID": "9_1", "requisitionTitle": "Credit Analyst I", "postingDate": "2026-11-05T08:04Z", "externalJobID": "77",
+        "requisitionLocations": [{"address": {"cityName": "Houston", "countrySubdivisionLevel1": {"codeValue": "TX"}}}],
+    }]}
+    row = convert(raw, src("adp", cid="c", cc_id="d"), DAY)[0]
+    assert row["location"] == "Houston, TX" and row["posted_date"] == "2026-11-05"
+    assert row["url"].endswith("&jobId=77")
+
+
+def test_paylocity():
+    raw = {"Jobs": [{"JobId": 5, "JobTitle": "Credit Analyst", "PublishedDate": "2026-11-05T10:00:00-06:00",
+                     "JobLocation": {"City": "Olathe", "State": "KS"}}]}
+    row = convert(raw, src("paylocity", board="b"), DAY)[0]
+    assert row["location"] == "Olathe, KS" and row["url"].endswith("/Details/5")
+
+
+def test_phenom():
+    raw = {"jobs": [{"jobId": "38846", "title": "Credit Analyst", "postedDate": "2026-11-05T00:00:00.000+0000",
+                     "cityState": "Kansas City, Missouri", "multi_location": ["Kansas City, Missouri, 64105"]}]}
+    row = convert(raw, src("phenom", host="careers.acme.com"), DAY)[0]
+    assert row["location"] == "Kansas City, Missouri" and row["url"] == "https://careers.acme.com/us/en/job/38846"
+
+
+def test_successfactors():
+    raw = {"items": [{"title": "Underwriter II (Commercial) (Plano, TX, US, 75023)",
+                      "link": "https://jobs.acme.com/job/Plano-Underwriter/123/", "pubDate": "Thu, 05 Nov 2026 8:00:00 GMT"}]}
+    row = convert(raw, src("successfactors", host="jobs.acme.com"), DAY)[0]
+    assert row["title"] == "Underwriter II (Commercial)" and row["location"] == "Plano, TX, US, 75023"
+    assert row["source_id"] == "123" and row["posted_date"] == "2026-11-05"

@@ -3,17 +3,16 @@
 [![Tests](https://github.com/plarin-star/job-watcherPL/actions/workflows/tests.yml/badge.svg)](https://github.com/plarin-star/job-watcherPL/actions/workflows/tests.yml)
 [![Daily run](https://github.com/plarin-star/job-watcherPL/actions/workflows/daily.yml/badge.svg)](https://github.com/plarin-star/job-watcherPL/actions/workflows/daily.yml)
 
-My personal job watcher for **entry-level roles in Chicago, Charlotte and Atlanta** in five
-fields: **middle-market and boutique investment banking, valuation advisory, Big 4 and accounting
-firm deal advisory, turnaround and restructuring advisory, and commercial banking credit
-programs** (private equity and private credit stay tracked too). Every day, on its own, it pulls
-the open positions at 35 employers, compares them with the day before, records what is new and
-what is gone, and publishes the result. Firms whose job boards a program can't read are listed on
-the site's **Check by hand** page (from `data/manual_firms.json`), with the resume to send.
+My personal job watcher for **entry-level investment banking and commercial banking roles in
+Dallas, Kansas City, Houston and Charlotte**, with middle-market firms and small banks ahead of the
+national ones. Every day, on its own, it pulls the open positions at 50 employers, compares them
+with the day before, records what is new and what is gone, and publishes the result. The site also
+has a list of 120 firms to email or apply to (`data/firms.json`), whether or not a program can
+read their job boards.
 
 It started as my Financial Data Analytics course project (watching since 2026-11-10), was
-retargeted for my own search in December 2026, and was narrowed to three cities and five fields
-on 2026-12-17.
+retargeted for my own search in December 2026, and moved to these four cities and two fields on
+2026-12-22.
 
 **Live site:** https://plarin-star.github.io/job-watcherPL/
 
@@ -54,46 +53,61 @@ pip install -r requirements-dev.txt && python -m pytest   # run the tests
 
 ## Sources
 
-28 employers, each read through the JSON API of the applicant tracking system
-that hosts its job board, with no login.
+50 employers, each read from the applicant tracking system that hosts its job board, with no
+login. `watcher/sources.py` is the list the pipeline uses.
 
-| Employer | Source name | Applicant tracking system | Why it is here |
+| Employer | Source name | Applicant tracking system | Tier |
 |---|---|---|---|
-| AlixPartners | `alixpartners` | Greenhouse | Restructuring |
-| Houlihan Lokey | `houlihanlokey` | Workday (campus board) | Restructuring, valuation, banking |
-| RSM US | `rsm` | Workday | Valuation and transaction advisory |
-| Deloitte | `deloitte` | SmartRecruiters | Valuation and transaction advisory |
-| William Blair | `williamblair` | Greenhouse | Middle-market banking (Chicago) |
-| Lincoln International | `lincolninternational` | Greenhouse | Banking, restructuring, valuations (Chicago) |
-| Baird | `baird` | Workday | Middle-market banking (Chicago, Milwaukee) |
-| Raymond James | `raymondjames` | Workday | Banking, including restructuring |
-| KeyBanc Capital Markets | `keybank` | Workday | Middle-market banking (Cleveland) |
-| Harris Williams (PNC) | `harriswilliams` | Workday (PNC's board, search term `M&A`) | Middle-market M&A (Richmond) |
-| Regions | `regions` | Workday | Regional bank capital markets and corporate banking (Atlanta) |
-| B. Riley Securities | `briley` | Greenhouse | Boutique banking (Los Angeles) |
-| D.A. Davidson | `dadavidson` | Lever | Middle-market banking (industry groups, ECM) |
-| FT Partners | `ftpartners` | Greenhouse | Fintech boutique (San Francisco) |
-| PwC | `pwc` | Workday (US entry-level board) | Big 4 deal advisory |
-| Ankura | `ankura` | Workday | Turnaround and restructuring |
-| Portage Point Partners | `portagepoint` | Lever | Restructuring (Chicago) |
-| Riveron | `riveron` | Ashby | Transaction and accounting advisory (Chicago) |
-| Capstone Partners (Huntington) | `capstone` | Workday (Huntington's board, search term `Capstone`) | Middle-market M&A |
-| Ally | `ally` | Workday | Corporate finance lending (Charlotte) |
-| Northern Trust | `northerntrust` | Workday | Credit (Chicago) |
-| Fifth Third | `fifththird` | Workday | Regional bank capital markets (Chicago, Charlotte, Atlanta) |
-| M&T Bank | `mtb` | Workday | Regional bank capital markets and commercial banking (Philadelphia) |
-| RBC Capital Markets | `rbccm` | Workday | Investment banking (Minneapolis, Chicago, San Francisco) |
-| Barings | `barings` | Workday | Private credit (Charlotte, Chicago) |
-| Audax Group | `audax` | Greenhouse | Private equity and private credit |
-| BMO | `bmo` | Workday | Commercial and corporate banking (Chicago, Milwaukee) |
-| Huntington | `huntington` | Workday | Credit analyst program (Columbus, Chicago, Pittsburgh) |
-| PNC | `pnc` | Workday | Commercial banking (Pittsburgh) |
-| U.S. Bank | `usbank` | Workday | Commercial banking (Minneapolis) |
-| Truist | `truist` | Workday | Commercial banking (Charlotte) |
-| Wells Fargo | `wellsfargo` | Workday | Commercial banking (Charlotte) |
-| Bank of America | `bankofamerica` | Workday | Commercial banking (Charlotte) |
-| Capital One | `capitalone` | Workday (search term `analyst`) | Commercial banking (Richmond) |
-| JPMorgan Chase | `jpmorgan` | Oracle Recruiting Cloud | Commercial lending (Columbus, Chicago) |
+| Bridgepoint Investment Banking | `bridgepoint` | Workable | mid |
+| Stephens | `stephens` | UKG | mid |
+| Fireclay Partners | `fireclay` | Breezy | mid |
+| Texas Capital | `texascapital` | Workday | mid |
+| Piper Sandler | `pipersandler` | Workday | mid |
+| Stout | `stout` | Workday | mid |
+| Houlihan Lokey | `houlihanlokey` | Workday | mid |
+| William Blair | `williamblair` | Greenhouse | mid |
+| Lincoln International | `lincolninternational` | Greenhouse | mid |
+| Baird | `baird` | Workday | mid |
+| Raymond James | `raymondjames` | Workday | mid |
+| D.A. Davidson | `dadavidson` | Lever | mid |
+| Capstone Partners (Huntington) | `capstone` | Workday (search terms) | mid |
+| Harris Williams (PNC) | `harriswilliams` | Workday (search terms) | mid |
+| B. Riley Securities | `briley` | Greenhouse | mid |
+| Deloitte | `deloitte` | SmartRecruiters | large |
+| Moelis & Company | `moelis` | Workday | large |
+| Lazard | `lazard` | Oracle Recruiting Cloud | large |
+| UMB Bank | `umb` | Workday | mid |
+| Commerce Bank | `commerce` | Phenom | mid |
+| FNBO | `fnbo` | Workday | mid |
+| INTRUST Bank | `intrust` | Paylocity | mid |
+| Security Bank of Kansas City | `securitybankkc` | Paylocity | mid |
+| nbkc bank | `nbkc` | ADP | mid |
+| Simmons Bank | `simmons` | Workday | mid |
+| Happy State Bank (Centennial) | `happystate` | UKG | mid |
+| Susser Bank | `susser` | UKG | mid |
+| Third Coast Bank | `thirdcoast` | ADP | mid |
+| Prosperity Bank | `prosperity` | ADP | mid |
+| Sunflower Bank | `sunflower` | Paylocity | mid |
+| Frost Bank | `frost` | Phenom | mid |
+| BOK Financial | `bokf` | SuccessFactors (search terms) | mid |
+| SouthState Bank | `southstate` | Phenom | mid |
+| Pinnacle / Synovus | `pinnacle` | Phenom | mid |
+| First Horizon | `firsthorizon` | Oracle Recruiting Cloud | mid |
+| TowneBank | `townebank` | UKG | mid |
+| Regions | `regions` | Workday | mid |
+| Fifth Third | `fifththird` | Workday | mid |
+| Huntington | `huntington` | Workday | mid |
+| KeyBank | `keybank` | Workday | mid |
+| Truist | `truist` | Workday | mid |
+| PNC | `pnc` | Workday | large |
+| RBC Capital Markets | `rbccm` | Workday | large |
+| BMO | `bmo` | Workday | large |
+| U.S. Bank | `usbank` | Workday | large |
+| Wells Fargo | `wellsfargo` | Workday | large |
+| Bank of America | `bankofamerica` | Workday | large |
+| Capital One | `capitalone` | Workday (search terms) | large |
+| Ally | `ally` | Workday | large |
+| JPMorgan Chase | `jpmorgan` | Oracle Recruiting Cloud (search terms) | large |
 
 **Workday.** From GitHub's servers, Workday's usual address (`tenant.wdN.myworkdayjobs.com`) started
 answering HTTP 429 (too many requests) to nearly every request in December 2026, even one request at
@@ -102,53 +116,38 @@ Workday board there first and falls back to the usual address. Workday boards ar
 time with a one-second pause between requests, and a 429 waits 20, 60 and then 120 seconds before
 the source is given up for the day.
 
-**Search term.** JPMorgan Chase's board returns more than 5,000 postings (about 7,000), and
-Capital One's is over Workday's 2,000-result cap, so both are requested with the search term
-**`analyst`**. Harris Williams posts on PNC's board, which is also over the cap, so it has its own
-source that searches PNC's board for **`M&A`**. Every other board is requested in full.
+**Search term.** Boards that are too large to read in full are searched instead: JPMorgan Chase and
+Capital One for `analyst`, and BOK Financial for a short list of terms. Harris Williams posts on
+PNC's board (searched for `M&A`) and Capstone Partners on Huntington's (searched for `Capstone`).
 
-**Tier.** Every source is tagged `mid` (middle-market and boutique banks, regional banks' capital
-markets arms and advisory firms) or `large` (Deloitte, RBC, BMO, U.S. Bank, Wells Fargo, Bank of
-America, Capital One, JPMorgan Chase) in `watcher/sources.py`. The Browse page opens on investment
-banking at `mid` firms in my cities, and its Bank size filter shows the rest.
+**Tier.** Every source is tagged `mid` (middle-market and boutique banks, regional and small banks)
+or `large` (national banks) in `watcher/sources.py`. The site ranks `mid` first.
 
-**Not on the list.** The boutiques and small private equity firms in my career guide (for example
-Fennebresque, BlackArch, GTCR, Madison Dearborn, Wind Point, Ridgemont, LLR) have no job board a
-program can read, and neither do Piper Sandler, Stifel (iCIMS), Janney, Craig-Hallum, Brown Gibbons
-Lang, Capstone, Mesirow, Moelis, Evercore, Lazard, Jefferies, Guggenheim, Stephens, Stout, Northland,
-Lake Street, Cleary Gull, Livingstone, DC Advisory, TM Capital, Davenport, Wedbush, Roth and
-Canaccord. FTI Consulting, Huron, Kroll, Citizens, Comerica, First Citizens and Synovus did not
-answer at any address tried. `tools/probe_results.json` has the latest check.
+**Firms to email.** Most boutiques have no job board a program can read, or only hire through their
+inbox. They are in `data/firms.json` with their cities, the role to look for, a link and a general
+inbox where the firm publishes one. `watched` marks the ones the daily run also reads.
 
-Removed sources (the 25 firms of the course version) keep their raw files in `data/raw/`; the build
+Removed sources keep their raw files in `data/raw/`; the build
 only reads the sources on the current list, so their postings leave the history.
 
 ## Title rule
 
 A posting is in my search when its title, matched on whole words and ignoring case:
 
-1. has a role word: `analyst`, `associate`, `consultant` or `underwriter`; **and**
+1. has a role word: `analyst`, `associate`, `underwriter` or `trainee`; **and**
 2. matches at least one field:
-   - **restructuring**: restructuring, turnaround, distressed, bankruptcy, special situations,
-     liability management, interim management
-   - **banking**: investment banking, IB, investment banker, M&A, industry coverage, public finance,
-     leveraged finance, private capital and placements, secondary and capital structure advisory, FIG, mergers, capital markets, ECM, DCM, corporate finance,
-     financial sponsors, corporate development, capital advisory, debt advisory, capital solutions
-   - **valuation**: valuation(s), financial advisory, transaction advisory, transaction services,
-     due diligence, fairness opinion, purchase price allocation, transaction opinions, board advisory
-   - **private equity**: private equity, buyout, growth equity, investment(s) analyst/associate
-   - **credit**: credit, underwriting, underwriter, lending, loan(s), commercial banking,
-     corporate banking, leveraged finance, private credit, direct lending, ABL, asset-backed finance; **and**
-3. has no seniority word: `senior`, `sr`, `principal`, `lead`, `manager`, `director`,
-   `vice president`, `vp`, `avp`, `head`, `chief`, `managing`, `partner`, `executive`; **and**
-4. is not an internship (`intern`, `internship`, `summer`, `co-op`) and not a numbered senior level
-   (the role word followed by III, IV, V, VI or 3 to 9; levels I and II count as entry); **and**
-5. has no excluded word: `advisor`, `adviser`, `sales`, `insurance`, `compliance`, `fraud`,
-   `crime(s)`, `sanctions`, `aml`, `kyc`, `mortgage`, `consumer lending`, `consumer banking`,
-   `consumer credit`, `card`, `collections`, `servicing`, `operations`, `processor`, `software`,
-   `engineer`, `developer`, `it`, `investor relations`, `wealth`, `personal`, `pwm`, `private wealth`, `controller(s)`,
-   `control`, `trader`, `trading`, `data`, `reporting`, `product`, `experienced associate`, `audit`,
-   `retail`.
+   - **banking**: investment banking, M&A, capital markets, corporate finance, industry coverage,
+     financial sponsors, leveraged finance, public finance, restructuring and similar teams
+   - **commercial**: commercial, corporate, middle market and business banking, commercial real
+     estate, credit, underwriting, lending, asset-based lending, SBA; **and**
+3. has no seniority word (`senior`, `manager`, `director`, `vice president` and so on); **and**
+4. is not an internship and not a numbered senior level (III and up; I and II count as entry); **and**
+5. has no excluded word (consumer, mortgage, wealth, compliance, operations, technology and similar;
+   the full list is `EXCLUDE` in the file).
+
+"Associate" alone counts for commercial banking only, because in investment banking it is the rung
+above analyst. Banks' training programs count without steps 1 and 3. A bare "Analyst" is matched on
+the posting's department.
 
 The rule lives in `watcher/title_rule.py`. It sets two columns: `in_role` (true or false) and
 `fields` (the matching fields, separated by `;`). Every posting a board returns is kept in the
@@ -156,10 +155,12 @@ history; the rule only sets these columns.
 
 ## My cities
 
-`watcher/cities.py` matches each posting's location to my three cities and their suburbs (for
-example Oak Brook for Chicago, Fort Mill for Charlotte, Alpharetta for Atlanta) and writes them to the `city` column, separated by `;`. For Workday postings listed as
+`watcher/cities.py` matches each posting's location to my four cities and their suburbs (for example
+Plano for Dallas, Overland Park for Kansas City, The Woodlands for Houston, Fort Mill for Charlotte)
+and writes them to the `city` column, separated by `;`. It checks the state, so Dallas, PA does not
+count. For Workday postings listed as
 "N Locations" in my fields, the fetcher reads the posting's own page to get every location, so a
-posting in New York and Chicago still counts for Chicago. The site opens on my cities and can show
+posting in New York and Dallas still counts for Dallas. The site opens on my cities and can show
 any one city or "Anywhere".
 
 ## Files
@@ -170,7 +171,7 @@ any one city or "Anywhere".
 | `watcher/fetch.py` | Calls every source, saves the raw files, records each source's result |
 | `watcher/normalize.py` | Converts each tracking system's JSON to the common columns |
 | `watcher/title_rule.py` | The title rule that sets `in_role` and `fields` |
-| `watcher/cities.py` | Matches each location to my three cities (the `city` column) |
+| `watcher/cities.py` | Matches each location to my four cities (the `city` column) |
 | `watcher/build.py` | Builds `data/history.csv` and `data/status.json` from the raw files |
 | `watcher/issue.py` | Opens or updates the day's GitHub Issue and closes the previous one |
 | `watcher/__init__.py` | Marks `watcher` as a Python package |
@@ -178,12 +179,15 @@ any one city or "Anywhere".
 | `data/raw/<date>/_run.json` | Run time and the result of every source for that day |
 | `data/history.csv` | One row per posting: fields, city, first seen, last seen, status, removed date |
 | `data/status.json` | The latest run: time, counts and source results |
-| `index.html`, `today.js` | Today page: last run, source status, counts, new and removed postings |
-| `browse.html`, `browse.js` | Browse page: open postings with a fields switch, city, field and bank size filters, search, sort, apply links, shortlist and application status |
+| `data/firms.json` | The firms to email or apply to, by city and field |
+| `index.html`, `today.js` | Today page: openings by city, what to apply to first, who to email today, new and removed postings |
+| `browse.html`, `browse.js` | Jobs page: open postings, best match first, with city, field and firm size filters, search, apply links, shortlist and application status |
+| `firms.html`, `firms.js` | Firms to email page, with Emailed and Checked buttons saved in the browser |
+| `check.html` | Sends the old "Check by hand" address to the firms page |
 | `market.html`, `market.js` | Market page: seven findings calculated in the browser from the history file |
 | `charts.js` | The SVG charts used on the Market page |
-| `app.js` | Shared navigation bar, data loading and helpers for all three pages |
-| `style.css` | One set of fonts and colors for all three pages |
+| `app.js` | Shared navigation bar, data loading and helpers for every page |
+| `style.css` | One set of fonts and colors for every page |
 | `manifest.webmanifest`, `sw.js`, `icons/` | Make the site installable and let it open offline with the last data it loaded |
 | `tests/test_normalize.py` | Tests the conversion of each source type to the common columns |
 | `tests/test_title_rule.py` | Tests the title rule and the field tags |

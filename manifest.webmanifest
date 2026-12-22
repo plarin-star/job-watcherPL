@@ -1,7 +1,7 @@
 {
   "name": "Job Watcher",
   "short_name": "Job Watcher",
-  "description": "Daily tracker of investment and banking analyst job postings at 25 firms.",
+  "description": "Daily tracker of entry-level investment banking and commercial banking roles in Dallas, Kansas City, Houston and Charlotte.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
