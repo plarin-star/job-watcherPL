@@ -33,7 +33,7 @@ equitybank.com centralbank.net nbkc.com securitybankkc.com capfed.com intrustban
 firstcitizens.com pnfp.com synovus.com atlanticunionbank.com ucbi.com htb.com localfirstbank.com townebank.com amerisbank.com
 dogwoodstatebank.com liveoakbank.com citizensbank.com
 """.split()
-ATS = re.compile(r"[\w.-]*(?:myworkdayjobs\.com|myworkdaysite\.com|greenhouse\.io|lever\.co|workable\.com|breezy\.hr|bamboohr\.com|paylocity\.com|icims\.com|"
+ATS = re.compile(r"(?<![\w.-])[\w.-]{1,60}(?:myworkdayjobs\.com|myworkdaysite\.com|greenhouse\.io|lever\.co|workable\.com|breezy\.hr|bamboohr\.com|paylocity\.com|icims\.com|"
                  r"ultipro\.com|ukg\.net|workforcenow\.adp\.com|recruiting\.adp\.com|myjobs\.adp\.com|dayforcehcm\.com|successfactors\.com|taleo\.net|oraclecloud\.com|jobvite\.com|smartrecruiters\.com|"
                  r"paycomonline\.net|applicantpro\.com|applytojob\.com|ashbyhq\.com|rippling\.com|isolvedhire\.com|tal\.net|recruitee\.com|csod\.com|avature\.net|phenompeople\.com|jobs\.net|teamtailor\.com|clearcompany\.com|silkroad\.com|pinpointhq\.com)[^\s\"'<>\\)]*", re.I)
 CITY = re.compile(r"\b(Dallas|Plano|Fort Worth|Houston|Kansas City|Overland Park|Leawood|Charlotte|Little Rock)\b")
@@ -41,8 +41,8 @@ MAIL = re.compile(r"\b(?:info|contact|careers|hr|jobs|recruiting|recruitment|inq
 
 
 def get(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
-        return r.geturl(), r.read(1500000).decode("utf-8", "replace")
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=10) as r:
+        return r.geturl(), r.read(600000).decode("utf-8", "replace")
 
 
 def scout(site):
@@ -78,7 +78,7 @@ def scout(site):
         except Exception as e:
             pages.append(f"{u} !{str(e)[:30]}")
     out["pages"] = pages
-    out["ats"] = sorted({html.unescape(a)[:130] for a in ATS.findall(blob)} if not ATS.groups else {html.unescape(m.group(0))[:130] for m in ATS.finditer(blob)})[:8]
+    out["ats"] = sorted({html.unescape(m.group(0))[:130] for m in ATS.finditer(blob)})[:8]
     plain = re.sub(r"<[^>]+>", " ", blob)
     out["cities"] = sorted(set(CITY.findall(plain)))
     out["mail"] = sorted({m.group(0).lower() for m in MAIL.finditer(blob)})[:4]
@@ -86,6 +86,6 @@ def scout(site):
 
 
 if __name__ == "__main__":
-    with cf.ThreadPoolExecutor(10) as ex:
+    with cf.ThreadPoolExecutor(24) as ex:
         for r in ex.map(scout, SITES):
             print("SCOUT " + json.dumps(r), flush=True)
