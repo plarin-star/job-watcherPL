@@ -85,7 +85,34 @@ def scout(site):
     return out
 
 
+BOARDS = {
+    "workable": ("https://apply.workable.com/api/v1/widget/accounts/{}", ["bridgepoint-investment-banking-1"]),
+    "breezy": ("https://{}.breezy.hr/json", ["fireclay-partners"]),
+}
+
+
+def peek(kind, url, slug):
+    try:
+        d = json.loads(get(url.format(slug))[1])
+        jobs = d["jobs"] if isinstance(d, dict) else d
+        return {"site": f"{kind}:{slug}", "url": "", "title": "", "ats": [], "cities": [], "mail": [], "pages": [json.dumps(jobs[:3])[:900]]}
+    except Exception as e:
+        return {"site": f"{kind}:{slug}", "error": str(e)[:80]}
+
+
 if __name__ == "__main__":
-    with cf.ThreadPoolExecutor(24) as ex:
-        for r in ex.map(scout, SITES):
-            print("SCOUT " + json.dumps(r), flush=True)
+    import os
+    ex = cf.ThreadPoolExecutor(32)
+    for kind, (u, slugs) in BOARDS.items():
+        for s in slugs:
+            print("SCOUT " + json.dumps(peek(kind, u, s)), flush=True)
+    jobs = {ex.submit(scout, s): s for s in SITES}
+    try:
+        for f in cf.as_completed(jobs, timeout=100):
+            print("SCOUT " + json.dumps(f.result()), flush=True)
+            jobs.pop(f)
+    except cf.TimeoutError:
+        pass
+    for s in jobs.values():
+        print("SCOUT " + json.dumps({"site": s, "error": "too slow"}), flush=True)
+    os._exit(0)
