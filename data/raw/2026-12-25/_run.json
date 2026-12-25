@@ -1,5 +1,5 @@
 {
-  "run_time": "2026-12-25T16:28:21Z",
+  "run_time": "2026-12-25T20:28:57Z",
   "date": "2026-12-25",
   "sources": [
     {
@@ -185,7 +185,7 @@
     {
       "name": "frost",
       "ok": true,
-      "count": 169,
+      "count": 172,
       "error": null
     },
     {
@@ -203,7 +203,7 @@
     {
       "name": "pinnacle",
       "ok": true,
-      "count": 157,
+      "count": 156,
       "error": null
     },
     {
@@ -239,7 +239,7 @@
     {
       "name": "keybank",
       "ok": true,
-      "count": 576,
+      "count": 575,
       "error": null
     },
     {
@@ -269,13 +269,13 @@
     {
       "name": "usbank",
       "ok": true,
-      "count": 1158,
+      "count": 1157,
       "error": null
     },
     {
       "name": "wellsfargo",
       "ok": true,
-      "count": 1415,
+      "count": 1413,
       "error": null
     },
     {

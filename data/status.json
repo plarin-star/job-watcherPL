@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-25T16:28:21Z",
+  "run_time": "2026-12-25T20:28:57Z",
   "first_run_date": "2026-11-10",
   "days_with_success": 46,
-  "open": 16571,
+  "open": 16569,
   "new_today": 16,
-  "removed_today": 255,
+  "removed_today": 257,
   "sources": [
     {
       "name": "bridgepoint",
@@ -159,7 +159,7 @@
     {
       "name": "frost",
       "ok": true,
-      "count": 169
+      "count": 172
     },
     {
       "name": "bokf",
@@ -174,7 +174,7 @@
     {
       "name": "pinnacle",
       "ok": true,
-      "count": 157
+      "count": 156
     },
     {
       "name": "firsthorizon",
@@ -204,7 +204,7 @@
     {
       "name": "keybank",
       "ok": true,
-      "count": 576
+      "count": 575
     },
     {
       "name": "truist",
@@ -229,12 +229,12 @@
     {
       "name": "usbank",
       "ok": true,
-      "count": 1158
+      "count": 1157
     },
     {
       "name": "wellsfargo",
       "ok": true,
-      "count": 1415
+      "count": 1413
     },
     {
       "name": "bankofamerica",
