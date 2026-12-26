@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-26T15:38:56Z",
+  "run_time": "2026-12-26T19:21:08Z",
   "first_run_date": "2026-11-10",
   "days_with_success": 47,
-  "open": 16434,
-  "new_today": 13,
-  "removed_today": 149,
+  "open": 16429,
+  "new_today": 14,
+  "removed_today": 155,
   "sources": [
     {
       "name": "bridgepoint",
@@ -214,7 +214,7 @@
     {
       "name": "pnc",
       "ok": true,
-      "count": 1997
+      "count": 2000
     },
     {
       "name": "rbccm",
@@ -234,12 +234,12 @@
     {
       "name": "wellsfargo",
       "ok": true,
-      "count": 1342
+      "count": 1335
     },
     {
       "name": "bankofamerica",
       "ok": true,
-      "count": 1969
+      "count": 1968
     },
     {
       "name": "capitalone",
