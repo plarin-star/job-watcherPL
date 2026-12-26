@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-25T20:28:57Z",
+  "run_time": "2026-12-26T15:38:56Z",
   "first_run_date": "2026-11-10",
-  "days_with_success": 46,
-  "open": 16569,
-  "new_today": 16,
-  "removed_today": 257,
+  "days_with_success": 47,
+  "open": 16434,
+  "new_today": 13,
+  "removed_today": 149,
   "sources": [
     {
       "name": "bridgepoint",
@@ -149,7 +149,7 @@
     {
       "name": "prosperity",
       "ok": true,
-      "count": 205
+      "count": 210
     },
     {
       "name": "sunflower",
@@ -164,7 +164,7 @@
     {
       "name": "bokf",
       "ok": true,
-      "count": 58
+      "count": 59
     },
     {
       "name": "southstate",
@@ -189,12 +189,12 @@
     {
       "name": "regions",
       "ok": true,
-      "count": 515
+      "count": 512
     },
     {
       "name": "fifththird",
       "ok": true,
-      "count": 1012
+      "count": 1004
     },
     {
       "name": "huntington",
@@ -204,7 +204,7 @@
     {
       "name": "keybank",
       "ok": true,
-      "count": 575
+      "count": 569
     },
     {
       "name": "truist",
@@ -214,32 +214,32 @@
     {
       "name": "pnc",
       "ok": true,
-      "count": 2000
+      "count": 1997
     },
     {
       "name": "rbccm",
       "ok": true,
-      "count": 892
+      "count": 878
     },
     {
       "name": "bmo",
       "ok": true,
-      "count": 999
+      "count": 983
     },
     {
       "name": "usbank",
       "ok": true,
-      "count": 1157
+      "count": 1138
     },
     {
       "name": "wellsfargo",
       "ok": true,
-      "count": 1413
+      "count": 1342
     },
     {
       "name": "bankofamerica",
       "ok": true,
-      "count": 1970
+      "count": 1969
     },
     {
       "name": "capitalone",
