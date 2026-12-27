@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-27T16:01:50Z",
+  "run_time": "2026-12-27T19:34:35Z",
   "first_run_date": "2026-11-10",
   "days_with_success": 48,
-  "open": 16374,
+  "open": 16366,
   "new_today": 6,
-  "removed_today": 66,
+  "removed_today": 75,
   "sources": [
     {
       "name": "bridgepoint",
@@ -159,7 +159,7 @@
     {
       "name": "frost",
       "ok": true,
-      "count": 172
+      "count": 169
     },
     {
       "name": "bokf",
@@ -229,17 +229,17 @@
     {
       "name": "usbank",
       "ok": true,
-      "count": 1124
+      "count": 1123
     },
     {
       "name": "wellsfargo",
       "ok": true,
-      "count": 1303
+      "count": 1298
     },
     {
       "name": "bankofamerica",
       "ok": true,
-      "count": 1968
+      "count": 1969
     },
     {
       "name": "capitalone",
