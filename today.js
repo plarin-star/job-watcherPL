@@ -1,7 +1,7 @@
 // Today page: how many openings each of my cities has, which ones to apply to first, a few firms
 // to email today, and what changed in the latest run.
 const PREVIEW = 6;
-const APPLY_FIRST = 8;
+const APPLY_FIRST = 9;
 const EMAIL_TODAY = 5;
 
 loadData().then(({ status, rows, lastDay }) => {
@@ -22,20 +22,19 @@ loadData().then(({ status, rows, lastDay }) => {
   const inRole = list => list.filter(isMine);
   const mine = rows.filter(r => r.status === "open" && isMine(r));
 
-  // ---- one plaque per city; each opens the Jobs page on that city ----
-  document.getElementById("counts").innerHTML = MY_CITIES.map(c => {
-    const here = mine.filter(r => r.cities.includes(c));
+  // ---- one plaque per area; each opens the Jobs page on that area ----
+  document.getElementById("counts").innerHTML = Object.keys(MY_AREAS).map(c => {
+    const here = mine.filter(r => inPlace(r.cities, c));
     const n = f => here.filter(r => r.field_list.includes(f)).length;
-    return `<a class="count" href="browse.html?where=${encodeURIComponent(c)}"><b>${here.length}</b><span>${c}</span>
-      <small>${n("banking")} IB · ${n("commercial")} commercial</small></a>`;
+    return `<a class="count" href="browse.html?where=${encodeURIComponent(c)}"><b>${here.length}</b><span>${esc(c)}</span>
+      <small>${n("banking")} IB · ${n("commercial")} commercial · ${n("advising")} advising</small></a>`;
   }).join("");
 
   // ---- apply first: the best matches I have not marked yet ----
   const first = document.getElementById("first");
   const drawFirst = () => {
     const marks = Status.all();
-    const list = mine.filter(r => !marks[r.posting_id])
-      .sort((a, b) => matchPoints(b, lastDay) - matchPoints(a, lastDay) || b.first_seen.localeCompare(a.first_seen) || a.title.localeCompare(b.title));
+    const list = takeTurns(mine.filter(r => !marks[r.posting_id]), lastDay);
     document.getElementById("first-h").innerHTML = `Apply first <span class="n">${Math.min(APPLY_FIRST, list.length)} of ${list.length}</span>`;
     first.innerHTML = list.slice(0, APPLY_FIRST).map(r => postingItem(r, {
       apply: true, status: "", note: `send the ${RESUMES[r.field_list[0]]}`,

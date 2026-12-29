@@ -68,3 +68,41 @@ def test_bare_title_uses_the_department():
     assert fields("Analyst", "Credit & Risk") == ["commercial"]
     assert fields("Analyst", "Marketing") == []
     assert fields("Marketing Analyst", "Commercial Banking") == []
+
+
+@pytest.mark.parametrize("title", [
+    "Financial Advisor",
+    "Associate Financial Advisor",
+    "Associate Wealth Advisor",
+    "Wealth Planning Analyst",
+    "Financial Planning Associate",
+    "Paraplanner",
+    "Associate Financial Planner",
+    "Client Service Associate",
+    "Registered Wealth Management Client Associate",
+    "Financial Solutions Advisor - Registration Candidate - Scottsdale Area",
+    "Merrill Advisor Development Program - Financial Advisor: Phoenix Market",
+    "Wealth Management Academy Professional",
+    "Financial Representative - Cincinnati, OH",
+])
+def test_advising_titles(title):
+    assert fields(title) == ["advising"]
+
+
+@pytest.mark.parametrize("title", [
+    "Financial Planning & Analysis Analyst",                # corporate budgeting
+    "Senior Financial Advisor",                             # seniority
+    "Private Wealth Advisor",                               # needs a book of clients
+    "Wealth Management Advisor III",
+    "Market Leader - Advisor Development Program",
+    "Commercial Client Service Associate",                  # not a wealth job
+    "Mortgage Advisor",
+    "Certified Financial Advisor",                          # needs the CFP
+    "Workplace Financial Consultant, CFP/Licensed",
+    "Tax Advisor",
+    "Treasury Management Advisor",
+    "Wealth Management Intern",
+    "Wealth Technology Analyst",
+])
+def test_not_advising_titles(title):
+    assert "advising" not in fields(title)

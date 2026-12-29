@@ -112,7 +112,7 @@ function renderChrome() {
       ${rooftops()}
       <div class="masthead-inner">
         <p class="wordmark">Job Watcher</p>
-        <p class="tagline">Investment banking and commercial banking openings in Dallas, Kansas City, Houston and Charlotte, posted on the town notice board every morning.</p>
+        <p class="tagline">Investment banking, commercial banking and financial planning openings in Ohio, Minneapolis, Kansas, Missouri, Illinois, Arizona and the Carolinas, posted on the town notice board every morning.</p>
       </div>
          <img class="scarecrow" src="download.png" alt="">
       ${skyline()}
@@ -191,17 +191,30 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const plural = (n, word) => `${n.toLocaleString()} ${word}${n === 1 ? "" : "s"}`;
 
 // My cities and my fields. The pipeline tags every posting in data/history.csv: "city" holds the
-// cities (of my four) its location names, and "fields" the fields its title is in (empty when the
+// cities (of mine) its location names, and "fields" the fields its title is in (empty when the
 // title is outside my search). The history still keeps every posting from everywhere.
-const MY_CITIES = ["Dallas", "Kansas City", "Houston", "Charlotte"];
-// Each employer's tier, from watcher/sources.py: "mid" for boutique and middle-market investment
-// banks and for regional and small banks, "large" for the national banks.
-const TIER_LABELS = { mid: "Middle-market, regional & small", large: "National banks" };
-const FIELD_LABELS = { banking: "Investment banking", commercial: "Commercial banking" };
-const FIELD_SHORT = { banking: "IB", commercial: "commercial" };
-const RESUMES = { banking: "Investment Banking resume", commercial: "Credit and Commercial Banking resume" };
+// The cities are grouped into areas, the same ones as in watcher/cities.py.
+const MY_AREAS = {
+  "Ohio": ["Cleveland", "Columbus", "Cincinnati", "Dayton", "Toledo"],
+  "Minneapolis": ["Minneapolis"],
+  "Kansas & Missouri": ["Kansas City", "Wichita", "Topeka", "St. Louis", "Springfield, MO", "Columbia, MO"],
+  "Illinois": ["Chicago", "Central Illinois"],
+  "Arizona": ["Phoenix", "Tucson"],
+  "The Carolinas": ["Charlotte", "Raleigh", "Greensboro", "Wilmington, NC", "Greenville", "Columbia, SC", "Charleston"],
+};
+const MY_CITIES = Object.values(MY_AREAS).flat();
+// True when one of the cities is in the place: an area, a city, or any of mine ("").
+const inPlace = (cities, place) => cities.some(c => !place || c === place || (MY_AREAS[place] || []).includes(c));
+// The two cities where every student applies; strong firms are easier to reach in the others.
+const CROWDED = ["Chicago", "Charlotte"];
+// Each employer's tier, from watcher/sources.py: "mid" for boutique, middle-market, regional and
+// small firms, "large" for the well-known national ones.
+const TIER_LABELS = { mid: "Middle-market, regional & small", large: "Well-known national firms" };
+const FIELD_LABELS = { banking: "Investment banking", commercial: "Commercial banking", advising: "Financial advising & planning" };
+const FIELD_SHORT = { banking: "IB", commercial: "commercial", advising: "advising" };
+const RESUMES = { banking: "Investment Banking resume", commercial: "Credit and Commercial Banking resume", advising: "Financial Planning resume" };
 
-// In my search: one of my two fields, in one of my four cities.
+// In my search: one of my three fields, in one of my cities.
 const isMine = r => r.field_list.length > 0 && r.cities.length > 0;
 
 // Which openings to apply to first. Points for what makes a posting a good match for an MS Finance
@@ -209,16 +222,40 @@ const isMine = r => r.field_list.length > 0 && r.cities.length > 0;
 function matchPoints(r, lastDay) {
   const t = r.title.toLowerCase();
   let p = 0;
-  if (r.tier === "mid") p += 3;                                   // smaller firms first
+  if (r.cities.some(c => !CROWDED.includes(c))) p += r.tier === "large" ? 4 : 5;   // less crowded cities
+  else if (r.tier === "mid") p += 3;                              // then smaller firms in the crowded ones
+  if (/\b2027\b/.test(t)) p += 3;                                 // my graduating class
+  if (daysBetween(r.first_seen, lastDay) <= 7) p += 1;            // early applications get read
+  if (/\b(ii|experienced)\b/.test(t) && !/\bi\/ii\b/.test(t)) p -= 3;   // usually asks for experience
+  if (/bilingual/.test(t)) p -= 3;
+  if (r.field_list.includes("advising")) {
+    // jobs that train new advisors and pay for the licenses, ahead of ones that expect them
+    if (/program|academy|trainee|registration candidate|paraplanner|planning|associate|analyst|representative/.test(t)) p += 4;
+    if (/\bregistered\b|licensed|series 7/.test(t)) p -= 3;
+    return p;
+  }
   if (r.field_list.includes("banking")) p += 2;
   if (/\binvestment bank(ing|er)\b|\bib\b|\bm&a\b/.test(t)) p += 2;   // the core seat
   if (/\banalysts?\b|\btrainee\b|\bprogram\b/.test(t)) p += 2;    // the entry rung
-  if (/\b2027\b/.test(t)) p += 3;                                 // my graduating class
   if (/\b(associate|analyst|underwriter) i\b(?!i)/.test(t)) p += 1;
-  if (/\bii\b|\bexperienced\b/.test(t) && !/\bi\/ii\b/.test(t)) p -= 3;   // usually asks for experience
   if (/middle market|industrial|corporate bank|leveraged finance|commercial (credit|bank|real estate)/.test(t)) p += 1;
-  if (daysBetween(r.first_seen, lastDay) <= 7) p += 1;            // early applications get read
   return p;
+}
+
+// Best matches first, taking turns between the fields so that no field hides the others.
+function takeTurns(list, lastDay) {
+  const byPoints = [...list].sort((a, b) => matchPoints(b, lastDay) - matchPoints(a, lastDay)
+    || b.first_seen.localeCompare(a.first_seen) || a.title.localeCompare(b.title));
+  const lanes = Object.keys(FIELD_LABELS).map(f => byPoints.filter(r => r.field_list[0] === f));
+  // one posting per employer in each lane before a second one from the same employer
+  for (const [i, lane] of lanes.entries()) {
+    const seen = new Map();
+    lanes[i] = lane.map(r => { const n = seen.get(r.employer) || 0; seen.set(r.employer, n + 1); return [n, r]; })
+      .sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  }
+  const out = [];
+  for (let i = 0; out.length < byPoints.length; i++) for (const lane of lanes) if (lane[i]) out.push(lane[i]);
+  return out;
 }
 
 // The first of my cities a posting is in ("" if none).
@@ -280,7 +317,15 @@ async function loadFirms() {
     f.turn = turn.get(k) || 0;
     turn.set(k, f.turn + 1);
   }
-  return firms.sort((a, b) => FIRM_ODDS.indexOf(a.odds) - FIRM_ODDS.indexOf(b.odds) || a.turn - b.turn);
+  const best = (a, b) => FIRM_ODDS.indexOf(a.odds) - FIRM_ODDS.indexOf(b.odds) || a.turn - b.turn;
+  firms.sort(best);
+  turn.clear();                           // then the fields take turns
+  for (const f of firms) {
+    const k = `${f.odds}|${f.reach}|${f.field}`;
+    f.turn = turn.get(k) || 0;
+    turn.set(k, f.turn + 1);
+  }
+  return firms.sort(best);
 }
 
 // When I last checked and emailed each firm, saved in this browser.

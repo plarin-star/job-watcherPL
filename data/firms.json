@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-29",
  "firms": [
   {
    "field": "banking",
@@ -7,390 +7,990 @@
    "reach": "Email",
    "firm": "Bridgepoint Investment Banking",
    "cities": [
-    "Dallas"
+    "Omaha"
    ],
    "kind": "Middle-market investment bank",
    "look_for": "Investment Banking Analyst",
    "link": "https://bridgepointib.com/contact/",
-   "notes": "Dallas office, headquartered in Omaha and active across the Midwest. M&A and capital raising for private and family-owned companies.",
+   "notes": "Headquartered in Omaha and active across the Midwest. M&A and capital raising for private and family-owned companies.",
    "email": "info@bridgepointib.com",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Carleton McKenna & Co.",
+   "cities": [
+    "Cleveland"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://www.carletonmckenna.com",
+   "notes": "Downtown Cleveland. Specialty manufacturing, chemicals, cybersecurity and business services deals.",
+   "email": "info@carletonmckenna.com",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "MelCap Partners",
+   "cities": [
+    "Cleveland"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://melcap.com/careers/",
+   "notes": "Cleveland-area generalist for companies worth about $5 to $100 million.",
+   "email": "info@melcap.com",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "EdgePoint",
+   "cities": [
+    "Cleveland"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://edgepoint.com/careers/",
+   "notes": "Beachwood. Healthcare, industrial and logistics M&A. Publishes a careers inbox.",
+   "email": "careers@edgepoint.com",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "League Park Advisors",
+   "cities": [
+    "Cleveland"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://leaguepark.com/",
+   "notes": "Cleveland boutique: home services and industrial companies.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Candlewood Partners",
+   "cities": [
+    "Cleveland"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://candlewoodpartners.com/",
+   "notes": "Cleveland. Management buyouts, recapitalizations and special situations.",
+   "email": "info@candlewoodpartners.com",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "BellMark Partners",
+   "cities": [
+    "Cleveland"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://www.bellmarkpartners.com/careers/",
+   "notes": "Boston and Cleveland. Services, consumer, industrial and healthcare deals.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "REAG",
+   "cities": [
+    "Cleveland"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://reag.com/",
+   "notes": "Cleveland. Distribution, building products, chemicals and plastics.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "GearWorks Capital",
+   "cities": [
+    "Cleveland"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://gearworkscapital.com/",
+   "notes": "M&A adviser for Ohio business owners.",
+   "email": "info@gearworkscapital.com",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "Midtown Capital Advisors",
+   "cities": [
+    "Cleveland"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://www.midtowncapadvisors.com",
+   "notes": "Beachwood. Industrial and logistics.",
+   "email": "info@midtowncapadvisors.com",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "Falls Capital",
+   "cities": [
+    "Cleveland"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://www.fallscapital.com",
+   "notes": "Chagrin Falls middle-market M&A bank.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Copper Run",
+   "cities": [
+    "Columbus",
+    "Cleveland",
+    "Cincinnati"
+   ],
+   "kind": "Middle-market investment bank",
+   "look_for": "M&A Analyst, buy-side or sell-side",
+   "link": "https://copperruncapitalllc.applytojob.com/apply",
+   "notes": "Columbus headquarters with Cleveland roles too. Posts M&A analyst jobs through the year.",
+   "email": "info@copperruncap.com",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Footprint Capital",
+   "cities": [
+    "Columbus"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://footprintcapital.com/",
+   "notes": "Columbus. Founder, family and employee-ownership sales.",
+   "email": "info@footprintcapital.com",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Lazear Capital Partners",
+   "cities": [
+    "Columbus"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://www.lazearcapital.com/join-our-team/",
+   "notes": "Columbus. Employee-ownership (ESOP) and M&A adviser.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "Lawrence, Evans & Co.",
+   "cities": [
+    "Columbus"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://www.lawrenceevans.com",
+   "notes": "Columbus investment banking and corporate finance firm.",
+   "email": "info@lawrenceevans.com",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "RKCA",
+   "cities": [
+    "Cincinnati"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://www.rkca.com/careers/",
+   "notes": "Cincinnati. Manufacturing, industrial, restaurant and consumer companies.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "ArkMalibu",
+   "cities": [
+    "Cincinnati"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://arkmalibu.com/careers/",
+   "notes": "Cincinnati sell-side boutique with deals nationwide.",
+   "email": "info@arkmalibu.com",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Craig-Hallum",
+   "cities": [
+    "Minneapolis"
+   ],
+   "kind": "Middle-market investment bank",
+   "look_for": "Investment Banking Analyst",
+   "link": "https://craig-hallum.com/about/careers/",
+   "notes": "Employee-owned Minneapolis bank: technology, healthcare and consumer. Publishes a careers inbox.",
+   "email": "careers@craig-hallum.com",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Cherry Tree & Associates",
+   "cities": [
+    "Minneapolis"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://cherrytree.com/careers/",
+   "notes": "Minneapolis M&A and ESOP bank with a jobs inbox.",
+   "email": "jobs@cherrytree.com",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Hennepin Partners",
+   "cities": [
+    "Minneapolis"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://hennepinpartners.com/careers/",
+   "notes": "Minneapolis lower middle-market bank, strong in medical devices and healthcare services.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Aethlon Capital",
+   "cities": [
+    "Minneapolis"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://aethlon.com/",
+   "notes": "Woman-owned Minneapolis investment bank. M&A and growth capital.",
+   "email": "info@aethlon.com",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Madeira Partners",
+   "cities": [
+    "Minneapolis"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://madeirapartners.com",
+   "notes": "Minneapolis boutique for closely held and family-owned companies.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "Quazar Capital",
+   "cities": [
+    "Minneapolis"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://quazarinc.com/join-our-team",
+   "notes": "Minneapolis lower middle-market generalist.",
+   "email": "info@quazarcapital.com",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "Vermillion Capital",
+   "cities": [
+    "Minneapolis"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://vermillioncap.com/",
+   "notes": "Minneapolis. Food, beverage and industrial specialist.",
+   "email": "info@vermillioncap.com",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "BlackTorch Capital",
+   "cities": [
+    "Minneapolis"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://blacktorchcapital.com/",
+   "notes": "Excelsior, near Minneapolis. Middle-market M&A boutique.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "True North M&A",
+   "cities": [
+    "Minneapolis"
+   ],
+   "kind": "Boutique adviser",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://www.tnma.com",
+   "notes": "Minneapolis adviser to founder- and family-led businesses.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Nolan & Associates",
+   "cities": [
+    "St. Louis",
+    "Kansas City"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://nolanassoc.com/",
+   "notes": "St. Louis. Building products, transportation, industrial and distribution.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "R.L. Hulett",
+   "cities": [
+    "St. Louis"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://www.rlhulett.com",
+   "notes": "Clayton. Generalist middle-market M&A.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "Clayton Capital Partners",
+   "cities": [
+    "St. Louis"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://claytoncapitalpartners.com/",
+   "notes": "St. Louis M&A and investment banking boutique.",
+   "email": "info@claytoncapitalpartners.com",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Columbia West Capital",
+   "cities": [
+    "Phoenix"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://www.columbiawestcap.com",
+   "notes": "Scottsdale. Middle-market M&A and capital raising.",
+   "email": "admin@columbiawestcap.com",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "William & Wall",
+   "cities": [
+    "Phoenix"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://www.williamandwall.com/careers",
+   "notes": "Scottsdale. Software, healthcare, industrial services and consumer companies.",
+   "email": "info@williamandwall.com",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Ardent Advisory Group",
+   "cities": [
+    "Phoenix"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://ardentadvisorygroup.com/",
+   "notes": "Scottsdale lower middle-market sell-side adviser.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "2717 Group",
+   "cities": [
+    "Phoenix"
+   ],
+   "kind": "Boutique adviser",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://2717group.com/",
+   "notes": "Phoenix. M&A for architecture, engineering and construction firms.",
+   "email": "info@2717group.com",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "IBG Business (Fox & Fin)",
+   "cities": [
+    "Phoenix"
+   ],
+   "kind": "Boutique adviser",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://ibgbusiness.com/",
+   "notes": "Scottsdale lower middle-market M&A.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Peakstone Group",
+   "cities": [
+    "Chicago",
+    "Phoenix"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://peakstonegroup.com/about-us/careers/",
+   "notes": "Chicago middle-market boutique that also names Phoenix and Minneapolis on its site. Publishes a careers inbox.",
+   "email": "careers@peakstone.com",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "Dresner Partners",
+   "cities": [
+    "Chicago"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://www.dresnerpartners.com/careers",
+   "notes": "Chicago middle-market boutique since 1991.",
+   "email": "info@dresnerco.com",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "Auctus Capital Partners",
+   "cities": [
+    "Chicago"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://auctuscapitalinc.com/careers/",
+   "notes": "Chicago. Industrial and specialty manufacturing.",
+   "email": "info@auctuscapitalinc.com",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "Livingstone",
+   "cities": [
+    "Chicago"
+   ],
+   "kind": "Middle-market investment bank",
+   "look_for": "Investment Banking Analyst",
+   "link": "https://livingstonepartners.com/",
+   "notes": "Chicago is the US headquarters of this cross-border middle-market bank.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "The Capital Corporation",
+   "cities": [
+    "Greenville"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://thecapitalcorp.com/",
+   "notes": "Greenville. Middle-market sell-side bank since 1991.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Watermark Advisors",
+   "cities": [
+    "Greenville"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://watermarkadvisors.com/",
+   "notes": "Greenville. M&A, financings and valuations for manufacturers and business services.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "High Rock Partners",
+   "cities": [
+    "Raleigh"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://www.highrockpartners.com",
+   "notes": "Raleigh lower middle-market M&A.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Dunning Capital",
+   "cities": [
+    "Raleigh"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://dunningcapital.com/",
+   "notes": "Raleigh. Southeast and Mid-Atlantic lower middle market.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "Lamkin Road",
+   "cities": [
+    "Raleigh"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Analyst or off-cycle analyst",
+   "link": "https://lamkinroad.com/",
+   "notes": "Raleigh. Business services, life sciences, manufacturing and technology.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "KeyBanc Capital Markets",
+   "cities": [
+    "Cleveland"
+   ],
+   "kind": "Regional bank's investment bank",
+   "look_for": "Investment Banking Analyst",
+   "link": "https://keybank.wd5.myworkdayjobs.com/External_Career_Site",
+   "notes": "Cleveland headquarters. A national middle-market bank away from the crowded cities.",
+   "email": "",
    "watched": true
   },
   {
    "field": "banking",
    "odds": "Priority",
-   "reach": "Email",
-   "firm": "Kratos Capital",
+   "reach": "Apply",
+   "firm": "Brown Gibbons Lang (BGL)",
    "cities": [
-    "Dallas"
-   ],
-   "kind": "Boutique investment bank",
-   "look_for": "Analyst or off-cycle analyst",
-   "link": "https://www.kratoscapital.com/contact",
-   "notes": "Dallas bank for manufacturing, industrial services and distribution companies.",
-   "email": "info@kcapmarkets.com",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Priority",
-   "reach": "Email",
-   "firm": "Transitus Capital",
-   "cities": [
-    "Dallas"
-   ],
-   "kind": "Boutique investment bank",
-   "look_for": "Analyst or off-cycle analyst",
-   "link": "https://www.transituscap.com/transitus-capital-contact-us",
-   "notes": "Dallas middle-market bank covering many industries.",
-   "email": "info@transituscap.com",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Priority",
-   "reach": "Email",
-   "firm": "Pinecrest Capital Partners",
-   "cities": [
-    "Dallas"
-   ],
-   "kind": "Boutique investment bank",
-   "look_for": "Analyst or off-cycle analyst",
-   "link": "https://www.pinecrestcap.com",
-   "notes": "Dallas generalist M&A bank.",
-   "email": "info@pinecrestcap.com",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Priority",
-   "reach": "Email",
-   "firm": "HamptonRock Partners",
-   "cities": [
-    "Dallas",
-    "Houston"
-   ],
-   "kind": "Boutique investment bank",
-   "look_for": "Analyst or off-cycle analyst",
-   "link": "https://www.hamptonrock.com/contact/",
-   "notes": "Dallas and Houston. Energy distribution, waste and industrial deals.",
-   "email": "info@hamptonrock.com",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Priority",
-   "reach": "Email",
-   "firm": "Telos Capital Advisors",
-   "cities": [
-    "Dallas"
-   ],
-   "kind": "Boutique investment bank",
-   "look_for": "Analyst or off-cycle analyst",
-   "link": "https://www.teloscap.com",
-   "notes": "Plano bank for manufacturing, distribution and equipment companies.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Priority",
-   "reach": "Email",
-   "firm": "MHT Partners",
-   "cities": [
-    "Dallas"
-   ],
-   "kind": "Middle-market investment bank",
-   "look_for": "Analyst or off-cycle analyst",
-   "link": "https://www.mhtpartners.com",
-   "notes": "Dallas middle-market sell-side bank.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Competitive",
-   "reach": "Email",
-   "firm": "Allegiance Capital",
-   "cities": [
-    "Dallas"
-   ],
-   "kind": "Boutique investment bank",
-   "look_for": "Analyst or off-cycle analyst",
-   "link": "https://www.allcapcorp.com/contactus",
-   "notes": "Dallas M&A adviser to private companies since 1998.",
-   "email": "info@allcapcorp.com",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Competitive",
-   "reach": "Email",
-   "firm": "Commerce Street Capital",
-   "cities": [
-    "Dallas",
-    "Houston"
-   ],
-   "kind": "Boutique investment bank",
-   "look_for": "Analyst or off-cycle analyst",
-   "link": "https://commercestreetholdings.com/contact-us/",
-   "notes": "Dallas bank that advises community banks, a good match for both of my fields.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Competitive",
-   "reach": "Email",
-   "firm": "Energy Capital Solutions",
-   "cities": [
-    "Dallas"
-   ],
-   "kind": "Boutique investment bank",
-   "look_for": "Analyst or off-cycle analyst",
-   "link": "https://www.energycapitalsolutions.com/contact/",
-   "notes": "Dallas energy investment bank.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Competitive",
-   "reach": "Email",
-   "firm": "TenOaks Energy Advisors",
-   "cities": [
-    "Dallas"
-   ],
-   "kind": "Boutique adviser",
-   "look_for": "Analyst or off-cycle analyst",
-   "link": "https://www.tenoaksenergyadvisors.com/contact/",
-   "notes": "Dallas-area oil and gas divestiture adviser.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Competitive",
-   "reach": "Email",
-   "firm": "Stonegate Capital Partners",
-   "cities": [
-    "Dallas"
-   ],
-   "kind": "Boutique investment bank",
-   "look_for": "Analyst or off-cycle analyst",
-   "link": "https://www.stonegateinc.com",
-   "notes": "Dallas boutique for small public companies.",
-   "email": "info@stonegateinc.com",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Priority",
-   "reach": "Email",
-   "firm": "GulfStar Group",
-   "cities": [
-    "Houston"
+    "Cleveland",
+    "Chicago"
    ],
    "kind": "Middle-market investment bank",
    "look_for": "Investment Banking Analyst",
-   "link": "https://gulfstargroup.com/contacts/",
-   "notes": "Independent Houston middle-market bank since 1990. Publishes a careers inbox, so send the resume there and write to an analyst.",
-   "email": "careers@gulfstargroup.com",
+   "link": "https://www.bglco.com/careers/",
+   "notes": "Cleveland headquarters and a large Chicago office.",
+   "email": "info@bglco.com",
    "watched": false
   },
   {
    "field": "banking",
    "odds": "Priority",
-   "reach": "Email",
-   "firm": "PPHB",
+   "reach": "Apply",
+   "firm": "Piper Sandler",
    "cities": [
-    "Houston"
-   ],
-   "kind": "Boutique investment bank",
-   "look_for": "Analyst or off-cycle analyst",
-   "link": "https://www.pphb.com/contact",
-   "notes": "Houston energy services bank that also advises on restructuring.",
-   "email": "info@pphb.com",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Priority",
-   "reach": "Email",
-   "firm": "Romanchuk & Co.",
-   "cities": [
-    "Houston"
-   ],
-   "kind": "Boutique investment bank",
-   "look_for": "Analyst or off-cycle analyst",
-   "link": "https://www.romanchukco.com/contact",
-   "notes": "The Woodlands. Industrial services, infrastructure and energy.",
-   "email": "info@romanchukco.com",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Priority",
-   "reach": "Email",
-   "firm": "Chiron Financial",
-   "cities": [
-    "Houston"
-   ],
-   "kind": "Boutique investment bank",
-   "look_for": "Analyst or off-cycle analyst",
-   "link": "https://www.chironfinance.com/contact",
-   "notes": "Houston bank known for restructuring and distressed M&A.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Competitive",
-   "reach": "Email",
-   "firm": "Pickering Energy Partners",
-   "cities": [
-    "Houston"
-   ],
-   "kind": "Boutique investment bank",
-   "look_for": "Investment Banking Analyst",
-   "link": "https://pickeringenergypartners.com/careers",
-   "notes": "Houston energy bank with its own careers page.",
-   "email": "info@pickeringenergypartners.com",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Competitive",
-   "reach": "Email",
-   "firm": "Energy & Industrial Advisory Partners",
-   "cities": [
-    "Houston"
-   ],
-   "kind": "Boutique investment bank",
-   "look_for": "Analyst or off-cycle analyst",
-   "link": "https://www.eiapartners.com/careers",
-   "notes": "Houston energy and industrial M&A adviser with a careers page.",
-   "email": "inquiries@eiapartners.com",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Competitive",
-   "reach": "Email",
-   "firm": "Healthcare Growth Partners",
-   "cities": [
-    "Houston"
-   ],
-   "kind": "Boutique investment bank",
-   "look_for": "Analyst or off-cycle analyst",
-   "link": "https://hgp.com/contact/",
-   "notes": "Houston healthcare technology M&A specialist.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Competitive",
-   "reach": "Email",
-   "firm": "KingsPoint Capital",
-   "cities": [
-    "Houston"
-   ],
-   "kind": "Boutique investment bank",
-   "look_for": "Analyst or off-cycle analyst",
-   "link": "https://www.kingspointllc.com/contact/",
-   "notes": "Houston lower middle-market M&A.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Competitive",
-   "reach": "Email",
-   "firm": "GaP Transaction Advisors",
-   "cities": [
-    "Houston"
-   ],
-   "kind": "Boutique adviser",
-   "look_for": "Analyst or off-cycle analyst",
-   "link": "https://www.gap-advisors.com/contact-us",
-   "notes": "Houston adviser for services, industrial and distribution companies.",
-   "email": "info@gap-advisors.com",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Competitive",
-   "reach": "Email",
-   "firm": "BDD Financial",
-   "cities": [
-    "Houston"
-   ],
-   "kind": "Boutique investment bank",
-   "look_for": "Analyst or off-cycle analyst",
-   "link": "https://www.bddfinancialllc.com/contact/",
-   "notes": "Houston merchant bank: private placements and M&A.",
-   "email": "info@bddfinancialllc.com",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Competitive",
-   "reach": "Email",
-   "firm": "Detring Energy Advisors",
-   "cities": [
-    "Houston"
-   ],
-   "kind": "Boutique adviser",
-   "look_for": "Analyst or off-cycle analyst",
-   "link": "https://www.detring.com",
-   "notes": "Houston oil and gas divestiture adviser.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Competitive",
-   "reach": "Email",
-   "firm": "Petrie Partners",
-   "cities": [
-    "Houston"
-   ],
-   "kind": "Boutique investment bank",
-   "look_for": "Investment Banking Analyst",
-   "link": "https://www.petrie.com",
-   "notes": "Energy M&A boutique with a Houston office.",
-   "email": "info@petrie.com",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Competitive",
-   "reach": "Email",
-   "firm": "Intrepid Financial Partners",
-   "cities": [
-    "Houston"
-   ],
-   "kind": "Boutique investment bank",
-   "look_for": "Investment Banking Analyst",
-   "link": "https://www.intrepidfp.com/careers-at-intrepid",
-   "notes": "Energy merchant and investment bank with a careers page.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Competitive",
-   "reach": "Email",
-   "firm": "Westlake Securities",
-   "cities": [
-    "Houston"
+    "Minneapolis",
+    "Kansas City",
+    "Charlotte"
    ],
    "kind": "Middle-market investment bank",
-   "look_for": "Analyst or off-cycle analyst",
-   "link": "https://www.westlakesecurities.com/contact-us/",
-   "notes": "Texas middle-market bank; ask about the Houston team.",
-   "email": "info@westlakesecurities.com",
+   "look_for": "Investment Banking Analyst",
+   "link": "https://pipersandler.wd501.myworkdayjobs.com/Piper_Sandler_Careers",
+   "notes": "Minneapolis headquarters; also in Leawood and Charlotte.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Stifel",
+   "cities": [
+    "St. Louis",
+    "Kansas City"
+   ],
+   "kind": "Middle-market investment bank",
+   "look_for": "Investment Banking or Public Finance Analyst",
+   "link": "https://www.stifel.com/careers",
+   "notes": "St. Louis headquarters; public finance in Kansas City.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Harris Williams (PNC)",
+   "cities": [
+    "Cleveland"
+   ],
+   "kind": "Middle-market investment bank",
+   "look_for": "Investment Banking Analyst",
+   "link": "https://pnc.wd5.myworkdayjobs.com/External",
+   "notes": "Top middle-market M&A bank with a Cleveland office.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Fifth Third Capital Markets",
+   "cities": [
+    "Cincinnati",
+    "Charlotte"
+   ],
+   "kind": "Regional bank's investment bank",
+   "look_for": "Capital Markets or M&A Analyst",
+   "link": "https://fifththird.wd5.myworkdayjobs.com/53careers",
+   "notes": "Cincinnati headquarters.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Huntington Capital Markets and Capstone Partners",
+   "cities": [
+    "Columbus",
+    "Charlotte",
+    "Chicago"
+   ],
+   "kind": "Regional bank's investment bank",
+   "look_for": "Capital Markets or Investment Banking Analyst",
+   "link": "https://huntington.wd12.myworkdayjobs.com/HNBcareers",
+   "notes": "Columbus headquarters; owns the middle-market bank Capstone Partners.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Citizens Capital Markets & Advisory",
+   "cities": [
+    "Cleveland",
+    "Charlotte"
+   ],
+   "kind": "Regional bank's investment bank",
+   "look_for": "Corporate Finance or M&A Analyst",
+   "link": "https://jobs.citizensbank.com",
+   "notes": "Cleveland M&A team (formerly Western Reserve Partners) and Charlotte.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "TripleTree (Capital One)",
+   "cities": [
+    "Minneapolis"
+   ],
+   "kind": "Middle-market investment bank",
+   "look_for": "Investment Banking Analyst",
+   "link": "https://capitalone.wd12.myworkdayjobs.com/Capital_One",
+   "notes": "Healthcare and technology M&A in the Minneapolis area.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "MarshBerry",
+   "cities": [
+    "Cleveland"
+   ],
+   "kind": "Specialist investment bank",
+   "look_for": "Financial Analyst or Investment Banking Analyst",
+   "link": "https://www.marshberry.com/about/careers/",
+   "notes": "Cleveland area. M&A for insurance agencies and wealth firms, so it touches two of my fields.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Northland Securities",
+   "cities": [
+    "Minneapolis"
+   ],
+   "kind": "Middle-market investment bank",
+   "look_for": "Investment Banking or Public Finance Analyst",
+   "link": "https://firstnational.wd12.myworkdayjobs.com/northlandcareers",
+   "notes": "Minneapolis full-service investment bank owned by First National of Nebraska.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "BMO Capital Markets",
+   "cities": [
+    "Minneapolis",
+    "Chicago"
+   ],
+   "kind": "Large platform",
+   "look_for": "Investment Banking Analyst",
+   "link": "https://bmo.wd3.myworkdayjobs.com/External",
+   "notes": "Bought Minneapolis M&A bank Greene Holcomb Fisher; US hub in Chicago.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Ziegler",
+   "cities": [
+    "Chicago",
+    "Minneapolis"
+   ],
+   "kind": "Specialist investment bank",
+   "look_for": "Investment Banking Analyst, healthcare or senior living",
+   "link": "https://www.ziegler.com/who-we-are/careers/",
+   "notes": "Healthcare and senior living finance.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "banking",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "FMI Capital Advisors",
+   "cities": [
+    "Raleigh"
+   ],
+   "kind": "Specialist investment bank",
+   "look_for": "Investment Banking Analyst",
+   "link": "https://recruiting.paylocity.com/recruiting/jobs/All/3ddc8fe2-a254-4c40-892b-246e6be82478/Work-at-FMI",
+   "notes": "Raleigh parent company. Construction and engineering M&A.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "banking",
+   "odds": "Competitive",
+   "reach": "Apply",
+   "firm": "Mesirow",
+   "cities": [
+    "Chicago"
+   ],
+   "kind": "Middle-market investment bank",
+   "look_for": "Investment Banking Analyst",
+   "link": "https://www.mesirow.com/careers",
+   "notes": "Independent Chicago firm with both investment banking and wealth management.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "banking",
+   "odds": "Competitive",
+   "reach": "Apply",
+   "firm": "PMCF",
+   "cities": [
+    "Chicago",
+    "Cleveland"
+   ],
+   "kind": "Middle-market investment bank",
+   "look_for": "Investment Banking Analyst",
+   "link": "https://pmcf.com/careers/",
+   "notes": "Plante Moran's investment bank.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Competitive",
+   "reach": "Apply",
+   "firm": "Prairie Capital Advisors",
+   "cities": [
+    "Chicago"
+   ],
+   "kind": "Middle-market investment bank",
+   "look_for": "Analyst, corporate finance and ESOP",
+   "link": "https://prairiecap.bamboohr.com/careers",
+   "notes": "Oakbrook Terrace. Employee-ownership deals and valuations.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Competitive",
+   "reach": "Apply",
+   "firm": "William Blair",
+   "cities": [
+    "Chicago",
+    "Charlotte"
+   ],
+   "kind": "Middle-market investment bank",
+   "look_for": "Investment Banking Analyst",
+   "link": "https://www.williamblair.com/Careers",
+   "notes": "Chicago headquarters; also recruits analysts for Charlotte.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "banking",
+   "odds": "Competitive",
+   "reach": "Apply",
+   "firm": "Lincoln International",
+   "cities": [
+    "Chicago"
+   ],
+   "kind": "Middle-market investment bank",
+   "look_for": "Investment Banking Analyst",
+   "link": "https://www.lincolninternational.com/careers/",
+   "notes": "Chicago headquarters; private equity-backed M&A.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "banking",
+   "odds": "Competitive",
+   "reach": "Apply",
+   "firm": "Houlihan Lokey",
+   "cities": [
+    "Chicago",
+    "Charlotte"
+   ],
+   "kind": "Middle-market investment bank",
+   "look_for": "Financial Analyst, Corporate Finance or Restructuring",
+   "link": "https://hl.wd1.myworkdayjobs.com/Campus",
+   "notes": "Busiest middle-market M&A bank. Bought Charlotte's 7 Mile Advisors.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "banking",
+   "odds": "Competitive",
+   "reach": "Apply",
+   "firm": "Cabrera Capital Markets",
+   "cities": [
+    "Chicago"
+   ],
+   "kind": "Boutique investment bank",
+   "look_for": "Public Finance or Investment Banking Analyst",
+   "link": "https://www.cabreracapital.com/careers",
+   "notes": "Chicago. Public finance and corporate banking boutique.",
+   "email": "hr@cabreracapital.com",
+   "watched": false
+  },
+  {
+   "field": "banking",
+   "odds": "Competitive",
+   "reach": "Apply",
+   "firm": "Hovde Group",
+   "cities": [
+    "Chicago"
+   ],
+   "kind": "Specialist investment bank",
+   "look_for": "Investment Banking Analyst",
+   "link": "https://www.hovdegroup.com/firm/careers/",
+   "notes": "Inverness, near Chicago. Advises community banks.",
+   "email": "",
    "watched": false
   },
   {
@@ -594,13 +1194,12 @@
    "reach": "Email",
    "firm": "Carnegie Point M&A",
    "cities": [
-    "Charlotte",
-    "Dallas"
+    "Charlotte"
    ],
    "kind": "Boutique investment bank",
    "look_for": "Analyst or off-cycle analyst",
    "link": "https://www.carnegiepoint.com",
-   "notes": "Charlotte headquarters with a Dallas office, so one email covers two of my cities.",
+   "notes": "Charlotte M&A boutique.",
    "email": "",
    "watched": false
   },
@@ -670,12 +1269,13 @@
    "reach": "Email",
    "firm": "Dragonfly Capital",
    "cities": [
-    "Charlotte"
+    "Charlotte",
+    "Charleston"
    ],
    "kind": "Boutique investment bank",
    "look_for": "Analyst or off-cycle analyst",
    "link": "https://www.dragonflycapital.com/contact-us.html",
-   "notes": "Charlotte bank for small and middle-market companies.",
+   "notes": "Mount Pleasant and Charlotte. Energy, manufacturing, business services and healthcare.",
    "email": "",
    "watched": false
   },
@@ -745,62 +1345,14 @@
    "reach": "Apply",
    "firm": "Stephens",
    "cities": [
-    "Dallas",
-    "Houston",
     "Charlotte"
    ],
    "kind": "Middle-market investment bank",
    "look_for": "Investment Banking Analyst Program",
    "link": "https://www.stephens.com/careers/students-and-graduates/investment-banking-analyst",
-   "notes": "Little Rock headquarters and the strongest Arkansas ties of any investment bank. Two-year generalist program with three weeks of training in Little Rock. Open to every school.",
+   "notes": "Two-year generalist analyst program, open to every school. Look for the Charlotte seat.",
    "email": "",
    "watched": true
-  },
-  {
-   "field": "banking",
-   "odds": "Priority",
-   "reach": "Apply",
-   "firm": "Texas Capital Securities",
-   "cities": [
-    "Dallas",
-    "Houston"
-   ],
-   "kind": "Regional bank's investment bank",
-   "look_for": "Investment Banking or Corporate Banking Analyst",
-   "link": "https://texascapitalbank.wd12.myworkdayjobs.com/Careers",
-   "notes": "Dallas-headquartered bank with its own investment bank.",
-   "email": "",
-   "watched": true
-  },
-  {
-   "field": "banking",
-   "odds": "Priority",
-   "reach": "Apply",
-   "firm": "Founders Advisors",
-   "cities": [
-    "Dallas"
-   ],
-   "kind": "Middle-market investment bank",
-   "look_for": "Investment Banking Analyst",
-   "link": "https://www.foundersib.com/careers/",
-   "notes": "Southern middle-market bank with a Dallas office and a careers page.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Priority",
-   "reach": "Apply",
-   "firm": "Generational Group",
-   "cities": [
-    "Dallas"
-   ],
-   "kind": "Middle-market investment bank",
-   "look_for": "M&A Analyst",
-   "link": "https://www.generational.com/about/careers/",
-   "notes": "Richardson headquarters. One of the busiest small-company M&A firms in the country.",
-   "email": "info@generational.com",
-   "watched": false
   },
   {
    "field": "banking",
@@ -808,9 +1360,8 @@
    "reach": "Apply",
    "firm": "Raymond James",
    "cities": [
-    "Dallas",
-    "Houston",
-    "Charlotte"
+    "Charlotte",
+    "Chicago"
    ],
    "kind": "Middle-market investment bank",
    "look_for": "Investment Banking Analyst",
@@ -825,13 +1376,12 @@
    "reach": "Apply",
    "firm": "Truist Securities",
    "cities": [
-    "Charlotte",
-    "Houston"
+    "Charlotte"
    ],
    "kind": "Regional bank's investment bank",
    "look_for": "Investment Banking Analyst",
    "link": "https://truist.wd1.myworkdayjobs.com/Careers",
-   "notes": "Charlotte headquarters; energy banking team in Houston.",
+   "notes": "Charlotte headquarters.",
    "email": "",
    "watched": true
   },
@@ -841,79 +1391,14 @@
    "reach": "Apply",
    "firm": "Baird",
    "cities": [
-    "Houston",
+    "Chicago",
     "Charlotte"
    ],
    "kind": "Middle-market investment bank",
    "look_for": "Investment Banking Analyst",
    "link": "https://baird.wd1.myworkdayjobs.com/Careers",
-   "notes": "Middle-market M&A with Houston and Charlotte teams.",
+   "notes": "Employee-owned middle-market bank; also has a large wealth management arm.",
    "email": "",
-   "watched": true
-  },
-  {
-   "field": "banking",
-   "odds": "Priority",
-   "reach": "Apply",
-   "firm": "Lincoln International",
-   "cities": [
-    "Dallas"
-   ],
-   "kind": "Middle-market investment bank",
-   "look_for": "Investment Banking Analyst",
-   "link": "https://www.lincolninternational.com/careers/",
-   "notes": "Dallas office; private equity-backed M&A.",
-   "email": "",
-   "watched": true
-  },
-  {
-   "field": "banking",
-   "odds": "Priority",
-   "reach": "Apply",
-   "firm": "Piper Sandler",
-   "cities": [
-    "Dallas",
-    "Houston",
-    "Kansas City",
-    "Charlotte"
-   ],
-   "kind": "Middle-market investment bank",
-   "look_for": "Investment Banking Analyst",
-   "link": "https://pipersandler.wd501.myworkdayjobs.com/Piper_Sandler_Careers",
-   "notes": "Offices in all four of my cities, including Leawood for Kansas City.",
-   "email": "",
-   "watched": true
-  },
-  {
-   "field": "banking",
-   "odds": "Priority",
-   "reach": "Apply",
-   "firm": "D.A. Davidson",
-   "cities": [
-    "Dallas"
-   ],
-   "kind": "Middle-market investment bank",
-   "look_for": "Investment Banking Analyst",
-   "link": "https://www.dadavidson.com/Careers",
-   "notes": "Plano team hiring analysts.",
-   "email": "",
-   "watched": true
-  },
-  {
-   "field": "banking",
-   "odds": "Priority",
-   "reach": "Apply",
-   "firm": "Capstone Partners",
-   "cities": [
-    "Dallas",
-    "Houston",
-    "Charlotte"
-   ],
-   "kind": "Middle-market investment bank",
-   "look_for": "Investment Banking Analyst",
-   "link": "https://www.capstonepartners.com/about/careers/",
-   "notes": "Owned by Huntington. Publishes a careers inbox.",
-   "email": "careers@capstonepartners.com",
    "watched": true
   },
   {
@@ -922,94 +1407,15 @@
    "reach": "Apply",
    "firm": "Stout",
    "cities": [
-    "Dallas",
-    "Houston",
-    "Charlotte"
+    "Charlotte",
+    "Chicago"
    ],
    "kind": "Middle-market investment bank",
    "look_for": "Investment Banking Analyst",
    "link": "https://stout.wd5.myworkdayjobs.com/Stout-Careers",
-   "notes": "Investment banking and advisory firm with offices in three of my cities.",
+   "notes": "Investment banking and advisory firm.",
    "email": "",
    "watched": true
-  },
-  {
-   "field": "banking",
-   "odds": "Competitive",
-   "reach": "Apply",
-   "firm": "Houlihan Lokey",
-   "cities": [
-    "Dallas",
-    "Houston",
-    "Charlotte"
-   ],
-   "kind": "Middle-market investment bank",
-   "look_for": "Financial Analyst, Corporate Finance or Restructuring",
-   "link": "https://hl.wd1.myworkdayjobs.com/Campus",
-   "notes": "Top middle-market and restructuring bank. Bought Charlotte's 7 Mile Advisors.",
-   "email": "",
-   "watched": true
-  },
-  {
-   "field": "banking",
-   "odds": "Competitive",
-   "reach": "Apply",
-   "firm": "William Blair",
-   "cities": [
-    "Charlotte"
-   ],
-   "kind": "Middle-market investment bank",
-   "look_for": "Investment Banking Analyst",
-   "link": "https://www.williamblair.com/Careers",
-   "notes": "Recruits investment banking analysts for Charlotte.",
-   "email": "",
-   "watched": true
-  },
-  {
-   "field": "banking",
-   "odds": "Competitive",
-   "reach": "Apply",
-   "firm": "Stifel",
-   "cities": [
-    "Houston",
-    "Kansas City"
-   ],
-   "kind": "Middle-market investment bank",
-   "look_for": "Investment Banking or Public Finance Analyst",
-   "link": "https://careers-stifel.icims.com/jobs/search",
-   "notes": "Energy banking in Houston and public finance in Kansas City.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Competitive",
-   "reach": "Apply",
-   "firm": "HilltopSecurities",
-   "cities": [
-    "Dallas"
-   ],
-   "kind": "Regional investment bank",
-   "look_for": "Public Finance Analyst",
-   "link": "https://www.hilltopsecurities.com",
-   "notes": "Dallas headquarters; one of the largest public finance banks.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Competitive",
-   "reach": "Apply",
-   "firm": "Citizens Capital Markets & Advisory",
-   "cities": [
-    "Charlotte"
-   ],
-   "kind": "Regional bank's investment bank",
-   "look_for": "Corporate Finance or M&A Analyst",
-   "link": "https://jobs.citizensbank.com",
-   "notes": "Formal analyst program with Charlotte as a recruiting location.",
-   "email": "",
-   "watched": false
   },
   {
    "field": "banking",
@@ -1017,452 +1423,12 @@
    "reach": "Apply",
    "firm": "Deloitte Corporate Finance",
    "cities": [
-    "Dallas",
     "Charlotte"
    ],
    "kind": "Accounting firm's investment bank",
    "look_for": "Investment Banking Analyst",
    "link": "https://apply.deloitte.com",
-   "notes": "Middle-market M&A teams in Dallas and Charlotte.",
-   "email": "",
-   "watched": true
-  },
-  {
-   "field": "banking",
-   "odds": "Competitive",
-   "reach": "Apply",
-   "firm": "Chartwell Financial Advisory",
-   "cities": [
-    "Dallas"
-   ],
-   "kind": "Middle-market investment bank",
-   "look_for": "Analyst, Corporate Finance",
-   "link": "https://www.chartwellfa.com/about/careers/",
-   "notes": "ESOP and corporate finance adviser with a Plano office.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Competitive",
-   "reach": "Apply",
-   "firm": "RBC Capital Markets",
-   "cities": [
-    "Houston",
-    "Dallas"
-   ],
-   "kind": "Large platform",
-   "look_for": "Investment Banking Analyst",
-   "link": "https://rbc.wd3.myworkdayjobs.com/RBCGLOBAL1",
-   "notes": "Established energy practice in Houston.",
-   "email": "",
-   "watched": true
-  },
-  {
-   "field": "banking",
-   "odds": "Reach",
-   "reach": "Apply",
-   "firm": "Jefferies",
-   "cities": [
-    "Houston",
-    "Dallas",
-    "Charlotte"
-   ],
-   "kind": "Large platform",
-   "look_for": "Investment Banking Analyst",
-   "link": "https://www.jefferies.com/careers/",
-   "notes": "Major energy franchise in Houston; restructuring group.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Reach",
-   "reach": "Apply",
-   "firm": "Moelis & Company",
-   "cities": [
-    "Houston",
-    "Dallas"
-   ],
-   "kind": "Elite boutique",
-   "look_for": "Investment Banking Analyst",
-   "link": "https://www.moelis.com/careers/",
-   "notes": "Independent M&A and restructuring advice.",
-   "email": "",
-   "watched": true
-  },
-  {
-   "field": "banking",
-   "odds": "Reach",
-   "reach": "Apply",
-   "firm": "Evercore",
-   "cities": [
-    "Houston",
-    "Dallas"
-   ],
-   "kind": "Elite boutique",
-   "look_for": "Investment Banking Analyst",
-   "link": "https://www.evercore.com/careers/",
-   "notes": "Energy M&A in Houston.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "banking",
-   "odds": "Reach",
-   "reach": "Apply",
-   "firm": "Lazard",
-   "cities": [
-    "Houston",
-    "Charlotte"
-   ],
-   "kind": "Elite boutique",
-   "look_for": "Investment Banking Analyst",
-   "link": "https://www.lazard.com/careers/",
-   "notes": "M&A and restructuring advice; offices in Houston and Charlotte.",
-   "email": "",
-   "watched": true
-  },
-  {
-   "field": "banking",
-   "odds": "Reach",
-   "reach": "Apply",
-   "firm": "Perella Weinberg (TPH & Co.)",
-   "cities": [
-    "Houston"
-   ],
-   "kind": "Elite boutique",
-   "look_for": "Investment Banking Analyst",
-   "link": "https://www.pwpartners.com",
-   "notes": "Houston energy specialist.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "commercial",
-   "odds": "Priority",
-   "reach": "Apply",
-   "firm": "Bank OZK",
-   "cities": [
-    "Dallas",
-    "Charlotte"
-   ],
-   "kind": "Regional bank",
-   "look_for": "Corporate & Institutional Banking or Real Estate Analyst",
-   "link": "https://careers.ozk.com/",
-   "notes": "Little Rock headquarters. National commercial real estate lender with a large Dallas team and real estate bankers in Charlotte.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "commercial",
-   "odds": "Priority",
-   "reach": "Apply",
-   "firm": "Arvest Bank",
-   "cities": [
-    "Kansas City"
-   ],
-   "kind": "Regional bank",
-   "look_for": "Credit Analyst or Commercial Banking Analyst",
-   "link": "https://www.arvest.com/careers",
-   "notes": "Arkansas bank with Kansas City branches and commercial lending.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "commercial",
-   "odds": "Priority",
-   "reach": "Apply",
-   "firm": "Simmons Bank",
-   "cities": [
-    "Dallas",
-    "Houston"
-   ],
-   "kind": "Regional bank",
-   "look_for": "Credit Analyst or Commercial Banking Analyst",
-   "link": "https://simmonsbank.wd5.myworkdayjobs.com/SimmonsCareers",
-   "notes": "Arkansas headquarters with a commercial team in Dallas-Fort Worth.",
-   "email": "jobs@simmonsbank.com",
-   "watched": true
-  },
-  {
-   "field": "commercial",
-   "odds": "Priority",
-   "reach": "Apply",
-   "firm": "Encore Bank",
-   "cities": [
-    "Dallas",
-    "Charlotte"
-   ],
-   "kind": "Small bank",
-   "look_for": "Credit Analyst or Commercial Banking Analyst",
-   "link": "https://www.bankencore.com/careers",
-   "notes": "Little Rock headquarters; private commercial bank with Dallas and Charlotte offices.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "commercial",
-   "odds": "Priority",
-   "reach": "Apply",
-   "firm": "Texas Security Bank",
-   "cities": [
-    "Dallas"
-   ],
-   "kind": "Small bank",
-   "look_for": "Loan Administration Training Program or Credit Analyst",
-   "link": "https://www.texassecuritybank.com/careers/",
-   "notes": "Dallas bank for business owners. Runs its own training program for new lenders.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "commercial",
-   "odds": "Priority",
-   "reach": "Apply",
-   "firm": "PlainsCapital Bank",
-   "cities": [
-    "Dallas",
-    "Houston"
-   ],
-   "kind": "Regional bank",
-   "look_for": "Banker Development Program (starts as a Credit Analyst)",
-   "link": "https://plainscapital.com/banker-development-program/",
-   "notes": "Dallas headquarters. The 2027 class closed September 30, so email the credit team about late openings.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "commercial",
-   "odds": "Priority",
-   "reach": "Apply",
-   "firm": "Amegy Bank (Zions)",
-   "cities": [
-    "Houston",
-    "Dallas"
-   ],
-   "kind": "Regional bank",
-   "look_for": "Banker Development Program, Credit Analyst",
-   "link": "https://careers.amegybank.com/",
-   "notes": "Houston headquarters. January and June 2027 classes were posted for Houston and Dallas and are now closed; ask about openings.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "commercial",
-   "odds": "Priority",
-   "reach": "Apply",
-   "firm": "BOK Financial",
-   "cities": [
-    "Dallas",
-    "Houston",
-    "Kansas City"
-   ],
-   "kind": "Regional bank",
-   "look_for": "Accelerated Career Track, Commercial Banking",
-   "link": "https://jobs.bokf.com/go/University-Recruiting/1427600/",
-   "notes": "Commercial teams in three of my cities, and a rotational program for new graduates.",
-   "email": "",
-   "watched": true
-  },
-  {
-   "field": "commercial",
-   "odds": "Priority",
-   "reach": "Apply",
-   "firm": "Frost Bank",
-   "cities": [
-    "Dallas",
-    "Houston"
-   ],
-   "kind": "Regional bank",
-   "look_for": "Central Credit Underwriter I (commercial credit)",
-   "link": "https://careers.frostbank.com/us/en",
-   "notes": "Texas bank growing in Dallas and Houston.",
-   "email": "",
-   "watched": true
-  },
-  {
-   "field": "commercial",
-   "odds": "Priority",
-   "reach": "Apply",
-   "firm": "Susser Bank",
-   "cities": [
-    "Dallas",
-    "Houston"
-   ],
-   "kind": "Small bank",
-   "look_for": "Credit Analyst or Commercial Banking Analyst",
-   "link": "https://www.susserbank.com/about-us/careers/",
-   "notes": "Dallas-headquartered commercial bank.",
-   "email": "",
-   "watched": true
-  },
-  {
-   "field": "commercial",
-   "odds": "Priority",
-   "reach": "Apply",
-   "firm": "Third Coast Bank",
-   "cities": [
-    "Houston",
-    "Dallas"
-   ],
-   "kind": "Small bank",
-   "look_for": "Credit Analyst or Commercial Banking Analyst",
-   "link": "https://www.thirdcoast.bank/About-Us/tcb-careers",
-   "notes": "Houston-area commercial bank with Dallas-Fort Worth offices.",
-   "email": "",
-   "watched": true
-  },
-  {
-   "field": "commercial",
-   "odds": "Priority",
-   "reach": "Apply",
-   "firm": "Sunflower Bank",
-   "cities": [
-    "Dallas"
-   ],
-   "kind": "Regional bank",
-   "look_for": "Credit Analyst or Commercial Banking Analyst",
-   "link": "https://www.sunflowerbank.com/about-us/careers",
-   "notes": "Commercial bank with a Dallas office.",
-   "email": "",
-   "watched": true
-  },
-  {
-   "field": "commercial",
-   "odds": "Competitive",
-   "reach": "Apply",
-   "firm": "Inwood National Bank",
-   "cities": [
-    "Dallas"
-   ],
-   "kind": "Small bank",
-   "look_for": "Credit Analyst or Commercial Banking Analyst",
-   "link": "https://jobs.jobvite.com/inwoodbank",
-   "notes": "Dallas community bank.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "commercial",
-   "odds": "Competitive",
-   "reach": "Apply",
-   "firm": "Vista Bank",
-   "cities": [
-    "Dallas"
-   ],
-   "kind": "Small bank",
-   "look_for": "Credit Analyst or Commercial Banking Analyst",
-   "link": "https://www.vistabank.com/who-we-are/careers/",
-   "notes": "Texas community bank with Dallas branches.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "commercial",
-   "odds": "Competitive",
-   "reach": "Apply",
-   "firm": "Pegasus Bank",
-   "cities": [
-    "Dallas"
-   ],
-   "kind": "Small bank",
-   "look_for": "Credit Analyst or Commercial Banking Analyst",
-   "link": "https://pegasus.bank/join-our-team/",
-   "notes": "Dallas private and commercial bank.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "commercial",
-   "odds": "Competitive",
-   "reach": "Apply",
-   "firm": "Happy State Bank",
-   "cities": [
-    "Dallas"
-   ],
-   "kind": "Regional bank",
-   "look_for": "Credit Analyst or Commercial Banking Analyst",
-   "link": "https://happybank.com/about/careers/",
-   "notes": "Texas arm of Arkansas-based Centennial Bank.",
-   "email": "",
-   "watched": true
-  },
-  {
-   "field": "commercial",
-   "odds": "Competitive",
-   "reach": "Apply",
-   "firm": "Prosperity Bank",
-   "cities": [
-    "Houston",
-    "Dallas"
-   ],
-   "kind": "Regional bank",
-   "look_for": "Credit Analyst or Commercial Banking Analyst",
-   "link": "https://www.prosperitybankusa.com/careers/",
-   "notes": "Houston headquarters; one of the largest Texas banks.",
-   "email": "",
-   "watched": true
-  },
-  {
-   "field": "commercial",
-   "odds": "Competitive",
-   "reach": "Apply",
-   "firm": "Stellar Bank",
-   "cities": [
-    "Houston"
-   ],
-   "kind": "Regional bank",
-   "look_for": "Credit Analyst or Commercial Banking Analyst",
-   "link": "https://www.stellar.bank/About/Careers/Work-at-Stellar/",
-   "notes": "Houston commercial bank.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "commercial",
-   "odds": "Competitive",
-   "reach": "Apply",
-   "firm": "Gulf Capital Bank",
-   "cities": [
-    "Houston"
-   ],
-   "kind": "Small bank",
-   "look_for": "Credit Analyst or Commercial Banking Analyst",
-   "link": "https://www.gulfcapitalbank.com/new-careers/",
-   "notes": "Houston business bank, small enough to email the chief credit officer.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "commercial",
-   "odds": "Competitive",
-   "reach": "Apply",
-   "firm": "Woodforest National Bank",
-   "cities": [
-    "Houston"
-   ],
-   "kind": "Regional bank",
-   "look_for": "Credit Analyst or Commercial Banking Analyst",
-   "link": "https://www.woodforest.com/about-us/careers/",
-   "notes": "The Woodlands headquarters with a commercial lending group.",
-   "email": "",
-   "watched": false
-  },
-  {
-   "field": "commercial",
-   "odds": "Competitive",
-   "reach": "Apply",
-   "firm": "First Horizon",
-   "cities": [
-    "Charlotte",
-    "Houston",
-    "Dallas"
-   ],
-   "kind": "Regional bank",
-   "look_for": "Credit Analyst or Commercial Banking Analyst",
-   "link": "https://ibpwjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1",
-   "notes": "Southern regional bank with commercial teams in Charlotte and Texas.",
+   "notes": "Middle-market M&A team in Charlotte.",
    "email": "",
    "watched": true
   },
@@ -1472,12 +1438,16 @@
    "reach": "Apply",
    "firm": "Commerce Bank",
    "cities": [
-    "Kansas City"
+    "Kansas City",
+    "St. Louis",
+    "Springfield, MO",
+    "Central Illinois",
+    "Wichita"
    ],
    "kind": "Regional bank",
    "look_for": "Credit Analyst or Commercial Banking Trainee",
    "link": "https://careers.commercebank.com/us/en/",
-   "notes": "Kansas City headquarters. Hires entry-level credit analysts and commercial banking trainees.",
+   "notes": "Kansas City and St. Louis. Hires entry-level credit analysts and commercial banking trainees.",
    "email": "",
    "watched": true
   },
@@ -1488,7 +1458,8 @@
    "firm": "UMB Bank",
    "cities": [
     "Kansas City",
-    "Dallas"
+    "St. Louis",
+    "Phoenix"
    ],
    "kind": "Regional bank",
    "look_for": "Credit Analyst",
@@ -1503,28 +1474,33 @@
    "reach": "Apply",
    "firm": "Enterprise Bank & Trust",
    "cities": [
-    "Kansas City"
+    "St. Louis",
+    "Kansas City",
+    "Phoenix"
    ],
    "kind": "Regional bank",
    "look_for": "Credit Analyst or Commercial Banking Analyst",
    "link": "https://osv-enterprise.wd1.myworkdayjobs.com/EnterpriseBankTrust_Jobs",
-   "notes": "Business bank with Kansas City commercial lenders.",
+   "notes": "St. Louis business bank with Kansas City and Arizona lenders.",
    "email": "",
-   "watched": false
+   "watched": true
   },
   {
    "field": "commercial",
    "odds": "Priority",
    "reach": "Apply",
-   "firm": "Busey Bank (formerly CrossFirst)",
+   "firm": "Busey Bank",
    "cities": [
+    "Central Illinois",
     "Kansas City",
-    "Dallas"
+    "St. Louis",
+    "Phoenix",
+    "Wichita"
    ],
    "kind": "Regional bank",
    "look_for": "Credit Analyst or Commercial Banking Analyst",
    "link": "https://www.busey.com/about-us/careers",
-   "notes": "Took over CrossFirst, Leawood's business bank, with teams in Kansas City and Dallas.",
+   "notes": "Illinois bank that took over CrossFirst, with teams in Kansas City, Wichita and Phoenix.",
    "email": "",
    "watched": false
   },
@@ -1579,12 +1555,14 @@
    "reach": "Apply",
    "firm": "Equity Bank",
    "cities": [
-    "Kansas City"
+    "Wichita",
+    "Kansas City",
+    "Topeka"
    ],
    "kind": "Regional bank",
    "look_for": "Credit Analyst or Commercial Banking Analyst",
    "link": "https://www.equitybank.com/about/culture/job-opportunities/",
-   "notes": "Kansas bank that lends in Kansas City and Arkansas.",
+   "notes": "Wichita headquarters.",
    "email": "",
    "watched": false
   },
@@ -1594,12 +1572,14 @@
    "reach": "Apply",
    "firm": "INTRUST Bank",
    "cities": [
-    "Kansas City"
+    "Wichita",
+    "Kansas City",
+    "Topeka"
    ],
    "kind": "Regional bank",
    "look_for": "Credit Analyst or Commercial Banking Analyst",
    "link": "https://www.intrustbank.com/careers",
-   "notes": "Kansas bank with an Overland Park commercial office.",
+   "notes": "Wichita headquarters with an Overland Park office.",
    "email": "humanresources@intrustbank.com",
    "watched": true
   },
@@ -1624,12 +1604,13 @@
    "reach": "Apply",
    "firm": "Capitol Federal",
    "cities": [
+    "Topeka",
     "Kansas City"
    ],
    "kind": "Regional bank",
    "look_for": "Credit Analyst or Commercial Banking Analyst",
    "link": "https://www.capfed.com",
-   "notes": "Kansas bank building out commercial lending in Kansas City.",
+   "notes": "Topeka headquarters, building out commercial lending.",
    "email": "",
    "watched": false
   },
@@ -1637,16 +1618,15 @@
    "field": "commercial",
    "odds": "Priority",
    "reach": "Apply",
-   "firm": "Fifth Third (includes Comerica)",
+   "firm": "BOK Financial",
    "cities": [
-    "Charlotte",
-    "Dallas",
-    "Houston"
+    "Kansas City",
+    "Phoenix"
    ],
    "kind": "Regional bank",
-   "look_for": "Commercial Credit Analyst",
-   "link": "https://fifththird.wd5.myworkdayjobs.com/53careers",
-   "notes": "Bought Comerica, so it now hires commercial credit analysts in Texas as well as Charlotte.",
+   "look_for": "Accelerated Career Track, Commercial Banking",
+   "link": "https://jobs.bokf.com/go/University-Recruiting/1427600/",
+   "notes": "Commercial teams in Kansas City and Phoenix, and a rotational program for new graduates.",
    "email": "",
    "watched": true
   },
@@ -1654,16 +1634,73 @@
    "field": "commercial",
    "odds": "Priority",
    "reach": "Apply",
-   "firm": "Huntington (includes Veritex and Cadence)",
+   "firm": "Simmons Bank",
    "cities": [
+    "St. Louis",
+    "Kansas City",
+    "Springfield, MO"
+   ],
+   "kind": "Regional bank",
+   "look_for": "Credit Analyst or Commercial Banking Analyst",
+   "link": "https://simmonsbank.wd5.myworkdayjobs.com/SimmonsCareers",
+   "notes": "Commercial lenders in Missouri and Kansas.",
+   "email": "jobs@simmonsbank.com",
+   "watched": true
+  },
+  {
+   "field": "commercial",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Sunflower Bank",
+   "cities": [
+    "Kansas City",
+    "Phoenix"
+   ],
+   "kind": "Regional bank",
+   "look_for": "Credit Analyst or Commercial Banking Analyst",
+   "link": "https://www.sunflowerbank.com/about-us/careers",
+   "notes": "Commercial bank in Kansas, Missouri and Arizona.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "commercial",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Fifth Third Bank",
+   "cities": [
+    "Cincinnati",
+    "Cleveland",
+    "Columbus",
+    "Chicago",
     "Charlotte",
-    "Dallas",
-    "Houston"
+    "Raleigh",
+    "Phoenix"
+   ],
+   "kind": "Regional bank",
+   "look_for": "Commercial Credit Analyst",
+   "link": "https://fifththird.wd5.myworkdayjobs.com/53careers",
+   "notes": "Cincinnati headquarters. Posts commercial credit analyst jobs all year.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "commercial",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Huntington Bank",
+   "cities": [
+    "Columbus",
+    "Cleveland",
+    "Cincinnati",
+    "Chicago",
+    "Minneapolis",
+    "Charlotte"
    ],
    "kind": "Regional bank",
    "look_for": "Credit Analyst, Corporate or Business Banking",
    "link": "https://huntington.wd12.myworkdayjobs.com/HNBcareers",
-   "notes": "Expanded into Texas and Charlotte; posts credit and underwriting jobs in both.",
+   "notes": "Columbus headquarters. Posts July 2027 corporate banking analyst classes and credit analyst jobs.",
    "email": "",
    "watched": true
   },
@@ -1674,13 +1711,13 @@
    "firm": "Regions Bank",
    "cities": [
     "Charlotte",
-    "Dallas",
-    "Houston"
+    "St. Louis",
+    "Greenville"
    ],
    "kind": "Regional bank",
    "look_for": "Corporate Banking or Credit Products Associate",
    "link": "https://regions.wd5.myworkdayjobs.com/Regions_Careers",
-   "notes": "Southern regional bank; Charlotte associate jobs open now.",
+   "notes": "Regional bank; Charlotte corporate banking associate jobs open now.",
    "email": "",
    "watched": true
   },
@@ -1691,8 +1728,9 @@
    "firm": "Truist",
    "cities": [
     "Charlotte",
-    "Houston",
-    "Dallas"
+    "Raleigh",
+    "Greensboro",
+    "Greenville"
    ],
    "kind": "Regional bank",
    "look_for": "Credit Delivery or Commercial Associate",
@@ -1707,13 +1745,15 @@
    "reach": "Apply",
    "firm": "SouthState Bank",
    "cities": [
-    "Charlotte",
-    "Dallas"
+    "Columbia, SC",
+    "Charleston",
+    "Greenville",
+    "Charlotte"
    ],
    "kind": "Regional bank",
    "look_for": "Credit Analyst or Commercial Banking Analyst",
    "link": "https://careers.southstatebank.com/us/en",
-   "notes": "Southern regional bank with commercial teams in Charlotte and, through Independent Financial, Dallas.",
+   "notes": "Regional bank with deep South Carolina roots. Has a July 2027 commercial banking associate class in Charleston.",
    "email": "",
    "watched": true
   },
@@ -1723,12 +1763,14 @@
    "reach": "Apply",
    "firm": "First Citizens Bank",
    "cities": [
+    "Raleigh",
+    "Columbia, SC",
     "Charlotte"
    ],
    "kind": "Regional bank",
    "look_for": "Commercial Credit Analyst",
    "link": "https://jobs.firstcitizens.com",
-   "notes": "North Carolina bank with a large commercial finance business.",
+   "notes": "Raleigh headquarters with a large commercial finance business.",
    "email": "",
    "watched": false
   },
@@ -1738,12 +1780,15 @@
    "reach": "Apply",
    "firm": "Pinnacle Financial (includes Synovus)",
    "cities": [
-    "Charlotte"
+    "Charlotte",
+    "Greensboro",
+    "Greenville",
+    "Charleston"
    ],
    "kind": "Regional bank",
    "look_for": "Credit Analyst or Commercial Banking Analyst",
    "link": "https://careers.synovus.com/us/en",
-   "notes": "Merged with Synovus; commercial bankers in Charlotte.",
+   "notes": "Merged with Synovus; commercial bankers across the Carolinas.",
    "email": "careers@synovus.com",
    "watched": true
   },
@@ -1753,12 +1798,14 @@
    "reach": "Apply",
    "firm": "First Bank",
    "cities": [
+    "Raleigh",
+    "Greensboro",
     "Charlotte"
    ],
    "kind": "Small bank",
    "look_for": "Credit Analyst or Commercial Banking Analyst",
    "link": "https://www.localfirstbank.com",
-   "notes": "Community bank for North and South Carolina with Charlotte offices.",
+   "notes": "Community bank for North and South Carolina.",
    "email": "",
    "watched": false
   },
@@ -1768,12 +1815,14 @@
    "reach": "Apply",
    "firm": "TowneBank",
    "cities": [
-    "Charlotte"
+    "Charlotte",
+    "Raleigh",
+    "Greensboro"
    ],
    "kind": "Regional bank",
    "look_for": "Credit Analyst or Commercial Banking Analyst",
    "link": "https://www.townebank.com/about-towne/careers/",
-   "notes": "Southeastern bank with a Charlotte office.",
+   "notes": "Southeastern bank with North Carolina offices.",
    "email": "",
    "watched": true
   },
@@ -1799,13 +1848,14 @@
    "firm": "Wells Fargo",
    "cities": [
     "Charlotte",
-    "Dallas",
-    "Houston"
+    "Minneapolis",
+    "Phoenix",
+    "St. Louis"
    ],
    "kind": "National bank",
    "look_for": "Commercial or Corporate Banking Analyst",
    "link": "https://wf.wd1.myworkdayjobs.com/WellsFargoJobs",
-   "notes": "Commercial and corporate banking teams in three of my cities; the 2027 commercial development program closed in September.",
+   "notes": "Large campuses in Charlotte, Minneapolis, Phoenix and St. Louis.",
    "email": "",
    "watched": true
   },
@@ -1816,13 +1866,15 @@
    "firm": "Bank of America",
    "cities": [
     "Charlotte",
-    "Dallas",
-    "Houston"
+    "Chicago",
+    "Phoenix",
+    "Minneapolis",
+    "St. Louis"
    ],
    "kind": "National bank",
    "look_for": "Commercial Credit Analyst or Commercial Associate",
    "link": "https://ghr.wd1.myworkdayjobs.com/Lateral-US",
-   "notes": "Charlotte headquarters; commercial credit jobs open in Texas and Charlotte.",
+   "notes": "Charlotte headquarters; commercial credit jobs open in several of my cities.",
    "email": "",
    "watched": true
   },
@@ -1832,13 +1884,15 @@
    "reach": "Apply",
    "firm": "JPMorgan Chase",
    "cities": [
-    "Dallas",
-    "Houston"
+    "Columbus",
+    "Chicago",
+    "Phoenix",
+    "Cleveland"
    ],
    "kind": "National bank",
    "look_for": "Commercial Banking or Credit Risk Analyst",
    "link": "https://careers.jpmorgan.com",
-   "notes": "Plano campus and Houston commercial bank.",
+   "notes": "Columbus is one of its biggest offices and far less crowded than New York.",
    "email": "",
    "watched": true
   },
@@ -1848,15 +1902,1436 @@
    "reach": "Apply",
    "firm": "U.S. Bank",
    "cities": [
+    "Minneapolis",
+    "Cincinnati",
+    "St. Louis",
     "Kansas City",
     "Charlotte"
    ],
    "kind": "National bank",
    "look_for": "Commercial Credit Analyst",
    "link": "https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers",
-   "notes": "Large Kansas City operation and a growing Charlotte office.",
+   "notes": "Minneapolis headquarters, with credit teams in Cincinnati, St. Louis and Kansas City.",
    "email": "",
    "watched": true
+  },
+  {
+   "field": "commercial",
+   "odds": "Competitive",
+   "reach": "Apply",
+   "firm": "First Horizon",
+   "cities": [
+    "Charlotte",
+    "Raleigh",
+    "Greensboro"
+   ],
+   "kind": "Regional bank",
+   "look_for": "Credit Analyst or Commercial Banking Analyst",
+   "link": "https://ibpwjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1",
+   "notes": "Southern regional bank with commercial teams in North Carolina.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "commercial",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "KeyBank",
+   "cities": [
+    "Cleveland",
+    "Dayton"
+   ],
+   "kind": "Regional bank",
+   "look_for": "Commercial Analyst or Credit Associate",
+   "link": "https://keybank.wd5.myworkdayjobs.com/External_Career_Site",
+   "notes": "Cleveland headquarters. Commercial Analyst and Credit Associate jobs open now.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "commercial",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "PNC Bank",
+   "cities": [
+    "Cleveland",
+    "Cincinnati",
+    "Charlotte",
+    "Raleigh"
+   ],
+   "kind": "National bank",
+   "look_for": "Commercial Banking or Credit Analyst",
+   "link": "https://pnc.wd5.myworkdayjobs.com/External",
+   "notes": "Big Cleveland operation since it bought National City.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "commercial",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Park National Bank",
+   "cities": [
+    "Columbus",
+    "Cincinnati",
+    "Charlotte"
+   ],
+   "kind": "Small bank",
+   "look_for": "Credit Analyst or Commercial Banking Analyst",
+   "link": "https://parknationalbank.com/about/careers/",
+   "notes": "Ohio community bank based in Newark, near Columbus.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "commercial",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "First Financial Bank",
+   "cities": [
+    "Cincinnati",
+    "Columbus",
+    "Dayton"
+   ],
+   "kind": "Regional bank",
+   "look_for": "Credit Analyst or Commercial Banking Analyst",
+   "link": "https://www.bankatfirst.com",
+   "notes": "Cincinnati headquarters.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "commercial",
+   "odds": "Competitive",
+   "reach": "Apply",
+   "firm": "WesBanco",
+   "cities": [
+    "Columbus",
+    "Cleveland",
+    "Cincinnati"
+   ],
+   "kind": "Regional bank",
+   "look_for": "Credit Analyst or Commercial Banking Analyst",
+   "link": "https://www.wesbanco.com/careers/",
+   "notes": "Regional bank with commercial lenders across Ohio.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "commercial",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Old National Bank (includes Bremer)",
+   "cities": [
+    "Minneapolis",
+    "Chicago"
+   ],
+   "kind": "Regional bank",
+   "look_for": "Credit Analyst or Commercial Banking Analyst",
+   "link": "https://www.oldnational.com/about-us/careers/",
+   "notes": "Bought Bremer Bank, so it is now a large Twin Cities commercial lender.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "commercial",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Associated Bank",
+   "cities": [
+    "Minneapolis",
+    "Chicago",
+    "St. Louis"
+   ],
+   "kind": "Regional bank",
+   "look_for": "Credit Analyst or Commercial Banking Analyst",
+   "link": "https://associatedbank.wd1.myworkdayjobs.com/external_careers",
+   "notes": "Midwest regional bank with a Minneapolis commercial team.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "commercial",
+   "odds": "Competitive",
+   "reach": "Apply",
+   "firm": "Stearns Bank",
+   "cities": [
+    "Minneapolis",
+    "Phoenix"
+   ],
+   "kind": "Small bank",
+   "look_for": "Credit Analyst or Commercial Banking Analyst",
+   "link": "https://www.stearnsbank.com/about/careers",
+   "notes": "Minnesota small-business lender with an Arizona office.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "commercial",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Western Alliance Bank",
+   "cities": [
+    "Phoenix",
+    "Tucson"
+   ],
+   "kind": "Regional bank",
+   "look_for": "Credit Analyst or Commercial Banking Analyst",
+   "link": "https://westernalliancebank.wd5.myworkdayjobs.com/WAB",
+   "notes": "Phoenix headquarters; runs Alliance Bank of Arizona.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "commercial",
+   "odds": "Competitive",
+   "reach": "Apply",
+   "firm": "National Bank of Arizona (Zions)",
+   "cities": [
+    "Phoenix",
+    "Tucson"
+   ],
+   "kind": "Regional bank",
+   "look_for": "Credit Analyst or Commercial Banking Analyst",
+   "link": "https://www.nbarizona.com",
+   "notes": "Phoenix-based bank owned by Zions.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "commercial",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Wintrust",
+   "cities": [
+    "Chicago"
+   ],
+   "kind": "Regional bank",
+   "look_for": "Credit Analyst or Commercial Banking Analyst",
+   "link": "https://wintrust.wd1.myworkdayjobs.com/Search",
+   "notes": "Chicago-area bank known for middle-market lending.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "commercial",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Byline Bank",
+   "cities": [
+    "Chicago"
+   ],
+   "kind": "Small bank",
+   "look_for": "Credit Analyst or Commercial Banking Analyst",
+   "link": "https://www.bylinebank.com/about-us/careers/",
+   "notes": "Chicago commercial and SBA lender.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "commercial",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Midland States Bank",
+   "cities": [
+    "Central Illinois",
+    "St. Louis",
+    "Chicago"
+   ],
+   "kind": "Regional bank",
+   "look_for": "Credit Analyst or Commercial Banking Analyst",
+   "link": "https://midlandsb.wd1.myworkdayjobs.com/msbcareers",
+   "notes": "Effingham, Illinois headquarters.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "commercial",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "BMO",
+   "cities": [
+    "Chicago",
+    "Minneapolis",
+    "Phoenix"
+   ],
+   "kind": "National bank",
+   "look_for": "Commercial or Corporate Banking Analyst",
+   "link": "https://bmo.wd3.myworkdayjobs.com/External",
+   "notes": "Chicago is its US headquarters.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "commercial",
+   "odds": "Competitive",
+   "reach": "Apply",
+   "firm": "First Mid Bank & Trust",
+   "cities": [
+    "Central Illinois",
+    "St. Louis"
+   ],
+   "kind": "Small bank",
+   "look_for": "Credit Analyst or Commercial Banking Analyst",
+   "link": "https://www.firstmid.com/about/careers",
+   "notes": "Central Illinois community bank with wealth and insurance arms.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "commercial",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Emprise Bank",
+   "cities": [
+    "Wichita",
+    "Kansas City"
+   ],
+   "kind": "Small bank",
+   "look_for": "Credit Analyst or Commercial Banking Analyst",
+   "link": "https://www.emprisebank.com/careers/",
+   "notes": "Family-owned Wichita bank.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "commercial",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Great Southern Bank",
+   "cities": [
+    "Springfield, MO",
+    "St. Louis",
+    "Kansas City",
+    "Chicago"
+   ],
+   "kind": "Regional bank",
+   "look_for": "Credit Analyst or Commercial Banking Analyst",
+   "link": "https://www.greatsouthernbank.com/about/careers",
+   "notes": "Springfield, Missouri headquarters.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "commercial",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Central Bank",
+   "cities": [
+    "St. Louis",
+    "Kansas City",
+    "Springfield, MO"
+   ],
+   "kind": "Regional bank",
+   "look_for": "Credit Analyst or Commercial Banking Analyst",
+   "link": "https://www.centralbank.net/careers/",
+   "notes": "Missouri bank group based in Jefferson City.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "commercial",
+   "odds": "Competitive",
+   "reach": "Apply",
+   "firm": "Midwest BankCentre",
+   "cities": [
+    "St. Louis"
+   ],
+   "kind": "Small bank",
+   "look_for": "Credit Analyst or Commercial Banking Analyst",
+   "link": "https://www.midwestbankcentre.com/about/careers/",
+   "notes": "St. Louis community bank.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "commercial",
+   "odds": "Competitive",
+   "reach": "Apply",
+   "firm": "First Bank (St. Louis)",
+   "cities": [
+    "St. Louis"
+   ],
+   "kind": "Small bank",
+   "look_for": "Credit Analyst or Commercial Banking Analyst",
+   "link": "https://www.firstbanks.com",
+   "notes": "Family-owned St. Louis bank.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "commercial",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Southern First Bank",
+   "cities": [
+    "Greenville",
+    "Charleston",
+    "Columbia, SC",
+    "Charlotte",
+    "Raleigh",
+    "Greensboro"
+   ],
+   "kind": "Small bank",
+   "look_for": "Credit Analyst or Commercial Banking Analyst",
+   "link": "https://www.southernfirst.com/careers",
+   "notes": "Greenville headquarters with offices across the Carolinas.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "commercial",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "United Community Bank",
+   "cities": [
+    "Greenville",
+    "Raleigh",
+    "Charleston"
+   ],
+   "kind": "Regional bank",
+   "look_for": "Credit Analyst or Commercial Banking Analyst",
+   "link": "https://www.ucbi.com",
+   "notes": "Greenville headquarters.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "commercial",
+   "odds": "Competitive",
+   "reach": "Apply",
+   "firm": "Live Oak Bank",
+   "cities": [
+    "Wilmington, NC"
+   ],
+   "kind": "Small bank",
+   "look_for": "Loan or Portfolio Analyst",
+   "link": "https://liveoakbancshares.wd1.myworkdayjobs.com/Live_Oak",
+   "notes": "Wilmington. One of the country's largest SBA lenders.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Charles Schwab",
+   "cities": [
+    "Phoenix",
+    "Charlotte"
+   ],
+   "kind": "National wealth firm",
+   "look_for": "Wealth Management Academy Professional",
+   "link": "https://www.schwabjobs.com/early-careers-overview",
+   "notes": "The academy has April 2027 cohorts in Phoenix and Charlotte, pays for the SIE, Series 7 and 66, and asks for CFP coursework finished or under way.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Vanguard",
+   "cities": [
+    "Phoenix",
+    "Charlotte"
+   ],
+   "kind": "National wealth firm",
+   "look_for": "Client Relationship Associate",
+   "link": "https://vanguard.wd5.myworkdayjobs.com/vanguard_external",
+   "notes": "Scottsdale and Charlotte campuses.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Fidelity Investments",
+   "cities": [
+    "Cincinnati",
+    "Raleigh",
+    "Phoenix"
+   ],
+   "kind": "National wealth firm",
+   "look_for": "Financial Representative or Associate Financial Consultant",
+   "link": "https://fmr.wd1.myworkdayjobs.com/FidelityCareers",
+   "notes": "Large campuses near Cincinnati and in Durham, plus branches in most of my cities.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Merrill (Bank of America)",
+   "cities": [
+    "Minneapolis",
+    "Kansas City",
+    "St. Louis",
+    "Cincinnati",
+    "Phoenix",
+    "Tucson",
+    "Chicago",
+    "Charlotte",
+    "Greensboro",
+    "Raleigh"
+   ],
+   "kind": "National wealth firm",
+   "look_for": "Advisor Development Program or Client Associate",
+   "link": "https://ghr.wd1.myworkdayjobs.com/Lateral-US",
+   "notes": "Trains new advisors on salary. Openings in Kansas City, St. Louis, Cincinnati, Minneapolis, Arizona and the Carolinas.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Edward Jones",
+   "cities": [
+    "St. Louis",
+    "Phoenix"
+   ],
+   "kind": "National wealth firm",
+   "look_for": "Associate Financial Advisor",
+   "link": "https://careers.edwardjones.com",
+   "notes": "St. Louis headquarters and a Tempe campus. Pays for licenses and training.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Ameriprise",
+   "cities": [
+    "Minneapolis"
+   ],
+   "kind": "National wealth firm",
+   "look_for": "Financial Advisor Associate or Paraplanner",
+   "link": "https://ameriprise.wd5.myworkdayjobs.com/Ameriprise",
+   "notes": "Minneapolis headquarters.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Thrivent",
+   "cities": [
+    "Minneapolis"
+   ],
+   "kind": "National wealth firm",
+   "look_for": "Associate Financial Advisor",
+   "link": "https://thrivent.wd5.myworkdayjobs.com/external",
+   "notes": "Minneapolis headquarters, with advisor teams across the Midwest and Carolinas.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Morgan Stanley",
+   "cities": [
+    "Cincinnati",
+    "Cleveland",
+    "Columbus",
+    "Minneapolis",
+    "Kansas City",
+    "Phoenix",
+    "Chicago",
+    "Charlotte"
+   ],
+   "kind": "National wealth firm",
+   "look_for": "Client Service Associate or Financial Advisor Associate",
+   "link": "https://ms.wd5.myworkdayjobs.com/External",
+   "notes": "Branches in most of my cities.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "RBC Wealth Management",
+   "cities": [
+    "Minneapolis",
+    "Phoenix",
+    "St. Louis",
+    "Raleigh"
+   ],
+   "kind": "National wealth firm",
+   "look_for": "Client Associate",
+   "link": "https://rbc.wd3.myworkdayjobs.com/RBCGLOBAL1",
+   "notes": "US headquarters in Minneapolis. Client Associate jobs open in Phoenix, St. Louis and Raleigh.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "U.S. Bank Wealth Management",
+   "cities": [
+    "Minneapolis",
+    "Cincinnati",
+    "Columbus",
+    "Phoenix"
+   ],
+   "kind": "National wealth firm",
+   "look_for": "Associate Wealth Management Advisor",
+   "link": "https://usbank.wd1.myworkdayjobs.com/US_Bank_Careers",
+   "notes": "Minneapolis headquarters. Associate advisor jobs open in Arizona and Cincinnati.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "LPL Financial",
+   "cities": [
+    "Charlotte",
+    "Raleigh"
+   ],
+   "kind": "National wealth firm",
+   "look_for": "Client Service Associate",
+   "link": "https://lplfinancial.wd1.myworkdayjobs.com/External",
+   "notes": "Fort Mill campus, just south of Charlotte.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "advising",
+   "odds": "Competitive",
+   "reach": "Apply",
+   "firm": "Northern Trust",
+   "cities": [
+    "Chicago",
+    "Phoenix",
+    "Cleveland",
+    "Minneapolis"
+   ],
+   "kind": "National wealth firm",
+   "look_for": "Associate Wealth Advisor or Analyst",
+   "link": "https://ntrs.wd1.myworkdayjobs.com/northerntrust",
+   "notes": "Chicago headquarters and a large Tempe office.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "advising",
+   "odds": "Competitive",
+   "reach": "Apply",
+   "firm": "TIAA",
+   "cities": [
+    "Charlotte"
+   ],
+   "kind": "National wealth firm",
+   "look_for": "Financial Consultant or Wealth Associate",
+   "link": "https://tiaa.wd1.myworkdayjobs.com/Search",
+   "notes": "Large Charlotte campus.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "advising",
+   "odds": "Competitive",
+   "reach": "Apply",
+   "firm": "Northwestern Mutual",
+   "cities": [
+    "Minneapolis",
+    "Columbus",
+    "Cincinnati",
+    "Chicago",
+    "Phoenix",
+    "Charlotte",
+    "Raleigh"
+   ],
+   "kind": "National wealth firm",
+   "look_for": "Associate Financial Representative or Client Associate",
+   "link": "https://www.northwesternmutual.com/careers/",
+   "notes": "Offices in every area on my list. Client associate jobs pay a salary; advisor jobs are mostly commission.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Competitive",
+   "reach": "Apply",
+   "firm": "Osaic",
+   "cities": [
+    "Phoenix"
+   ],
+   "kind": "National wealth firm",
+   "look_for": "Advisor Support or Planning Associate",
+   "link": "https://osaic.com/careers",
+   "notes": "Scottsdale headquarters.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Benjamin F. Edwards",
+   "cities": [
+    "St. Louis"
+   ],
+   "kind": "Regional wealth firm",
+   "look_for": "Client Associate or Associate Advisor",
+   "link": "https://www.benjaminfedwards.com/careers/",
+   "notes": "St. Louis brokerage and planning firm.",
+   "email": "inquiries@benjaminfedwards.com",
+   "watched": true
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Creative Planning",
+   "cities": [
+    "Kansas City",
+    "Wichita",
+    "St. Louis",
+    "Minneapolis",
+    "Phoenix"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://creativeplanning.com/careers/",
+   "notes": "Overland Park headquarters; one of the largest planning firms in the country. Publishes a careers inbox.",
+   "email": "careers@creativeplanning.com",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Mariner",
+   "cities": [
+    "Kansas City"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor or Wealth Planning Analyst",
+   "link": "https://jobs.ashbyhq.com/mariner-careers",
+   "notes": "Overland Park headquarters.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Wealth Enhancement",
+   "cities": [
+    "Minneapolis",
+    "Cleveland",
+    "Cincinnati",
+    "Raleigh",
+    "Phoenix"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://wealthenhancement.wd1.myworkdayjobs.com/WEG_Careers",
+   "notes": "Minneapolis-area headquarters with offices in most of my areas.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "CAPTRUST",
+   "cities": [
+    "Raleigh",
+    "Charlotte",
+    "Greensboro",
+    "Phoenix",
+    "Kansas City",
+    "Wichita",
+    "Cleveland"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Client Management Associate or Financial Planning Associate",
+   "link": "https://www.captrust.com/careers/",
+   "notes": "Raleigh headquarters; one of the largest independent advisers.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Mercer Advisors",
+   "cities": [
+    "Columbus",
+    "Cincinnati",
+    "Raleigh",
+    "Kansas City",
+    "Phoenix",
+    "Minneapolis"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Wealth Advisor or Planning Associate",
+   "link": "https://www.merceradvisors.com",
+   "notes": "National planning firm with offices in most of my areas.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Focus Partners Wealth (formerly Buckingham)",
+   "cities": [
+    "St. Louis",
+    "Kansas City",
+    "Phoenix",
+    "Cincinnati",
+    "Charleston",
+    "Charlotte"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Wealth Advisor",
+   "link": "https://ffpar.wd108.myworkdayjobs.com/External",
+   "notes": "Planning firm with a St. Louis base.",
+   "email": "careers@focuspartners.com",
+   "watched": true
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Moneta",
+   "cities": [
+    "St. Louis",
+    "Kansas City",
+    "Chicago"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Client Service or Planning Associate",
+   "link": "https://monetagroup.com/careers",
+   "notes": "St. Louis headquarters; planning for families and business owners.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Hamilton Capital",
+   "cities": [
+    "Columbus"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Paraplanner or Financial Planning Associate",
+   "link": "https://hamiltoncapital.isolvedhire.com/jobs/",
+   "notes": "Columbus wealth firm that hires paraplanners.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "MAI Capital Management",
+   "cities": [
+    "Cleveland"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://www.maicapital.com",
+   "notes": "Cleveland headquarters.",
+   "email": "info@maicapital.com",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Johnson Investment Counsel",
+   "cities": [
+    "Cincinnati",
+    "Cleveland",
+    "Columbus",
+    "Dayton"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Portfolio Manager or Planning Associate",
+   "link": "https://www.johnsoninv.com/about/careers",
+   "notes": "Cincinnati headquarters.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Clearstead",
+   "cities": [
+    "Cleveland"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://clearstead.com/careers/",
+   "notes": "Cleveland adviser to families and institutions.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Ancora",
+   "cities": [
+    "Cleveland",
+    "Columbus"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://ancora.net/careers/",
+   "notes": "Cleveland wealth and asset manager.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "HB Wealth",
+   "cities": [
+    "Charlotte",
+    "Greenville",
+    "Columbia, SC"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor or Client Service Associate",
+   "link": "https://hbwealth.com/careers/",
+   "notes": "Fee-only firm with offices in Charlotte, Greenville and Columbia.",
+   "email": "hr@hbwealth.com",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Apply",
+   "firm": "Prime Capital Financial",
+   "cities": [
+    "Kansas City",
+    "Wichita",
+    "St. Louis",
+    "Charleston",
+    "Charlotte"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://primefinancial.com",
+   "notes": "Overland Park planning and retirement firm.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Competitive",
+   "reach": "Apply",
+   "firm": "CliftonLarsonAllen (CLA) Wealth",
+   "cities": [
+    "Minneapolis"
+   ],
+   "kind": "Accounting firm's wealth arm",
+   "look_for": "Wealth Associate",
+   "link": "https://cliftonlarsonallen.wd115.myworkdayjobs.com/CLA",
+   "notes": "Minneapolis-based accounting firm with a wealth advisory practice.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "advising",
+   "odds": "Competitive",
+   "reach": "Apply",
+   "firm": "Curi Capital",
+   "cities": [
+    "Raleigh",
+    "Chicago"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://job-boards.greenhouse.io/curicapital",
+   "notes": "Raleigh wealth and retirement adviser.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "advising",
+   "odds": "Competitive",
+   "reach": "Apply",
+   "firm": "Edelman Financial Engines",
+   "cities": [
+    "Phoenix",
+    "Chicago",
+    "Charlotte"
+   ],
+   "kind": "National planning firm",
+   "look_for": "Associate Financial Planner",
+   "link": "https://job-boards.greenhouse.io/edelmanfinancialenginesllc",
+   "notes": "Hires associate planners who are working toward the CFP.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "advising",
+   "odds": "Competitive",
+   "reach": "Apply",
+   "firm": "Modern Wealth Management",
+   "cities": [
+    "Kansas City"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://www.modwm.com/",
+   "notes": "Lenexa headquarters.",
+   "email": "",
+   "watched": true
+  },
+  {
+   "field": "advising",
+   "odds": "Competitive",
+   "reach": "Apply",
+   "firm": "Savant Wealth Management",
+   "cities": [
+    "Central Illinois",
+    "Chicago"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://savantwealth.com",
+   "notes": "Rockford, Illinois headquarters.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Competitive",
+   "reach": "Apply",
+   "firm": "COUNTRY Financial",
+   "cities": [
+    "Central Illinois"
+   ],
+   "kind": "Insurance and planning firm",
+   "look_for": "Financial Advisor or Associate",
+   "link": "https://www.countryfinancial.com/en/about-us/careers.html",
+   "notes": "Bloomington, Illinois headquarters.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Truepoint Wealth Counsel",
+   "cities": [
+    "Cincinnati"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://truepointwealth.com/careers/",
+   "notes": "Independent fee-only Cincinnati firm since 1990.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Foster & Motley",
+   "cities": [
+    "Cincinnati"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://www.fosterandmotley.com/services/careers",
+   "notes": "Cincinnati planning firm. Publishes a careers inbox.",
+   "email": "careers@fosterandmotley.com",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "MCF Advisors",
+   "cities": [
+    "Cincinnati",
+    "Columbus",
+    "Dayton"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://www.mcfadvisors.com/careers",
+   "notes": "Works with families and business owners. Publishes a careers inbox.",
+   "email": "careers@mcfadvisors.com",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Bartlett Wealth Management",
+   "cities": [
+    "Cincinnati",
+    "Chicago"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://bartlett1898.com/careers/",
+   "notes": "Cincinnati firm dating to 1898.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "Hengehold Capital Management",
+   "cities": [
+    "Cincinnati"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://www.hengeholdcapital.com",
+   "notes": "Cincinnati planning firm since 1990.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "NorthRock Partners",
+   "cities": [
+    "Minneapolis",
+    "Chicago",
+    "Columbus",
+    "Cincinnati",
+    "Raleigh"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://northrockpartners.com/careers",
+   "notes": "Minneapolis headquarters; planning, tax and investments under one roof.",
+   "email": "info@northrockpartners.com",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "FCI Advisors",
+   "cities": [
+    "Kansas City"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://fciadvisors.com/",
+   "notes": "Fee-only Overland Park firm.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "AE Wealth Management",
+   "cities": [
+    "Topeka"
+   ],
+   "kind": "Regional wealth firm",
+   "look_for": "Advisor Support or Planning Associate",
+   "link": "https://aewealthmanagement.com/join/",
+   "notes": "Topeka platform that supports independent advisors.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Plancorp",
+   "cities": [
+    "St. Louis",
+    "Chicago"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://www.plancorp.com/about-us/careers",
+   "notes": "Fee-only St. Louis planning firm.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Matter Family Office",
+   "cities": [
+    "St. Louis",
+    "Raleigh"
+   ],
+   "kind": "Family office",
+   "look_for": "Client Service or Planning Associate",
+   "link": "https://www.matterfamilyoffice.com/careers",
+   "notes": "St. Louis family office. Publishes a careers inbox.",
+   "email": "careers@matterfamilyoffice.com",
+   "watched": true
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "ArchBridge Family Office (St. Louis Trust)",
+   "cities": [
+    "St. Louis"
+   ],
+   "kind": "Family office",
+   "look_for": "Client Service Associate",
+   "link": "https://archbridge.com/",
+   "notes": "St. Louis trust and family office. Publishes a careers inbox.",
+   "email": "careers@archbridge.com",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "Visionary Wealth Advisors",
+   "cities": [
+    "St. Louis",
+    "Kansas City"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://visionarywealthadvisors.com/join-us/",
+   "notes": "St. Louis independent planning firm.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "Trek Financial",
+   "cities": [
+    "Phoenix"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://trekfinancial.com/",
+   "notes": "Scottsdale firm of independent advisors.",
+   "email": "info@trekfinancial.com",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "United Planners",
+   "cities": [
+    "Phoenix"
+   ],
+   "kind": "Regional wealth firm",
+   "look_for": "Advisor Support or Planning Associate",
+   "link": "https://unitedplanners.com/joinup/",
+   "notes": "Scottsdale advisor-owned network.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Bragg Financial Advisors",
+   "cities": [
+    "Charlotte"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://braggfinancial.com/careers/",
+   "notes": "Family-run Charlotte firm, more than 50 years old.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Trust Company of the South",
+   "cities": [
+    "Greensboro",
+    "Raleigh",
+    "Charlotte"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://www.trustcompanyofthesouth.com",
+   "notes": "Greensboro-area wealth and trust company.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "Novare Capital Management",
+   "cities": [
+    "Charlotte"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://novarecapital.com/who-we-are/careers/",
+   "notes": "Charlotte family wealth firm.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "New Republic Partners",
+   "cities": [
+    "Charlotte",
+    "Raleigh"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://newrepublicpartners.com/about/join-us/",
+   "notes": "Charlotte. Combines wealth management, lending and investments, so it covers all three of my fields.",
+   "email": "info@newrepublicpartners.com",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "Colony Family Offices",
+   "cities": [
+    "Charlotte"
+   ],
+   "kind": "Family office",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://colonyfamilyoffices.com/",
+   "notes": "Charlotte multi-family office.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Veratis Advisors",
+   "cities": [
+    "Raleigh"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://www.veratisadvisors.com/careers/",
+   "notes": "Cary. Retirement plans and personal wealth. Publishes a careers inbox.",
+   "email": "careers@veratisadvisors.com",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "Franklin Street Partners",
+   "cities": [
+    "Raleigh"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://franklin-street.com/",
+   "notes": "Chapel Hill wealth firm owned by Fifth Third.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Global View",
+   "cities": [
+    "Greenville"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://globalviewinv.com/",
+   "notes": "Fee-only Greenville planning firm.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Foster Victor Wealth Advisors",
+   "cities": [
+    "Greenville"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://fostervictor.com/careers/",
+   "notes": "Boutique Greenville wealth firm.",
+   "email": "info@fostervictor.com",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Greenwood Capital",
+   "cities": [
+    "Greenville"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://greenwoodcapital.isolvedhire.com/jobs/",
+   "notes": "Greenville and Greenwood, South Carolina.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Priority",
+   "reach": "Email",
+   "firm": "Colonial Trust",
+   "cities": [
+    "Greenville",
+    "Charleston",
+    "Columbia, SC"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://colonialtrust.com/",
+   "notes": "South Carolina trust and wealth firm.",
+   "email": "",
+   "watched": false
+  },
+  {
+   "field": "advising",
+   "odds": "Competitive",
+   "reach": "Email",
+   "firm": "Apollon Wealth Management",
+   "cities": [
+    "Charleston"
+   ],
+   "kind": "Independent planning firm",
+   "look_for": "Associate Advisor, Paraplanner or Client Service Associate",
+   "link": "https://apollonwealthmanagement.com/",
+   "notes": "Mount Pleasant, by Charleston.",
+   "email": "info@apollonwealth.com",
+   "watched": false
   }
  ]
 }
