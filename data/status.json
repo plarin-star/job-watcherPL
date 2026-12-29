@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-29T00:08:26Z",
+  "run_time": "2026-12-29T14:58:35Z",
   "first_run_date": "2026-11-10",
   "days_with_success": 50,
-  "open": 16253,
-  "new_today": 105,
-  "removed_today": 95,
+  "open": 20197,
+  "new_today": 776,
+  "removed_today": 1492,
   "sources": [
     {
       "name": "bridgepoint",
@@ -20,11 +20,6 @@
       "name": "fireclay",
       "ok": true,
       "count": 25
-    },
-    {
-      "name": "texascapital",
-      "ok": true,
-      "count": 97
     },
     {
       "name": "pipersandler",
@@ -44,7 +39,7 @@
     {
       "name": "williamblair",
       "ok": true,
-      "count": 54
+      "count": 53
     },
     {
       "name": "lincolninternational",
@@ -59,7 +54,7 @@
     {
       "name": "raymondjames",
       "ok": true,
-      "count": 310
+      "count": 305
     },
     {
       "name": "dadavidson",
@@ -97,6 +92,176 @@
       "count": 67
     },
     {
+      "name": "northland",
+      "ok": true,
+      "count": 2
+    },
+    {
+      "name": "mesirow",
+      "ok": true,
+      "count": 14
+    },
+    {
+      "name": "marshberry",
+      "ok": true,
+      "count": 15
+    },
+    {
+      "name": "ziegler",
+      "ok": true,
+      "count": 4
+    },
+    {
+      "name": "fmi",
+      "ok": true,
+      "count": 14
+    },
+    {
+      "name": "focuspartners",
+      "ok": true,
+      "count": 65
+    },
+    {
+      "name": "wealthenhancement",
+      "ok": true,
+      "count": 63
+    },
+    {
+      "name": "cla",
+      "ok": true,
+      "count": 303
+    },
+    {
+      "name": "mariner",
+      "ok": true,
+      "count": 18
+    },
+    {
+      "name": "curi",
+      "ok": true,
+      "count": 7
+    },
+    {
+      "name": "edelman",
+      "ok": true,
+      "count": 43
+    },
+    {
+      "name": "moneta",
+      "ok": true,
+      "count": 17
+    },
+    {
+      "name": "benjaminfedwards",
+      "ok": true,
+      "count": 11
+    },
+    {
+      "name": "modernwealth",
+      "ok": true,
+      "count": 7
+    },
+    {
+      "name": "matter",
+      "ok": true,
+      "count": 16
+    },
+    {
+      "name": "thrivent",
+      "ok": true,
+      "count": 296
+    },
+    {
+      "name": "ameriprise",
+      "ok": true,
+      "count": 203
+    },
+    {
+      "name": "fidelity",
+      "ok": true,
+      "count": 841
+    },
+    {
+      "name": "vanguard",
+      "ok": true,
+      "count": 329
+    },
+    {
+      "name": "morganstanley",
+      "ok": true,
+      "count": 543
+    },
+    {
+      "name": "lpl",
+      "ok": true,
+      "count": 333
+    },
+    {
+      "name": "usaa",
+      "ok": true,
+      "count": 165
+    },
+    {
+      "name": "tiaa",
+      "ok": true,
+      "count": 52
+    },
+    {
+      "name": "northerntrust",
+      "ok": true,
+      "count": 527
+    },
+    {
+      "name": "wintrust",
+      "ok": true,
+      "count": 167
+    },
+    {
+      "name": "associatedbank",
+      "ok": true,
+      "count": 142
+    },
+    {
+      "name": "westernalliance",
+      "ok": true,
+      "count": 123
+    },
+    {
+      "name": "enterprisebank",
+      "ok": true,
+      "count": 67
+    },
+    {
+      "name": "wesbanco",
+      "ok": true,
+      "count": 147
+    },
+    {
+      "name": "midlandstates",
+      "ok": true,
+      "count": 13
+    },
+    {
+      "name": "liveoak",
+      "ok": true,
+      "count": 6
+    },
+    {
+      "name": "emprise",
+      "ok": true,
+      "count": 23
+    },
+    {
+      "name": "parknational",
+      "ok": true,
+      "count": 57
+    },
+    {
+      "name": "greatsouthern",
+      "ok": true,
+      "count": 27
+    },
+    {
       "name": "umb",
       "ok": true,
       "count": 125
@@ -129,27 +294,7 @@
     {
       "name": "simmons",
       "ok": true,
-      "count": 165
-    },
-    {
-      "name": "happystate",
-      "ok": true,
-      "count": 121
-    },
-    {
-      "name": "susser",
-      "ok": true,
-      "count": 14
-    },
-    {
-      "name": "thirdcoast",
-      "ok": true,
-      "count": 4
-    },
-    {
-      "name": "prosperity",
-      "ok": true,
-      "count": 209
+      "count": 166
     },
     {
       "name": "sunflower",
@@ -157,24 +302,19 @@
       "count": 112
     },
     {
-      "name": "frost",
-      "ok": true,
-      "count": 170
-    },
-    {
       "name": "bokf",
       "ok": true,
-      "count": 57
+      "count": 63
     },
     {
       "name": "southstate",
       "ok": true,
-      "count": 152
+      "count": 151
     },
     {
       "name": "pinnacle",
       "ok": true,
-      "count": 159
+      "count": 161
     },
     {
       "name": "firsthorizon",
@@ -184,7 +324,7 @@
     {
       "name": "townebank",
       "ok": true,
-      "count": 74
+      "count": 71
     },
     {
       "name": "regions",
@@ -194,52 +334,52 @@
     {
       "name": "fifththird",
       "ok": true,
-      "count": 973
+      "count": 968
     },
     {
       "name": "huntington",
       "ok": true,
-      "count": 718
+      "count": 715
     },
     {
       "name": "keybank",
       "ok": true,
-      "count": 563
+      "count": 562
     },
     {
       "name": "truist",
       "ok": true,
-      "count": 1044
+      "count": 1042
     },
     {
       "name": "pnc",
       "ok": true,
-      "count": 1998
+      "count": 1996
     },
     {
       "name": "rbccm",
       "ok": true,
-      "count": 861
+      "count": 848
     },
     {
       "name": "bmo",
       "ok": true,
-      "count": 993
+      "count": 987
     },
     {
       "name": "usbank",
       "ok": true,
-      "count": 1104
+      "count": 1103
     },
     {
       "name": "wellsfargo",
       "ok": true,
-      "count": 1284
+      "count": 1222
     },
     {
       "name": "bankofamerica",
       "ok": true,
-      "count": 1974
+      "count": 1965
     },
     {
       "name": "capitalone",
@@ -249,12 +389,12 @@
     {
       "name": "ally",
       "ok": true,
-      "count": 63
+      "count": 64
     },
     {
       "name": "jpmorgan",
       "ok": true,
-      "count": 851
+      "count": 854
     }
   ]
 }
