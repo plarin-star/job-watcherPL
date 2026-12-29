@@ -1,0 +1,210 @@
+{
+  "run_time": "2026-12-29T14:19:21Z",
+  "date": "2026-12-29",
+  "sources": [
+    {
+      "name": "northland",
+      "ok": true,
+      "count": 2,
+      "error": null
+    },
+    {
+      "name": "mesirow",
+      "ok": true,
+      "count": 14,
+      "error": null
+    },
+    {
+      "name": "marshberry",
+      "ok": true,
+      "count": 15,
+      "error": null
+    },
+    {
+      "name": "ziegler",
+      "ok": true,
+      "count": 4,
+      "error": null
+    },
+    {
+      "name": "fmi",
+      "ok": true,
+      "count": 14,
+      "error": null
+    },
+    {
+      "name": "focuspartners",
+      "ok": true,
+      "count": 65,
+      "error": null
+    },
+    {
+      "name": "wealthenhancement",
+      "ok": true,
+      "count": 63,
+      "error": null
+    },
+    {
+      "name": "cla",
+      "ok": true,
+      "count": 303,
+      "error": null
+    },
+    {
+      "name": "mariner",
+      "ok": true,
+      "count": 18,
+      "error": null
+    },
+    {
+      "name": "curi",
+      "ok": true,
+      "count": 7,
+      "error": null
+    },
+    {
+      "name": "edelman",
+      "ok": true,
+      "count": 43,
+      "error": null
+    },
+    {
+      "name": "moneta",
+      "ok": true,
+      "count": 17,
+      "error": null
+    },
+    {
+      "name": "benjaminfedwards",
+      "ok": true,
+      "count": 11,
+      "error": null
+    },
+    {
+      "name": "modernwealth",
+      "ok": true,
+      "count": 7,
+      "error": null
+    },
+    {
+      "name": "matter",
+      "ok": true,
+      "count": 16,
+      "error": null
+    },
+    {
+      "name": "thrivent",
+      "ok": true,
+      "count": 297,
+      "error": null
+    },
+    {
+      "name": "ameriprise",
+      "ok": true,
+      "count": 203,
+      "error": null
+    },
+    {
+      "name": "fidelity",
+      "ok": true,
+      "count": 841,
+      "error": null
+    },
+    {
+      "name": "vanguard",
+      "ok": true,
+      "count": 329,
+      "error": null
+    },
+    {
+      "name": "morganstanley",
+      "ok": true,
+      "count": 543,
+      "error": null
+    },
+    {
+      "name": "lpl",
+      "ok": true,
+      "count": 333,
+      "error": null
+    },
+    {
+      "name": "usaa",
+      "ok": true,
+      "count": 165,
+      "error": null
+    },
+    {
+      "name": "tiaa",
+      "ok": true,
+      "count": 52,
+      "error": null
+    },
+    {
+      "name": "northerntrust",
+      "ok": true,
+      "count": 526,
+      "error": null
+    },
+    {
+      "name": "wintrust",
+      "ok": true,
+      "count": 167,
+      "error": null
+    },
+    {
+      "name": "associatedbank",
+      "ok": true,
+      "count": 143,
+      "error": null
+    },
+    {
+      "name": "westernalliance",
+      "ok": true,
+      "count": 123,
+      "error": null
+    },
+    {
+      "name": "enterprisebank",
+      "ok": true,
+      "count": 67,
+      "error": null
+    },
+    {
+      "name": "wesbanco",
+      "ok": true,
+      "count": 149,
+      "error": null
+    },
+    {
+      "name": "midlandstates",
+      "ok": true,
+      "count": 13,
+      "error": null
+    },
+    {
+      "name": "liveoak",
+      "ok": true,
+      "count": 6,
+      "error": null
+    },
+    {
+      "name": "emprise",
+      "ok": true,
+      "count": 23,
+      "error": null
+    },
+    {
+      "name": "parknational",
+      "ok": true,
+      "count": 57,
+      "error": null
+    },
+    {
+      "name": "greatsouthern",
+      "ok": true,
+      "count": 27,
+      "error": null
+    }
+  ]
+}
