@@ -1,4 +1,4 @@
-// Firms to email: every investment bank and commercial bank in my four cities worth applying to or
+// Firms to email: every investment bank, commercial bank and planning firm in my cities worth applying to or
 // writing to (data/firms.json), with the days I emailed and checked each one (saved in this browser).
 loadFirms().then(firms => {
   const $ = id => document.getElementById(id);
@@ -13,17 +13,17 @@ loadFirms().then(firms => {
       render();
     });
   };
-  wire("city-switch", "city", [["", "All 4 cities"], ...MY_CITIES.map(c => [c, c])]);
-  wire("field-switch", "field", [["", "Both fields"], ...Object.entries(FIELD_LABELS)]);
+  wire("city-switch", "city", [["", "All areas"], ...Object.keys(MY_AREAS).map(a => [a, a])]);
+  wire("field-switch", "field", [["", "All fields"], ...Object.entries(FIELD_LABELS)]);
 
   const HOW = {
-    Email: ["Email first", "Smaller firms that hire from their inbox. Write to an analyst, associate or vice president by name; the general inbox is the backup."],
+    Email: ["Email first", "Smaller firms that hire from their inbox. Write to an analyst, associate or advisor by name; the general inbox is the backup."],
     Apply: ["Apply, then email", "Firms with a careers page or a formal program. Apply online, then email someone on the team the same day."],
   };
   function render() {
     const log = FirmLog.all(), q = $("q").value.trim().toLowerCase();
-    const list = firms.filter(f => (!state.city || f.cities.includes(state.city)) && (!state.field || f.field === state.field)
-      && (!q || `${f.firm} ${f.kind} ${f.notes}`.toLowerCase().includes(q)));
+    const list = firms.filter(f => (!state.city || inPlace(f.cities, state.city)) && (!state.field || f.field === state.field)
+      && (!q || `${f.firm} ${f.kind} ${f.look_for} ${f.cities.join(" ")} ${f.notes}`.toLowerCase().includes(q)));
     $("groups").innerHTML = Object.entries(HOW).map(([key, [title, hint]]) => {
       const part = list.filter(f => f.reach === key);
       return `<section class="panel"><h2>${title} <span class="n">${part.length}</span></h2><p class="hint">${hint}</p>

@@ -3,16 +3,16 @@
 [![Tests](https://github.com/plarin-star/job-watcherPL/actions/workflows/tests.yml/badge.svg)](https://github.com/plarin-star/job-watcherPL/actions/workflows/tests.yml)
 [![Daily run](https://github.com/plarin-star/job-watcherPL/actions/workflows/daily.yml/badge.svg)](https://github.com/plarin-star/job-watcherPL/actions/workflows/daily.yml)
 
-My personal job watcher for **entry-level investment banking and commercial banking roles in
-Dallas, Kansas City, Houston and Charlotte**, with middle-market firms and small banks ahead of the
-national ones. Every day, on its own, it pulls the open positions at 50 employers, compares them
-with the day before, records what is new and what is gone, and publishes the result. The site also
-has a list of 120 firms to email or apply to (`data/firms.json`), whether or not a program can
-read their job boards.
+My personal job watcher for **entry-level investment banking, commercial banking and financial
+advising or planning roles** in Ohio, Minneapolis, Kansas, Missouri, Illinois, Arizona and the
+Carolinas. Strong firms in less crowded cities rank first. Every day, on its own, it pulls the open
+positions at 78 employers, compares them with the day before, records what is new and what is
+gone, and publishes the result. The site also has a list of 208 firms to email or apply to
+(`data/firms.json`), whether or not a program can read their job boards.
 
 It started as my Financial Data Analytics course project (watching since 2026-11-10), was
-retargeted for my own search in December 2026, and moved to these four cities and two fields on
-2026-12-22.
+retargeted for my own search in December 2026, and moved to these areas and three fields on
+2026-12-29.
 
 **Live site:** https://plarin-star.github.io/job-watcherPL/
 
@@ -53,7 +53,7 @@ pip install -r requirements-dev.txt && python -m pytest   # run the tests
 
 ## Sources
 
-50 employers, each read from the applicant tracking system that hosts its job board, with no
+78 employers, each read from the applicant tracking system that hosts its job board, with no
 login. `watcher/sources.py` is the list the pipeline uses.
 
 | Employer | Source name | Applicant tracking system | Tier |
@@ -61,14 +61,13 @@ login. `watcher/sources.py` is the list the pipeline uses.
 | Bridgepoint Investment Banking | `bridgepoint` | Workable | mid |
 | Stephens | `stephens` | UKG | mid |
 | Fireclay Partners | `fireclay` | Breezy | mid |
-| Texas Capital | `texascapital` | Workday | mid |
 | Piper Sandler | `pipersandler` | Workday | mid |
 | Stout | `stout` | Workday | mid |
-| Houlihan Lokey | `houlihanlokey` | Workday | mid |
+| Houlihan Lokey | `houlihanlokey` | Workday | large |
 | William Blair | `williamblair` | Greenhouse | mid |
 | Lincoln International | `lincolninternational` | Greenhouse | mid |
 | Baird | `baird` | Workday | mid |
-| Raymond James | `raymondjames` | Workday | mid |
+| Raymond James | `raymondjames` | Workday | large |
 | D.A. Davidson | `dadavidson` | Lever | mid |
 | Capstone Partners (Huntington) | `capstone` | Workday (search terms) | mid |
 | Harris Williams (PNC) | `harriswilliams` | Workday (search terms) | mid |
@@ -76,6 +75,40 @@ login. `watcher/sources.py` is the list the pipeline uses.
 | Deloitte | `deloitte` | SmartRecruiters | large |
 | Moelis & Company | `moelis` | Workday | large |
 | Lazard | `lazard` | Oracle Recruiting Cloud | large |
+| Northland Securities | `northland` | Workday | mid |
+| Mesirow | `mesirow` | UKG | mid |
+| MarshBerry | `marshberry` | UKG | mid |
+| Ziegler | `ziegler` | ADP | mid |
+| FMI Capital Advisors | `fmi` | Paylocity | mid |
+| Focus Partners Wealth | `focuspartners` | Workday | mid |
+| Wealth Enhancement | `wealthenhancement` | Workday | mid |
+| CliftonLarsonAllen | `cla` | Workday (search terms) | mid |
+| Mariner | `mariner` | Ashby | mid |
+| Curi Capital | `curi` | Greenhouse | mid |
+| Edelman Financial Engines | `edelman` | Greenhouse | mid |
+| Moneta | `moneta` | ADP | mid |
+| Benjamin F. Edwards | `benjaminfedwards` | ADP | mid |
+| Modern Wealth Management | `modernwealth` | ADP | mid |
+| Matter Family Office | `matter` | Breezy | mid |
+| Thrivent | `thrivent` | Workday | large |
+| Ameriprise | `ameriprise` | Workday | large |
+| Fidelity Investments | `fidelity` | Workday | large |
+| Vanguard | `vanguard` | Workday | large |
+| Morgan Stanley | `morganstanley` | Workday (search terms) | large |
+| LPL Financial | `lpl` | Workday | large |
+| USAA | `usaa` | Workday (search terms) | large |
+| TIAA | `tiaa` | Workday (search terms) | large |
+| Northern Trust | `northerntrust` | Workday (search terms) | large |
+| Wintrust | `wintrust` | Workday | mid |
+| Associated Bank | `associatedbank` | Workday | mid |
+| Western Alliance Bank | `westernalliance` | Workday | mid |
+| Enterprise Bank & Trust | `enterprisebank` | Workday | mid |
+| WesBanco | `wesbanco` | Workday | mid |
+| Midland States Bank | `midlandstates` | Workday | mid |
+| Live Oak Bank | `liveoak` | Workday | mid |
+| Emprise Bank | `emprise` | UKG | mid |
+| Park National Bank | `parknational` | UKG | mid |
+| Great Southern Bank | `greatsouthern` | ADP | mid |
 | UMB Bank | `umb` | Workday | mid |
 | Commerce Bank | `commerce` | Phenom | mid |
 | FNBO | `fnbo` | Workday | mid |
@@ -83,12 +116,7 @@ login. `watcher/sources.py` is the list the pipeline uses.
 | Security Bank of Kansas City | `securitybankkc` | Paylocity | mid |
 | nbkc bank | `nbkc` | ADP | mid |
 | Simmons Bank | `simmons` | Workday | mid |
-| Happy State Bank (Centennial) | `happystate` | UKG | mid |
-| Susser Bank | `susser` | UKG | mid |
-| Third Coast Bank | `thirdcoast` | ADP | mid |
-| Prosperity Bank | `prosperity` | ADP | mid |
 | Sunflower Bank | `sunflower` | Paylocity | mid |
-| Frost Bank | `frost` | Phenom | mid |
 | BOK Financial | `bokf` | SuccessFactors (search terms) | mid |
 | SouthState Bank | `southstate` | Phenom | mid |
 | Pinnacle / Synovus | `pinnacle` | Phenom | mid |
@@ -116,12 +144,13 @@ Workday board there first and falls back to the usual address. Workday boards ar
 time with a one-second pause between requests, and a 429 waits 20, 60 and then 120 seconds before
 the source is given up for the day.
 
-**Search term.** Boards that are too large to read in full are searched instead: JPMorgan Chase and
-Capital One for `analyst`, and BOK Financial for a short list of terms. Harris Williams posts on
-PNC's board (searched for `M&A`) and Capstone Partners on Huntington's (searched for `Capstone`).
+**Search term.** Boards that are too large to read in full are searched instead, with the terms in
+`watcher/sources.py`: JPMorgan Chase and Capital One for `analyst`, Morgan Stanley for `wealth
+management`, BOK Financial for a short list. Harris Williams posts on PNC's board (searched for
+`M&A`) and Capstone Partners on Huntington's (searched for `Capstone`).
 
-**Tier.** Every source is tagged `mid` (middle-market and boutique banks, regional and small banks)
-or `large` (national banks) in `watcher/sources.py`. The site ranks `mid` first.
+**Tier.** Every source is tagged `mid` (boutique, middle-market, regional and small firms) or
+`large` (well-known national firms) in `watcher/sources.py`.
 
 **Firms to email.** Most boutiques have no job board a program can read, or only hire through their
 inbox. They are in `data/firms.json` with their cities, the role to look for, a link and a general
@@ -145,6 +174,11 @@ A posting is in my search when its title, matched on whole words and ignoring ca
 5. has no excluded word (consumer, mortgage, wealth, compliance, operations, technology and similar;
    the full list is `EXCLUDE` in the file).
 
+**advising** has its own short rule: titles such as financial advisor, financial planner,
+paraplanner, associate wealth advisor, wealth planning analyst, client service associate and advisor
+training programs, without senior titles, corporate "financial planning & analysis" jobs, or private
+wealth advisors, who need an existing book of clients.
+
 "Associate" alone counts for commercial banking only, because in investment banking it is the rung
 above analyst. Banks' training programs count without steps 1 and 3. A bare "Analyst" is matched on
 the posting's department.
@@ -155,12 +189,12 @@ history; the rule only sets these columns.
 
 ## My cities
 
-`watcher/cities.py` matches each posting's location to my four cities and their suburbs (for example
-Plano for Dallas, Overland Park for Kansas City, The Woodlands for Houston, Fort Mill for Charlotte)
-and writes them to the `city` column, separated by `;`. It checks the state, so Dallas, PA does not
-count. For Workday postings listed as
+`watcher/cities.py` matches each posting's location to my cities and their suburbs (for example
+Beachwood for Cleveland, Overland Park for Kansas City, Scottsdale for Phoenix, Fort Mill for
+Charlotte) and writes them to the `city` column, separated by `;`. It checks the state, so Columbus,
+GA does not count. The site groups the cities into six areas. For Workday postings listed as
 "N Locations" in my fields, the fetcher reads the posting's own page to get every location, so a
-posting in New York and Dallas still counts for Dallas. The site opens on my cities and can show
+posting in New York and Columbus still counts for Columbus. The site opens on my cities and can show
 any one city or "Anywhere".
 
 ## Files
@@ -171,7 +205,7 @@ any one city or "Anywhere".
 | `watcher/fetch.py` | Calls every source, saves the raw files, records each source's result |
 | `watcher/normalize.py` | Converts each tracking system's JSON to the common columns |
 | `watcher/title_rule.py` | The title rule that sets `in_role` and `fields` |
-| `watcher/cities.py` | Matches each location to my four cities (the `city` column) |
+| `watcher/cities.py` | Matches each location to my cities (the `city` column) |
 | `watcher/build.py` | Builds `data/history.csv` and `data/status.json` from the raw files |
 | `watcher/issue.py` | Opens or updates the day's GitHub Issue and closes the previous one |
 | `watcher/__init__.py` | Marks `watcher` as a Python package |
@@ -180,7 +214,7 @@ any one city or "Anywhere".
 | `data/history.csv` | One row per posting: fields, city, first seen, last seen, status, removed date |
 | `data/status.json` | The latest run: time, counts and source results |
 | `data/firms.json` | The firms to email or apply to, by city and field |
-| `index.html`, `today.js` | Today page: openings by city, what to apply to first, who to email today, new and removed postings |
+| `index.html`, `today.js` | Today page: openings by area, what to apply to first, who to email today, new and removed postings |
 | `browse.html`, `browse.js` | Jobs page: open postings, best match first, with city, field and firm size filters, search, apply links, shortlist and application status |
 | `firms.html`, `firms.js` | Firms to email page, with Emailed and Checked buttons saved in the browser |
 | `check.html` | Sends the old "Check by hand" address to the firms page |

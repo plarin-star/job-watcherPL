@@ -56,8 +56,8 @@ def build_body(rows, status, site_url=""):
         f"**Sources:** {len(status['sources']) - len(failed)} of {len(status['sources'])} succeeded"
         + (f" (failed: {', '.join(failed)})" if failed else ""),
         "",
-        "⭐ marks postings in my two fields (investment banking and commercial banking); "
-        "📍 marks the ones in my four cities (Dallas, Kansas City, Houston, Charlotte), which are listed first.",
+        "⭐ marks postings in my three fields (investment banking, commercial banking, financial advising); "
+        "📍 marks the ones in my cities (Ohio, Minneapolis, Kansas, Missouri, Illinois, Arizona and the Carolinas), which are listed first.",
     ]
     if site_url:
         head.append(f"Full lists: {site_url}")

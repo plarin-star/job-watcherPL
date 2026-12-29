@@ -123,12 +123,12 @@ loadData().then(({ status, rows, lastDay }) => {
   // 7. Open postings in my fields, by my city, and by field across my cities.
   const mine = open.filter(r => r.in_role && r.cities.length);
   const perCity = MY_CITIES.map(c => ({ label: c, value: mine.filter(r => r.cities.includes(c)).length }))
-    .sort((a, b) => b.value - a.value);
+    .filter(c => c.value).sort((a, b) => b.value - a.value);
   const perField = Object.entries(FIELD_LABELS).map(([k, v]) => ({ label: v, value: mine.filter(r => r.field_list.includes(k)).length }))
     .sort((a, b) => b.value - a.value);
   section(
     mine.length ? `${perCity[0].label} has the most openings in my fields, ${perCity[0].value.toLocaleString()}` : "No open postings in my fields in my cities yet",
-    `Open postings in my two fields in each of my four cities as of the last run, ${mine.length.toLocaleString()} in total. ` +
+    `Open postings in my three fields in each of my cities as of the last run, ${mine.length.toLocaleString()} in total. ` +
       (mine.length ? `By field, ${perField[0].label.toLowerCase()} leads with ${perField[0].value.toLocaleString()}. ` : "") +
       `A posting listed in two of my cities counts in both, and a posting can be in both fields.`,
     host => {

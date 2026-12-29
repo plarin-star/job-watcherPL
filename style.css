@@ -83,9 +83,9 @@ h2 { font-size: 2.4rem; line-height: 1.05; margin: 0 0 0.7rem; }
 .panel::after { right: 0.5rem; }
 .notice { border-top-color: var(--pumpkin); }
 
-/* ---------- Today: four iron plaques, one per city, bolted to one rail ---------- */
+/* ---------- Today: six iron plaques, one per area, below one rail ---------- */
 .counts {
-  position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem;
+  position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
   margin: 0.4rem 0 2.2rem; padding-top: 0.55rem;
 }
 .counts::before {   /* the rail */

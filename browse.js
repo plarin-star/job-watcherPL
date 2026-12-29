@@ -19,7 +19,7 @@ loadData().then(({ rows, lastDay }) => {
 
   const inRegion = r => {
     const where = $("region").value;
-    return where === "any" || (where === "mine" ? r.my_city !== "" : r.cities.includes(where));
+    return where === "any" || inPlace(r.cities, where === "mine" ? "" : where);
   };
   const inField = r => (!$("field").value || r.field_list.includes($("field").value))
     && (!$("tier").value || r.tier === $("tier").value);
@@ -66,15 +66,16 @@ loadData().then(({ rows, lastDay }) => {
   $("show-role").onclick = () => setView("role");
   $("show-all").onclick = () => setView("all");
   $("show-starred").onclick = () => setView("starred");
-  $("region").innerHTML = `<option value="mine">My ${MY_CITIES.length} cities</option>` +
-    MY_CITIES.map(c => `<option value="${c}">${c}</option>`).join("") + `<option value="any">Anywhere</option>`;
-  $("field").innerHTML = `<option value="">Both my fields</option>` +
+  $("region").innerHTML = `<option value="mine">All my cities</option>` +
+    Object.entries(MY_AREAS).map(([a, cities]) => `<option value="${esc(a)}">${esc(a)}</option>` +
+      (cities.length > 1 ? cities.map(c => `<option value="${esc(c)}">\u00a0\u00a0${esc(c)}</option>`).join("") : "")).join("") + `<option value="any">Anywhere</option>`;
+  $("field").innerHTML = `<option value="">All 3 fields</option>` +
     Object.entries(FIELD_LABELS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
   $("tier").innerHTML = `<option value="">Any size</option>` +
     Object.entries(TIER_LABELS).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("");
-  const asked = new URLSearchParams(location.search).get("where");   // from a city plaque on Today
-  if (MY_CITIES.includes(asked)) $("region").value = asked;
-  // Opens on all my fields, every bank size, in my four cities.
+  const asked = new URLSearchParams(location.search).get("where");   // from an area plaque on Today
+  if (asked in MY_AREAS || MY_CITIES.includes(asked)) $("region").value = asked;
+  // Opens on all my fields, every bank size, in all my cities.
   $("region").addEventListener("input", () => { state.limit = 100; refreshOptions(); render(); });
   for (const id of ["q", "field", "tier", "employer", "location", "days", "sort"])
     $(id).addEventListener("input", () => { state.limit = 100; render(); });
