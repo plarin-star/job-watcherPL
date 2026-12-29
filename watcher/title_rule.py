@@ -1,7 +1,7 @@
 """The title rule: decides whether a posting is in my search, and which of my fields it is in.
 
-My search (December 22, 2026) is entry-level, full-time roles for a May 2027 MS Finance graduate
-in two fields:
+My search (December 29, 2026) is entry-level, full-time roles for a May 2027 MS Finance graduate
+in three fields:
 
 - banking:     investment banking (IB), M&A, mergers, capital markets (ECM, DCM), corporate
                finance, financial sponsors, corporate development, industry coverage, public
@@ -11,8 +11,12 @@ in two fields:
                market and business banking, credit analysis, underwriting, lending, asset-based
                lending (ABL), leveraged finance, private credit, SBA lending, and banks' own banker
                and credit training programs
+- advising:    financial advising and planning: financial advisor, financial planner, paraplanner,
+               wealth planning, associate wealth advisor, client associate at a wealth firm,
+               and advisor training programs
 
-A title is in my search when, matching whole words in the lower-cased title:
+Advising has its own short rule (is_advising below), because its titles rarely say "analyst". For
+the first two fields, a title is in my search when, matching whole words in the lower-cased title:
 
 1. it has a role word: "analyst", "associate", "underwriter" or "trainee"; and
 2. it matches at least one field above; and
@@ -33,18 +37,21 @@ often names the job it leads to ("Banker Development Program: Portfolio Manager 
 Examples in:  "Investment Banking Analyst" (banking), "Commercial Banking Credit Analyst"
               (commercial), "Commercial Real Estate Associate" (commercial), "June 2027 Banker
               Development Program" (commercial).
+              "Associate Wealth Advisor", "Paraplanner", "Client Service Associate" (advising).
 Examples out: "Senior Credit Analyst" (seniority), "2027 Summer Analyst, Investment Banking"
               (internship), "Investment Banking Associate" (associate rung), "Mortgage Underwriter"
-              (excluded), "Loan Operations Analyst" (excluded), "Personal Banker Associate" (excluded).
+              (excluded), "Loan Operations Analyst" (excluded), "Personal Banker Associate" (excluded),
+              "Financial Planning & Analysis Analyst" (corporate budgeting, not advising).
 """
 
 import re
 
-FIELDS = ["banking", "commercial"]
+FIELDS = ["banking", "commercial", "advising"]
 
 FIELD_LABELS = {
     "banking": "Investment banking",
     "commercial": "Commercial banking",
+    "advising": "Financial advising & planning",
 }
 
 
@@ -101,6 +108,36 @@ EXCLUDE = _words(
     "closing", "military", "technology risk", "human resources", "valuation control", "appraisal",
     "hedge funds", "home", "auto", "student loan", "student loans", "student lending", "document", "documentation", "disputes",
 )
+# Financial advising and planning. Titles that name the job...
+ADVISING = re.compile(
+    r"(?<![a-z])(?:"
+    r"(?:financial|wealth|investment|retirement)(?: management| services| solutions)? (?:advisor|adviser|planner|consultant)s?"
+    r"|paraplanners?"
+    r"|(?:financial|wealth|estate) planning(?: \w+)? (?:analyst|associate|specialist|assistant)"
+    r"|(?:wealth|private wealth|private client)(?: \w+){0,2} (?:analyst|associate|trainee)"
+    r"|(?:advisor|adviser|advisory) (?:associate|trainee|analyst)"
+    r"|(?:registered |brokerage |wealth )?client (?:service |services |relationship )?associate"
+    r"|financial representative"
+    r"|(?:advisor|adviser|wealth|financial planning)(?: \w+){0,3} (?:program|academy)(?: \w+)?"
+    r")(?![a-z])")
+# ...and words that mean another job, or one that needs years of experience or a book of clients.
+NOT_ADVISING = _words(
+    "analysis", "fp&a", "commercial", "treasury", "tax", "mortgage", "credit", "corporate", "institutional",
+    "operations", "operational", "technology", "engineer", "software", "data", "product", "compliance", "risk",
+    "marketing", "audit", "recruiter", "recruiting", "trust administration", "onboarding", "supervision",
+    "supervisor", "experienced", "branch", "human resources", "underwriter", "insurance", "strategist",
+    "part-time", "part time", "governance", "legal", "counsel", "accounting", "investment banking",
+    "equity research", "reporting", "crime", "fraud", "transformation", "talent", "lead", "expert",
+)
+
+
+def is_advising(title: str) -> bool:
+    """True for an entry-level financial advising or planning title (lower-cased)."""
+    return bool(ADVISING.search(title)) and not (
+        NOT_ADVISING.search(title) or SENIORITY.search(title) or INTERNSHIP.search(title)
+        or re.search(r"(?<![a-z])(?:iii|iv|v|vi)(?![a-z])", title))
+
+
 # A title that is only the role: "Analyst", "Associate I", "Analyst (Current Student - Remote)".
 BARE_TITLE = re.compile(r"(?:financial )?(?:analyst|associate|underwriter)s?(?: i| ii| i/ii)?(?:\s*[(,-].*)?$")
 # Role words other than "associate": a title with one of these is an analyst-level title.
@@ -122,14 +159,16 @@ def fields(title: str, department: str = "") -> list:
     department is matched instead (for example Fireclay Partners' "Investment Banking").
     """
     t = _clean(title)
+    if is_advising(t):
+        return ["advising"]
     if PROGRAM.search(t) and not INTERNSHIP.search(t) and not EXCLUDE.search(t):
         return ["commercial"]
     if (not ROLE.search(t) or SENIORITY.search(t) or HIGH_LEVEL.search(t) or INTERNSHIP.search(t)
             or EXCLUDE.search(t)):
         return []
-    found = [f for f in FIELDS if FIELD_RULES[f].search(t)]
+    found = [f for f in FIELD_RULES if FIELD_RULES[f].search(t)]
     if not found and BARE_TITLE.match(t):
-        found = [f for f in FIELDS if FIELD_RULES[f].search(_clean(department))]
+        found = [f for f in FIELD_RULES if FIELD_RULES[f].search(_clean(department))]
     if not ENTRY_ROLE.search(t):  # only "associate"
         found = [f for f in found if f not in ASSOCIATE_IS_SENIOR]
     return found
