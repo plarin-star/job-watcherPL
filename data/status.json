@@ -1,10 +1,10 @@
 {
-  "run_time": "2027-01-01T17:17:01Z",
+  "run_time": "2027-01-01T21:39:03Z",
   "first_run_date": "2026-11-10",
   "days_with_success": 53,
-  "open": 19100,
+  "open": 19084,
   "new_today": 56,
-  "removed_today": 347,
+  "removed_today": 362,
   "sources": [
     {
       "name": "bridgepoint",
@@ -179,7 +179,7 @@
     {
       "name": "fidelity",
       "ok": true,
-      "count": 844
+      "count": 843
     },
     {
       "name": "vanguard",
@@ -209,7 +209,7 @@
     {
       "name": "northerntrust",
       "ok": true,
-      "count": 489
+      "count": 481
     },
     {
       "name": "wintrust",
@@ -309,7 +309,7 @@
     {
       "name": "southstate",
       "ok": true,
-      "count": 147
+      "count": 149
     },
     {
       "name": "pinnacle",
@@ -329,7 +329,7 @@
     {
       "name": "regions",
       "ok": true,
-      "count": 515
+      "count": 514
     },
     {
       "name": "fifththird",
@@ -344,7 +344,7 @@
     {
       "name": "keybank",
       "ok": true,
-      "count": 534
+      "count": 533
     },
     {
       "name": "truist",
@@ -369,17 +369,17 @@
     {
       "name": "usbank",
       "ok": true,
-      "count": 973
+      "count": 972
     },
     {
       "name": "wellsfargo",
       "ok": true,
-      "count": 1062
+      "count": 1058
     },
     {
       "name": "bankofamerica",
       "ok": true,
-      "count": 1938
+      "count": 1936
     },
     {
       "name": "capitalone",

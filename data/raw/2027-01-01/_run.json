@@ -1,5 +1,5 @@
 {
-  "run_time": "2027-01-01T17:17:01Z",
+  "run_time": "2027-01-01T21:39:03Z",
   "date": "2027-01-01",
   "sources": [
     {
@@ -209,7 +209,7 @@
     {
       "name": "fidelity",
       "ok": true,
-      "count": 844,
+      "count": 843,
       "error": null
     },
     {
@@ -245,7 +245,7 @@
     {
       "name": "northerntrust",
       "ok": true,
-      "count": 489,
+      "count": 481,
       "error": null
     },
     {
@@ -365,7 +365,7 @@
     {
       "name": "southstate",
       "ok": true,
-      "count": 147,
+      "count": 149,
       "error": null
     },
     {
@@ -389,7 +389,7 @@
     {
       "name": "regions",
       "ok": true,
-      "count": 515,
+      "count": 514,
       "error": null
     },
     {
@@ -407,7 +407,7 @@
     {
       "name": "keybank",
       "ok": true,
-      "count": 534,
+      "count": 533,
       "error": null
     },
     {
@@ -437,19 +437,19 @@
     {
       "name": "usbank",
       "ok": true,
-      "count": 973,
+      "count": 972,
       "error": null
     },
     {
       "name": "wellsfargo",
       "ok": true,
-      "count": 1062,
+      "count": 1058,
       "error": null
     },
     {
       "name": "bankofamerica",
       "ok": true,
-      "count": 1938,
+      "count": 1936,
       "error": null
     },
     {
